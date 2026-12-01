@@ -300,35 +300,41 @@
 }
 
 /* ---------- Route transitions (React <ViewTransition>, see Next docs) ---------- */
+/*
+ * The old page fades out quickly while the new one is already fading and sliding in, so there is
+ * never an empty frame between them, and the slide is short (Ripon, 1 Dec 2026: make it smooth).
+ * Only opacity and translate animate.
+ */
 :root {
-  --duration-exit: 140ms;
-  --duration-enter: 200ms;
-  --duration-move: 360ms;
+  --duration-exit: 110ms;
+  --duration-enter: 220ms;
+  --duration-move: 300ms;
+  --enter-delay: 40ms;
 }
 ::view-transition {
   pointer-events: none;
 }
 ::view-transition-old(.nav-forward) {
-  --slide-offset: -48px;
+  --slide-offset: -16px;
   animation: var(--duration-exit) ease-in both vt-fade reverse, var(--duration-move) var(--ease-out-quint) both vt-slide reverse;
 }
 ::view-transition-new(.nav-forward) {
-  --slide-offset: 48px;
-  animation: var(--duration-enter) ease-out var(--duration-exit) both vt-fade, var(--duration-move) var(--ease-out-quint) both vt-slide;
+  --slide-offset: 20px;
+  animation: var(--duration-enter) ease-out var(--enter-delay) both vt-fade, var(--duration-move) var(--ease-out-quint) both vt-slide;
 }
 ::view-transition-old(.nav-back) {
-  --slide-offset: 48px;
+  --slide-offset: 16px;
   animation: var(--duration-exit) ease-in both vt-fade reverse, var(--duration-move) var(--ease-out-quint) both vt-slide reverse;
 }
 ::view-transition-new(.nav-back) {
-  --slide-offset: -48px;
-  animation: var(--duration-enter) ease-out var(--duration-exit) both vt-fade, var(--duration-move) var(--ease-out-quint) both vt-slide;
+  --slide-offset: -20px;
+  animation: var(--duration-enter) ease-out var(--enter-delay) both vt-fade, var(--duration-move) var(--ease-out-quint) both vt-slide;
 }
 ::view-transition-old(.tab-swap) {
-  animation: 120ms ease-in both vt-fade reverse;
+  animation: 100ms ease-in both vt-fade reverse;
 }
 ::view-transition-new(.tab-swap) {
-  animation: 180ms ease-out 60ms both vt-fade;
+  animation: 180ms ease-out both vt-fade;
 }
 ::view-transition-group(app-tabbar),
 ::view-transition-group(app-header) {
@@ -360,7 +366,26 @@
   }
 }
 
+/* Cards and tiles rise in once, a step apart (`--i` is the index), the first time a screen shows. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.rise-in {
+  animation: rise-in 360ms var(--ease-out-quint) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 45ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
   ::view-transition-old(*),
   ::view-transition-new(*),
   ::view-transition-group(*) {

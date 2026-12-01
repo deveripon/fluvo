@@ -5,13 +5,15 @@ import { persist } from "zustand/middleware";
 import { review, isDue, type Card, type Rating } from "@/lib/fsrs";
 import { dayKey, dhakaHourNow, endOfDay, streakFrom, longestFrom } from "@/lib/day";
 import { SENTENCES, WORDS, wordsOfDay } from "@/lib/vocab";
+import type { VocabProfile } from "@/lib/profile";
+import { setPreferredVoice } from "@/lib/voice";
 import { persistStorage } from "./storage";
 
 /**
  * Everything the phone remembers about learning: one FSRS card per word or sentence seen (ids never
  * clash: sentences end in "-sNN"), a log of
- * cards reviewed per Dhaka day (for streaks and the morning and evening sessions), and settings.
- * A word with no card is new.
+ * cards reviewed per Dhaka day (for streaks and the morning and evening sessions), settings, and
+ * the learner's profile (null until the first-run setup is done). A word with no card is new.
  */
 
 export interface DayLog {
@@ -33,18 +35,46 @@ export interface VocabSettings {
   rate: number;
   /** Cards per day the Today ring counts towards. */
   dailyGoal: number;
+  /** voiceURI of the chosen English voice; empty means the best one the phone has. */
+  voice: string;
 }
+
+/** Personal bests and grammar game totals, shown on Me and inside the endless sessions. */
+export interface VocabRecords {
+  /** Most cards graded in one study session. */
+  bestSession: number;
+  /** Longest run of right answers in a drill or grammar game. */
+  bestCombo: number;
+  /** Grammar game answers given, and how many were right. */
+  grammarAnswered: number;
+  grammarCorrect: number;
+}
+
+export const NO_RECORDS: VocabRecords = { bestSession: 0, bestCombo: 0, grammarAnswered: 0, grammarCorrect: 0 };
 
 interface VocabState {
   cards: Record<string, Card>;
   log: Record<string, DayLog>;
   settings: VocabSettings;
+  profile: VocabProfile | null;
+  records: VocabRecords;
   grade: (wordId: string, rating: Rating) => void;
+  /**
+   * Changes a grade given earlier in the same session: the card is rescheduled from the state it
+   * had before that grade, and the day's counts stay as they are (it is still one card).
+   */
+  regrade: (wordId: string, before: Card | undefined, rating: Rating) => void;
   setSetting: <K extends keyof VocabSettings>(key: K, value: VocabSettings[K]) => void;
+  setProfile: (profile: VocabProfile) => void;
+  updateProfile: (patch: Partial<VocabProfile>) => void;
+  /** Keeps the higher of the stored best and `cards` for the session record. */
+  recordSession: (cards: number) => void;
+  recordCombo: (combo: number) => void;
+  recordGrammar: (correct: boolean) => void;
   reset: () => void;
 }
 
-const DEFAULTS: VocabSettings = { bnFirst: false, autoSpeak: false, rate: 0.9, dailyGoal: 50 };
+const DEFAULTS: VocabSettings = { bnFirst: false, autoSpeak: false, rate: 0.9, dailyGoal: 50, voice: "" };
 
 export const useVocab = create<VocabState>()(
   persist(
@@ -52,6 +82,8 @@ export const useVocab = create<VocabState>()(
       cards: {},
       log: {},
       settings: DEFAULTS,
+      profile: null,
+      records: NO_RECORDS,
       grade: (wordId, rating) =>
         set((s) => {
           const prev = s.cards[wordId];
@@ -65,12 +97,36 @@ export const useVocab = create<VocabState>()(
           if (hour >= 16) L.e = true;
           return { cards: { ...s.cards, [wordId]: review(prev, rating, now) }, log: { ...s.log, [today]: L } };
         }),
+      regrade: (wordId, before, rating) => set((s) => ({ cards: { ...s.cards, [wordId]: review(before, rating, Date.now()) } })),
       setSetting: (key, value) => set((s) => ({ settings: { ...s.settings, [key]: value } })),
-      reset: () => set({ cards: {}, log: {} }),
+      setProfile: (profile) => set({ profile }),
+      updateProfile: (patch) => set((s) => (s.profile ? { profile: { ...s.profile, ...patch } } : {})),
+      recordSession: (cards) => set((s) => (cards > s.records.bestSession ? { records: { ...s.records, bestSession: cards } } : {})),
+      recordCombo: (combo) => set((s) => (combo > s.records.bestCombo ? { records: { ...s.records, bestCombo: combo } } : {})),
+      recordGrammar: (correct) => set((s) => ({ records: { ...s.records, grammarAnswered: s.records.grammarAnswered + 1, grammarCorrect: s.records.grammarCorrect + (correct ? 1 : 0) } })),
+      // Reset clears learning progress and records; the profile and settings stay.
+      reset: () => set({ cards: {}, log: {}, records: NO_RECORDS }),
     }),
-    { name: "fluvo-v1", storage: persistStorage, skipHydration: true, version: 1 },
+    {
+      name: "fluvo-v1",
+      storage: persistStorage,
+      skipHydration: true,
+      version: 2,
+      // Version 1 had no profile or records: the person gets the first-run setup once, and
+      // progress is untouched.
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<VocabState>;
+        return version < 2 ? { ...state, profile: null, records: NO_RECORDS, settings: { ...DEFAULTS, ...state.settings } } : state;
+      },
+    },
   ),
 );
+
+// Every "listen" button reads with the voice chosen in settings, without each caller passing it.
+useVocab.subscribe((s) => setPreferredVoice(s.settings.voice ?? ""));
+
+/** Whether the store has loaded from the phone yet (false during the first paint). */
+export const vocabHydrated = () => useVocab.persist.hasHydrated();
 
 /* ---------- Selectors: pure functions of state, so screens stay simple ---------- */
 

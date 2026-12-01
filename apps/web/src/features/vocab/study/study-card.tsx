@@ -19,7 +19,7 @@ export type Face = "front" | "back";
 /** What the speech engine reads for a card's answer side. */
 export const speakableOf = (item: StudyItem) => (item.kind === "word" ? speakableWord(item.word) : item.sentence.en);
 
-/** Mark for elements that must not flip the card when tapped (see the deck's tap handler). */
+/** Mark for elements that must not reveal the card when tapped (see the feed card's tap handler). */
 const NO_FLIP = { "data-no-flip": "" } as const;
 
 function ListenPill({ text, label }: { text: string; label: string }) {
@@ -78,7 +78,7 @@ export function CardFace({ item, face, react, reaction }: { item: StudyItem; fac
     const prompt = word ? (settings.bnFirst ? word.bn : word.en) : item.kind === "sentence" ? item.sentence.bn : "";
     const hint = word ? (word.forms ? c.hintVerb : settings.bnFirst ? c.hintWordBn : c.hintWord) : c.hintSentence;
     return (
-      <div className="flex size-full flex-col justify-between p-6">
+      <div className="flex min-h-[21rem] flex-col justify-between p-6">
         <p className="text-[13px] text-muted-foreground">{meta}</p>
         <div className="flex flex-col items-center text-center">
           {picture(112)}
@@ -94,7 +94,7 @@ export function CardFace({ item, face, react, reaction }: { item: StudyItem; fac
   if (item.kind === "sentence") {
     const x = item.sentence;
     return (
-      <div className="flex min-h-full flex-col p-6">
+      <div className="flex min-h-[21rem] flex-col p-6">
         <div className="flex items-start justify-between gap-3">
           <p className="pt-1 text-[13px] text-muted-foreground">{meta}</p>
           {picture(56)}
@@ -119,7 +119,7 @@ export function CardFace({ item, face, react, reaction }: { item: StudyItem; fac
 
   const w = item.word;
   return (
-    <div className="flex min-h-full flex-col p-6">
+    <div className="flex min-h-[21rem] flex-col p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[13px] text-muted-foreground">{meta}</p>

@@ -7,6 +7,8 @@ export const drillCopy = defineCopy({
   check: { bn: "মিলিয়ে দেখো", en: "Check" },
   continue: { bn: "চালিয়ে যাও", en: "Continue" },
   finish: { bn: "ফলাফল দেখো", en: "See results" },
+  end: { bn: "শেষ", en: "End" },
+  answeredLabel: { bn: "{n}টি উত্তর, {p} ঠিক", en: "{n} answered, {p} right" },
   hint: { bn: "সংকেত", en: "Hint" },
   dontKnow: { bn: "জানি না", en: "I don't know" },
   listen: { bn: "শোনো", en: "Listen" },
@@ -59,7 +61,7 @@ export const drillCopy = defineCopy({
   emptyBody: { bn: "আজকের শব্দ দিয়ে অনুশীলন করো।", en: "Practise today's words instead." },
   practiseDay: { bn: "আজকের শব্দে অনুশীলন", en: "Practise today's words" },
 
-  doneTitle: { bn: "রাউন্ড শেষ!", en: "Round complete!" },
+  doneTitle: { bn: "এই সেশনের ফলাফল", en: "This session so far" },
   doneGreat: { bn: "দারুণ! শব্দগুলো পোক্ত হচ্ছে", en: "Great! These words are sticking" },
   doneGood: { bn: "ভালো হয়েছে, আরেকটু বাকি", en: "Good, a little more to go" },
   doneKeep: { bn: "ভুলগুলো থেকেই শেখা হয়", en: "Mistakes are where the learning is" },

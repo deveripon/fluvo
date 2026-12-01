@@ -8,6 +8,7 @@ export const shellCopy = defineCopy({
   switchView: { bn: "অন্য ভিউ দেখো", en: "Switch view" },
   demoNote: { bn: "প্রোটোটাইপ: চারটি অংশই এখান থেকে দেখা যাবে", en: "Prototype: open any of the four surfaces from here" },
   student: { bn: "শিক্ষার্থী", en: "Student" },
+  since: { bn: "শুরু {d}", en: "Since {d}" },
   guardian: { bn: "অভিভাবক", en: "Parent" },
   institution: { bn: "প্রতিষ্ঠান", en: "Institution" },
   studio: { bn: "কনটেন্ট স্টুডিও ও অ্যাডমিন", en: "Content studio and admin" },

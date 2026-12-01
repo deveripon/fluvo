@@ -15,26 +15,26 @@ import { fill, type ResolvedCopy } from "@/i18n/copy";
 import { haptic } from "@/lib/haptics";
 import { localId } from "@/lib/id";
 import { cn } from "@/lib/utils";
-import { latestDay, sentencesOfDay, wordsOfDay } from "@/lib/vocab";
-import { useAccount } from "@/stores/account-store";
+import { latestDay, sentencesOfDay, speak, wordsOfDay } from "@/lib/vocab";
+import { phraseSetById } from "@/lib/grammar";
 import { useVocab } from "@/stores/vocab-store";
 import { talkCopy } from "./copy";
-import { parseReply, TALK_LIMITS, TALK_ROLES, type TalkRequest, type TalkRole } from "./roles";
+import { greetingFor, parseReply, ROLE_PHRASES, TALK_LIMITS, TALK_ROLES, type TalkRequest, type TalkRole } from "./roles";
 import { talkActions, usedToday, useTalkStore, type TalkMessage } from "./talk-store";
 import { useRecognizer, useSpeaker } from "./use-speech";
 
 type Copy = ResolvedCopy<typeof talkCopy>;
 
-/** Each scenario: its one picture, its name and the coach's opening line (always English). */
-const ROLE: Record<TalkRole, { art: string; name: (c: Copy) => string; sub: (c: Copy) => string; greet: string }> = {
-  standup: { art: "busts-in-silhouette", name: (c) => c.standup, sub: (c) => c.standupSub, greet: "Good morning, Ripon! Let's do a quick stand-up. What did you work on yesterday?" },
-  client: { art: "handshake", name: (c) => c.client, sub: (c) => c.clientSub, greet: "Hi Ripon, thanks for joining the call. How is the website coming along this week?" },
-  interview: { art: "identification-card", name: (c) => c.interview, sub: (c) => c.interviewSub, greet: "Hello Ripon, nice to meet you. To start, could you tell me a little about yourself and the work you do?" },
-  smalltalk: { art: "hot-beverage", name: (c) => c.smalltalk, sub: (c) => c.smalltalkSub, greet: "Hey Ripon! We have a few minutes before the meeting. How has your day been so far?" },
-  free: { art: "speech-balloon", name: (c) => c.free, sub: (c) => c.freeSub, greet: "Hi Ripon! What would you like to talk about today?" },
+/** Each scenario: its one picture and its name. The opening line comes from greetingFor, with the learner's name. */
+const ROLE: Record<TalkRole, { art: string; name: (c: Copy) => string; sub: (c: Copy) => string }> = {
+  standup: { art: "busts-in-silhouette", name: (c) => c.standup, sub: (c) => c.standupSub },
+  client: { art: "handshake", name: (c) => c.client, sub: (c) => c.clientSub },
+  interview: { art: "identification-card", name: (c) => c.interview, sub: (c) => c.interviewSub },
+  smalltalk: { art: "hot-beverage", name: (c) => c.smalltalk, sub: (c) => c.smalltalkSub },
+  free: { art: "speech-balloon", name: (c) => c.free, sub: (c) => c.freeSub },
 };
 
-const greetingOf = (role: TalkRole): TalkMessage => ({ id: `greet-${role}`, role: "assistant", text: ROLE[role].greet });
+const greetingOf = (role: TalkRole, name?: string): TalkMessage => ({ id: `greet-${role}`, role: "assistant", text: greetingFor(role, name) });
 
 type Failure = { kind: "setup" } | { kind: "error"; message: string };
 
@@ -43,12 +43,14 @@ export function TalkView() {
   const c = useCopy(talkCopy);
   const { fmt } = usePrefs();
   const reduce = useReducedMotion();
-  const seed = useAccount((s) => s.profile.avatarSeed);
+  const profile = useVocab((s) => s.profile);
+  const seed = profile?.avatarSeed ?? "fluvo";
   const rate = useVocab((s) => s.settings.rate);
   const saved = useTalkStore();
   const role = saved.role;
   const stored = saved.chats[role];
-  const messages = useMemo(() => (stored?.length ? stored : [greetingOf(role)]), [stored, role]);
+  const messages = useMemo(() => (stored?.length ? stored : [greetingOf(role, profile?.name)]), [stored, role, profile?.name]);
+  const phrases = useMemo(() => phraseSetById(ROLE_PHRASES[role])?.phrases ?? [], [role]);
 
   const [draft, setDraft] = useState("");
   const [live, setLive] = useState<{ id: string; text: string } | null>(null);
@@ -80,7 +82,7 @@ export function TalkView() {
       setDraft("");
       setLastSent(text);
       const mine: TalkMessage = { id: localId("me"), role: "user", text };
-      const base = [...(history.length ? history : [greetingOf(role)]), mine].slice(-TALK_LIMITS.turns);
+      const base = [...(history.length ? history : [greetingOf(role, profile?.name)]), mine].slice(-TALK_LIMITS.turns);
       talkActions.setChat(role, base);
       const id = localId("coach");
       setLive({ id, text: "" });
@@ -91,6 +93,9 @@ export function TalkView() {
         messages: base.map((m) => ({ role: m.role, content: (m.role === "assistant" ? parseReply(m.text).say || m.text : m.text).slice(0, TALK_LIMITS.chars) })),
         words: today.words,
         sentences: today.sentences,
+        name: profile?.name?.slice(0, TALK_LIMITS.name),
+        about: profile?.about?.slice(0, TALK_LIMITS.about),
+        phrases: phrases.slice(0, TALK_LIMITS.phrases).map((p) => p.en.slice(0, TALK_LIMITS.phraseChars)),
       };
       let reply = "";
       try {
@@ -125,7 +130,7 @@ export function TalkView() {
         }
       }
     },
-    [messages, role, today, speaker, saved.voice, rate, c.errorGeneric, c.errorOffline],
+    [messages, role, today, speaker, saved.voice, rate, c.errorGeneric, c.errorOffline, profile?.name, profile?.about, phrases],
   );
 
   const onHeard = useCallback((text: string) => void send(text), [send]);
@@ -250,6 +255,8 @@ export function TalkView() {
         {messages.map((m) => (
           <Bubble key={m.id} m={m} c={c} seed={seed} hint={saved.hint} speaking={speaker.speakingId === m.id} onSpeak={() => (speaker.speakingId === m.id ? speaker.stop() : speaker.speak(m.id, parseReply(m.text).say, rate))} onSpeakBetter={(t) => speaker.speak(`${m.id}-b`, t, rate)} canSpeak={speaker.supported} />
         ))}
+
+        {!stored?.length && phrases.length > 0 && <PhraseHelp phrases={phrases} c={c} rate={rate} onUse={(t) => setDraft(t)} />}
 
         {!stored?.length && today.chips.length > 0 && (
           <div className="rounded-2xl bg-muted/60 p-3">
@@ -413,6 +420,44 @@ function Bubble({ m, c, seed, hint, speaking, streaming, canSpeak, onSpeak, onSp
       </div>
     </motion.div>
   );
+}
+
+/** Lines from Learn → Work phrases for this scenario: hear one, or put it in the box to say or send. */
+function PhraseHelp({ phrases, c, rate, onUse }: { phrases: { en: string; bn: string }[]; c: Copy; rate: number; onUse: (text: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const list = open ? phrases : phrases.slice(0, 3);
+  return (
+    <div className="rounded-2xl bg-lagoon-soft p-3 text-lagoon-ink">
+      <p className="mb-2 text-[13px] font-medium">{c.phrasesTitle}</p>
+      <ul className="space-y-1.5">
+        {list.map((p) => (
+          <li key={p.en} className="flex items-center gap-1.5 rounded-xl bg-card/80 py-1 pr-1 pl-3 text-foreground ring-1 ring-lagoon/15">
+            <button type="button" onClick={() => onUse(p.en)} className="min-w-0 flex-1 py-1.5 text-left text-[14px] leading-snug" lang="en" aria-label={fill(c.usePhrase, { p: p.en })}>
+              {p.en}
+            </button>
+            <button
+              type="button"
+              onClick={() => speakPhrase(p.en, rate)}
+              className="grid size-9 shrink-0 place-items-center rounded-lg text-lagoon hover:bg-lagoon-soft"
+              aria-label={fill(c.hearPhrase, { p: p.en })}
+            >
+              <Volume2 className="size-4" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {phrases.length > 3 && (
+        <button type="button" onClick={() => setOpen((v) => !v)} className="mt-2 text-[13px] font-medium underline-offset-2 hover:underline">
+          {open ? c.fewerPhrases : fill(c.morePhrases, { n: String(phrases.length - 3) })}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function speakPhrase(text: string, rate: number) {
+  haptic("tap");
+  speak(text, rate);
 }
 
 function Thinking({ c }: { c: Copy }) {

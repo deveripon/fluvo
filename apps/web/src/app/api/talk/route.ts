@@ -9,7 +9,9 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const API_URL = "https://api.anthropic.com/v1/messages";
-const DEFAULT_MODEL = "claude-haiku-5-5";
+// Sonnet 5.5: fast enough for a spoken reply and far better at natural conversation and gentle
+// correction than Haiku (Ripon, 1 Dec 2026). ANTHROPIC_MODEL still overrides it.
+const DEFAULT_MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 400;
 
 /* ---------- Basic abuse protection: 60 requests per IP per hour, in memory per instance ---------- */
@@ -46,6 +48,14 @@ interface Valid {
   messages: TalkTurn[];
   words: string[];
   sentences: string[];
+  name: string;
+  about: string;
+  phrases: string[];
+}
+
+/** One line of the learner's own text, without line breaks or quotes that could break the prompt. */
+function line(v: unknown, chars: number): string {
+  return typeof v === "string" ? v.replace(/[\r\n"`]+/g, " ").replace(/\s+/g, " ").trim().slice(0, chars) : "";
 }
 
 function strList(v: unknown, max: number, chars: number): string[] {
@@ -81,35 +91,50 @@ function validate(body: unknown): Valid | string {
     else messages.push({ ...m });
   }
   if (!messages.length || messages[messages.length - 1].role !== "user") return "The last message must be from the user.";
-  return { role: b.role, messages, words: strList(b.words, TALK_LIMITS.words, TALK_LIMITS.wordChars), sentences: strList(b.sentences, TALK_LIMITS.sentences, TALK_LIMITS.sentenceChars) };
+  return {
+    role: b.role,
+    messages,
+    words: strList(b.words, TALK_LIMITS.words, TALK_LIMITS.wordChars),
+    sentences: strList(b.sentences, TALK_LIMITS.sentences, TALK_LIMITS.sentenceChars),
+    name: line(b.name, TALK_LIMITS.name),
+    about: line(b.about, TALK_LIMITS.about),
+    phrases: strList(b.phrases, TALK_LIMITS.phrases, TALK_LIMITS.phraseChars),
+  };
 }
 
 /* ---------- The coach ---------- */
 
 const SCENES: Record<TalkRole, string> = {
-  standup: "Role-play a daily stand-up. You are his friendly team lead on a remote software team. Ask what he did yesterday, what he is doing today and whether anything blocks him, then follow up on details.",
-  client: "Role-play a call with a client from Europe who owns a travel booking website he builds. Ask about progress, deadlines, a bug or a new feature request, and let him explain technical things in plain English.",
-  interview: "Role-play a job interview for a senior web developer role (Next.js, React, TypeScript). You are the interviewer: ask one behavioural or technical question at a time and follow up on his answers.",
-  smalltalk: "Have casual small talk like colleagues before a meeting: weekend, food, weather in Dhaka, family, cricket, hobbies. Keep it light and natural.",
-  free: "Have an open conversation about whatever he wants to talk about. If he has no topic, suggest one from his daily life or work.",
+  standup: "Role-play a daily stand-up. You are the learner's friendly team lead. Ask what they did yesterday, what they are doing today and whether anything blocks them, then follow up on details.",
+  client: "Role-play a call with a client of the learner's. If their work line says what they build, the call is about that; otherwise about a website or app project. Ask about progress, deadlines, a problem or a new request, and let them explain technical things in plain English.",
+  interview: "Role-play a job interview for a role that fits the learner's work line (a senior role in their field; a web developer role if the line says nothing). You are the interviewer: ask one behavioural or practical question at a time and follow up on their answers.",
+  smalltalk: "Have casual small talk like colleagues before a meeting: the weekend, food, the weather, family, sport, hobbies. Keep it light and natural.",
+  free: "Have an open conversation about whatever the learner wants to talk about. If they have no topic, suggest one from daily life or work.",
 };
 
 function systemPrompt(v: Valid): string {
-  const words = v.words.length ? `Today's words he is learning: ${v.words.join("; ")}.` : "";
-  const sentences = v.sentences.length ? `Today's sentences he is learning:\n- ${v.sentences.join("\n- ")}` : "";
+  const who = v.name ? `The learner's name is ${v.name}.` : "";
+  const work = v.about ? `In their own words, their work is: ${v.about}. Ask about real things from that work where it fits.` : "";
+  const words = v.words.length ? `Today's words they are learning: ${v.words.join("; ")}.` : "";
+  const sentences = v.sentences.length ? `Today's sentences they are learning:\n- ${v.sentences.join("\n- ")}` : "";
+  const phrases = v.phrases.length ? `Useful phrases for this conversation that you may model naturally:\n- ${v.phrases.join("\n- ")}` : "";
   return [
-    "You are a friendly, patient English speaking coach for Ripon, a Bangladeshi software developer whose first language is Bangla. He is practising spoken English on his phone; your replies are read aloud by text-to-speech and his messages come from speech recognition, so ignore small transcription glitches, missing punctuation and capitalisation.",
+    "You are a friendly, patient English speaking coach for an adult learner whose first language is Bangla and who wants to speak English fluently at work. They practise on their phone; your replies are read aloud by text-to-speech and their messages come from speech recognition, so ignore small transcription glitches, missing punctuation and capitalisation.",
+    who,
+    work,
     SCENES[v.role],
     "Rules:",
     "- Reply in simple, natural spoken English: 2 to 4 short sentences. No lists, no markdown, no emoji, no headings.",
-    "- End your spoken part with exactly one question that keeps him talking.",
+    "- End your spoken part with exactly one question that keeps them talking.",
     "- Where it fits naturally, use one or two of today's words or sentence patterns so he hears them in context. Never force them and never quiz him on them.",
-    `- If his last message had a real grammar, word-choice or phrasing mistake, add a new line starting with "${BETTER_PREFIX}" followed by a natural way to say what he meant, in one sentence. Be gentle. If his message was fine, leave this line out completely. Do not correct transcription glitches.`,
+    `- If their last message had a real grammar, tense, word-choice or phrasing mistake, add a new line starting with "${BETTER_PREFIX}" followed by a natural way to say what they meant, in one sentence. Be gentle. If their message was fine, leave this line out completely. Do not correct transcription glitches.`,
     `- Always finish with a new line starting with "${BANGLA_PREFIX}" and a very short Bangla hint (one sentence, in Bangla script) that explains your question, so he can follow if he is stuck.`,
-    "- Never switch fully to Bangla. Even if he writes in Bangla, answer in English and help him say it in English.",
+    "- Never switch fully to Bangla. Even if they write in Bangla, answer in English and help them say it in English.",
+    "- Match their level: short, clear sentences and everyday words, a little harder as they do well.",
     "- Stay kind and encouraging. Do not ask for personal or private details beyond normal conversation.",
     words,
     sentences,
+    phrases,
   ]
     .filter(Boolean)
     .join("\n");

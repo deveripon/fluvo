@@ -28,14 +28,20 @@ const CLOSE_HREF = "/practice";
 const POOL = { words: WORDS, sentences: SENTENCES };
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
+/** Questions per set; a new set is added before the last one is answered, so a drill never ends. */
+const SET = 10;
+
 /**
- * A ten-question drill in the PLUS-MCQ player: one question at a time, Check, then the panel with
- * the explanation and Continue. Every answer grades its word or sentence in the memory model.
+ * An endless drill in the PLUS-MCQ player (Ripon, 1 Dec 2026: practice never finishes): one
+ * question at a time, Check, then the panel with the explanation and Continue. Sets of ten keep
+ * coming; the top bar shows how many were answered, the accuracy and the combo, and "End" shows
+ * the results so far. Every answer grades its word or sentence in the memory model.
  */
 export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: string; source?: string }) {
   const c = useCopy(drillCopy);
   const fmt = useFormat();
   const grade = useVocab((s) => s.grade);
+  const recordCombo = useVocab((s) => s.recordCombo);
   // Questions are built only once this phone's saved progress has loaded.
   const hydrated = useSyncExternalStore(
     (cb) => useVocab.persist.onFinishHydration(cb),
@@ -44,10 +50,13 @@ export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: 
   );
   const from = parseSource(source);
   const [seed, setSeed] = useState(newSeed);
-  const questions = useMemo<Question[] | null>(() => {
+  const first = useMemo<Question[] | null>(() => {
     if (!hydrated) return null;
     return buildRound({ items: itemsFor(from, dayId, useVocab.getState()), kind, pool: POOL, rng: seeded(seed) });
   }, [hydrated, from, dayId, kind, seed]);
+  /** Sets added after the first, with keys made unique per set. */
+  const [extra, setExtra] = useState<Question[]>([]);
+  const questions = useMemo(() => (first ? [...first, ...extra] : null), [first, extra]);
 
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<(Resolved | undefined)[]>([]);
@@ -57,11 +66,17 @@ export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: 
   const startedAt = useRef(0);
   const [seconds, setSeconds] = useState(0);
 
+  const end = useCallback(() => {
+    setSeconds(Math.round((Date.now() - startedAt.current) / 1000));
+    setDone(true);
+    window.scrollTo({ top: 0 });
+  }, []);
+
   const q = questions?.[index];
   // The round clock starts when its questions are ready.
   useEffect(() => {
     startedAt.current = Date.now();
-  }, [questions]);
+  }, [first]);
 
   const onResolve = useCallback(
     (r: Resolved) => {
@@ -78,25 +93,35 @@ export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: 
         const n = combo + 1;
         setCombo(n);
         setBestCombo((b) => Math.max(b, n));
+        recordCombo(n);
       }
     },
-    [q, results, index, grade, combo],
+    [q, results, index, grade, combo, recordCombo],
   );
 
   const onContinue = useCallback(() => {
     if (!questions) return;
-    if (index < questions.length - 1) {
+    // Add the next set while one question of this set is still left, so Continue never stops.
+    let total = questions.length;
+    if (index >= questions.length - 2) {
+      const set = Math.floor(questions.length / SET) + 1;
+      const next = buildRound({ items: itemsFor(from, dayId, useVocab.getState()), kind, pool: POOL, rng: seeded(seed + set) }).map((x) => ({ ...x, key: `s${set}-${x.key}` }));
+      if (next.length) {
+        setExtra((list) => [...list, ...next]);
+        total += next.length;
+      }
+    }
+    if (index + 1 < total) {
       setIndex(index + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      setSeconds(Math.round((Date.now() - startedAt.current) / 1000));
-      setDone(true);
-      window.scrollTo({ top: 0 });
+      end();
     }
-  }, [questions, index]);
+  }, [questions, index, from, dayId, kind, seed, end]);
 
   const again = () => {
     setSeed(newSeed());
+    setExtra([]);
     setIndex(0);
     setResults([]);
     setCombo(0);
@@ -130,13 +155,26 @@ export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: 
     );
   }
 
-  if (done) return <DrillResult questions={questions} results={results} bestCombo={bestCombo} seconds={seconds} closeHref={CLOSE_HREF} onAgain={again} />;
+  const answered = results.filter(Boolean).length;
+  if (done) {
+    const upTo = Math.max(1, results.reduce((last, r, i) => (r ? i + 1 : last), 0));
+    return <DrillResult questions={questions.slice(0, upTo)} results={results.slice(0, upTo)} bestCombo={bestCombo} seconds={seconds} closeHref={CLOSE_HREF} onAgain={again} />;
+  }
 
-  const progress = questions.map((_, i) => (results[i] ? (results[i]!.outcome === "wrong" ? ("wrong" as const) : ("correct" as const)) : ("pending" as const)));
+  // The bar shows the current set of ten; the count beside it keeps going.
+  const setStart = Math.floor(index / SET) * SET;
+  const progress = questions.slice(setStart, setStart + SET).map((_, j) => {
+    const r = results[setStart + j];
+    return r ? (r.outcome === "wrong" ? ("wrong" as const) : ("correct" as const)) : ("pending" as const);
+  });
+  const right = results.filter((r) => r && r.outcome !== "wrong").length;
   const top = (
     <>
-      <SegmentProgress items={progress} current={index} />
-      <span className="num shrink-0 text-sm font-semibold text-muted-foreground">{fill(c.counter, { i: fmt.num(index + 1), n: fmt.num(questions.length) })}</span>
+      <SegmentProgress items={progress} current={index - setStart} />
+      <span className="num shrink-0 text-sm font-semibold text-muted-foreground" aria-label={fill(c.answeredLabel, { n: fmt.num(answered), p: fmt.pct(answered ? right / answered : 0) })}>
+        {fmt.num(answered)}
+        {answered > 0 && <span className="ml-1 font-medium opacity-80">· {fmt.pct(right / answered)}</span>}
+      </span>
       <span className={cn("flex shrink-0 items-center gap-0.5 rounded-full py-0.5 pr-2 pl-1 text-sm font-bold transition-colors", combo > 0 ? "bg-marigold-soft text-marigold-ink" : "text-muted-foreground/60")} aria-label={fill(c.combo, { n: fmt.num(combo) })}>
         <LiveEmoji name="fire" size={22} react={combo > 0 ? combo : undefined} className={cn(combo === 0 && "opacity-40 grayscale")} />
         <AnimatePresence mode="popLayout" initial={false}>
@@ -145,10 +183,15 @@ export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: 
           </motion.span>
         </AnimatePresence>
       </span>
+      {answered > 0 && (
+        <Button variant="ghost" size="sm" className="shrink-0" onClick={end}>
+          {c.end}
+        </Button>
+      )}
     </>
   );
 
-  const common: Omit<KindProps<Question>, "q"> = { top, closeHref: CLOSE_HREF, resolved: results[index], onResolve, onContinue, isLast: index === questions.length - 1 };
+  const common: Omit<KindProps<Question>, "q"> = { top, closeHref: CLOSE_HREF, resolved: results[index], onResolve, onContinue, isLast: false };
   switch (q.kind) {
     case "meaning":
     case "blank":

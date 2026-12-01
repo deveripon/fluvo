@@ -10,25 +10,45 @@ import { Pill } from "@/components/shared/pill";
 import { useFormat, usePrefs } from "@/components/providers/prefs-provider";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
-import { DAYS, SENTENCES, WORDS, dayLabel, sentencesOfDay } from "@/lib/vocab";
+import { DAYS, SENTENCES, WORDS, dayLabel, latestDay, sentencesOfDay } from "@/lib/vocab";
+import { IDIOMS, IRREGULAR_VERBS, MISTAKES, PHRASE_SETS, TENSES } from "@/lib/grammar";
 import { useVocab } from "@/stores/vocab-store";
+import { grammarCopy } from "@/features/vocab/grammar/copy";
+import { MaterialTile } from "@/features/vocab/grammar/parts";
 import { learnCopy } from "./copy";
 import { DayBook } from "./day-book";
+import { SentenceCard } from "./sentence-card";
 import { allStats, dayStats } from "./stats";
+
+const PHRASE_COUNT = PHRASE_SETS.reduce((n, p) => n + p.phrases.length, 0);
+/** Today's sentences shown on Learn before the link to all of them. */
+const TODAY_SENTENCES = 3;
 
 /** Newest first; the list never loses a day. */
 const NEWEST_FIRST = DAYS.map((d, i) => ({ day: d, no: i + 1 })).reverse();
 
 /**
- * The Learn tab, cloned from PLUS-MCQ's subject shelf: every day is a small book with its first
- * word's 3D picture on the cover and its progress under it.
+ * The Learn tab, cloned from PLUS-MCQ's subject shelf: the learning material (sentences, tenses,
+ * irregular verbs, idioms, work phrases, common mistakes), today's sentences, and every day as a
+ * small book with its first word's 3D picture on the cover and its progress under it.
  */
 export function LearnView() {
   const c = useCopy(learnCopy);
+  const g = useCopy(grammarCopy);
   const fmt = useFormat();
   const { locale } = usePrefs();
   const cards = useVocab((s) => s.cards);
   const all = allStats(cards);
+  const latest = latestDay();
+  const todays = latest ? sentencesOfDay(latest.id) : [];
+  const tiles = [
+    { href: "/learn/sentences", emoji: "speech-balloon", title: g.sentencesTile, sub: fill(g.sentencesTileSub, { n: fmt.num(SENTENCES.length) }), look: "bg-lagoon-soft text-lagoon-ink" },
+    { href: "/learn/tenses", emoji: "hourglass-not-done", title: g.tensesTile, sub: fill(g.tensesTileSub, { n: fmt.num(TENSES.length) }), look: "bg-marigold-soft text-marigold-ink" },
+    { href: "/learn/verbs", emoji: "running-shoe", title: g.verbsTile, sub: fill(g.verbsTileSub, { n: fmt.num(IRREGULAR_VERBS.length) }), look: "bg-brand-soft text-brand-ink" },
+    { href: "/learn/idioms", emoji: "light-bulb", title: g.idiomsTile, sub: fill(g.idiomsTileSub, { n: fmt.num(IDIOMS.length) }), look: "bg-rose-soft text-rose-ink" },
+    { href: "/learn/phrases", emoji: "handshake", title: g.phrasesTile, sub: fill(g.phrasesTileSub, { n: fmt.num(PHRASE_SETS.length), m: fmt.num(PHRASE_COUNT) }), look: "bg-coral-soft text-coral-ink" },
+    { href: "/learn/mistakes", emoji: "magnifying-glass-tilted-left", title: g.mistakesTile, sub: fill(g.mistakesTileSub, { n: fmt.num(MISTAKES.length) }), look: "bg-muted text-foreground" },
+  ];
 
   return (
     <>
@@ -46,7 +66,27 @@ export function LearnView() {
         <Stat value={fmt.num(all.mastered)} label={c.mastered} tone={all.mastered ? "text-primary" : undefined} />
       </div>
 
-      <Section title={c.days} description={c.daysNote} className="pt-5">
+      <Section title={g.hubTitle} description={g.hubSub} className="pt-5">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {tiles.map((t, i) => (
+            <li key={t.href}>
+              <MaterialTile {...t} index={i} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {todays.length > 0 && (
+        <Section title={g.todaySentences} href="/learn/sentences" linkLabel={g.allSentences}>
+          <ul className="space-y-2.5">
+            {todays.slice(0, TODAY_SENTENCES).map((x) => (
+              <SentenceCard key={x.id} sentence={x} />
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title={c.days} description={c.daysNote}>
         <ul className="space-y-2.5">
           {NEWEST_FIRST.map(({ day, no }, i) => {
             const st = dayStats(day.id, cards);

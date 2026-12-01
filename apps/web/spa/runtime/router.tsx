@@ -164,9 +164,16 @@ class Boundary extends Component<{ resetKey: string; children?: ReactNode }, { e
     return props.resetKey !== state.key ? { error: null, key: props.resetKey } : null;
   }
   componentDidCatch(error: Error, info: ErrorInfo) {
+    // A client page that calls redirect() while rendering (the root page does) moves on instead of
+    // showing the error screen; the new location resets this boundary.
+    if (error instanceof RedirectSignal) {
+      navigate(error.href, { replace: true });
+      return;
+    }
     console.error(error, info.componentStack);
   }
   render() {
+    if (this.state.error instanceof RedirectSignal) return null;
     if (this.state.error) return createElement(ErrorPage, { error: this.state.error, retry: () => this.setState({ error: null }) });
     return this.props.children;
   }

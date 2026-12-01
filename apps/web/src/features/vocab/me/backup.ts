@@ -1,18 +1,21 @@
 import type { Card } from "@/lib/fsrs";
-import type { DayLog, VocabSettings } from "@/stores/vocab-store";
+import { parseProfile, type VocabProfile } from "@/lib/profile";
+import { NO_RECORDS, type DayLog, type VocabRecords, type VocabSettings } from "@/stores/vocab-store";
 
-/** What a backup file holds: the whole vocab store minus its actions. */
+/** What a backup file holds: the whole vocab store minus its actions. Version 2 adds the profile. */
 export interface Backup {
   app: "fluvo";
-  version: 1;
+  version: 2;
   exportedAt: string;
   cards: Record<string, Card>;
   log: Record<string, DayLog>;
   settings: VocabSettings;
+  profile: VocabProfile | null;
+  records: VocabRecords;
 }
 
-export function makeBackup(state: { cards: Record<string, Card>; log: Record<string, DayLog>; settings: VocabSettings }, now = Date.now()): Backup {
-  return { app: "fluvo", version: 1, exportedAt: new Date(now).toISOString(), cards: state.cards, log: state.log, settings: state.settings };
+export function makeBackup(state: { cards: Record<string, Card>; log: Record<string, DayLog>; settings: VocabSettings; profile: VocabProfile | null; records: VocabRecords }, now = Date.now()): Backup {
+  return { app: "fluvo", version: 2, exportedAt: new Date(now).toISOString(), cards: state.cards, log: state.log, settings: state.settings, profile: state.profile, records: state.records };
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -32,9 +35,10 @@ function isDayLog(v: unknown): v is DayLog {
 /**
  * Reads a backup file's JSON. Every card and day must have the right shape, or the whole file is
  * refused, so a wrong file can never half-overwrite progress. Settings are optional: any that are
- * missing or out of range keep the phone's current value.
+ * missing or out of range keep the phone's current value. A version 1 file has no profile, and a
+ * malformed profile is dropped, so either way the phone keeps its own (`profile: undefined`).
  */
-export function parseBackup(text: string, current: VocabSettings): Omit<Backup, "app" | "version" | "exportedAt"> | null {
+export function parseBackup(text: string, current: VocabSettings): (Omit<Backup, "app" | "version" | "exportedAt" | "profile"> & { profile?: VocabProfile }) | null {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -61,6 +65,11 @@ export function parseBackup(text: string, current: VocabSettings): Omit<Backup, 
     autoSpeak: typeof s.autoSpeak === "boolean" ? s.autoSpeak : current.autoSpeak,
     rate: isNum(s.rate) && s.rate >= 0.7 && s.rate <= 1.1 ? s.rate : current.rate,
     dailyGoal: isNum(s.dailyGoal) && s.dailyGoal >= 1 && s.dailyGoal <= 500 ? Math.round(s.dailyGoal) : current.dailyGoal,
+    voice: typeof s.voice === "string" ? s.voice.slice(0, 200) : current.voice,
   };
-  return { cards, log, settings };
+  const profile = parseProfile(raw.profile) ?? undefined;
+  const r = isObj(raw.records) ? raw.records : {};
+  const count = (v: unknown) => (isNum(v) && v >= 0 ? Math.floor(v) : 0);
+  const records: VocabRecords = { ...NO_RECORDS, bestSession: count(r.bestSession), bestCombo: count(r.bestCombo), grammarAnswered: count(r.grammarAnswered), grammarCorrect: Math.min(count(r.grammarCorrect), count(r.grammarAnswered)) };
+  return { cards, log, settings, profile, records };
 }

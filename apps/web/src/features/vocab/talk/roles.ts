@@ -20,10 +20,36 @@ export interface TalkRequest {
   words?: string[];
   /** Today's sentences in English. */
   sentences?: string[];
+  /** What the learner wants to be called, from their profile. */
+  name?: string;
+  /** The learner's own line about their work, from their profile. */
+  about?: string;
+  /** Phrases for this scenario the coach may model. */
+  phrases?: string[];
 }
 
 /** Limits enforced by the route and respected by the screen. */
-export const TALK_LIMITS = { turns: 20, chars: 1000, words: 60, wordChars: 80, sentences: 12, sentenceChars: 300, bodyBytes: 48_000 } as const;
+export const TALK_LIMITS = { turns: 20, chars: 1000, words: 60, wordChars: 80, sentences: 12, sentenceChars: 300, bodyBytes: 48_000, name: 40, about: 160, phrases: 10, phraseChars: 160 } as const;
+
+/** The phrase set from Learn → Work phrases that fits each scenario. */
+export const ROLE_PHRASES: Record<TalkRole, string> = { standup: "standup", client: "client", interview: "interview", smalltalk: "smalltalk", free: "clarify" };
+
+/** The coach's opening line, in English, with the learner's name when there is one. */
+export function greetingFor(role: TalkRole, name?: string): string {
+  const n = name?.trim() ? `, ${name.trim()}` : "";
+  switch (role) {
+    case "standup":
+      return `Good morning${n}! Let's do a quick stand-up. What did you work on yesterday?`;
+    case "client":
+      return `Hi${n}, thanks for joining the call. How is the project coming along this week?`;
+    case "interview":
+      return `Hello${n}, nice to meet you. To start, could you tell me a little about yourself and the work you do?`;
+    case "smalltalk":
+      return `Hey${n}! We have a few minutes before the meeting. How has your day been so far?`;
+    case "free":
+      return `Hi${n}! What would you like to talk about today?`;
+  }
+}
 
 /** Line prefixes the coach uses for the correction and the Bangla hint (see the system prompt). */
 export const BETTER_PREFIX = "Better:";

@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useNow } from "@/hooks/use-clock";
 import { addDays, dayKey, dhakaHourNow } from "@/lib/day";
 import { DAYS, latestDay, wordsOfDay, type WordRef } from "@/lib/vocab";
+import { DEFAULT_SESSIONS } from "@/lib/profile";
 import { dueForecast, dueIds, hardIds, newIdsOfDay, newSentenceIdsOfDay, streakOf, useVocab } from "@/stores/vocab-store";
 
 /** Seconds a review card takes on average, for the "about N min" estimate. */
@@ -29,6 +30,10 @@ export interface TodayData {
   forecast: number[];
   hard: number;
   dayCount: number;
+  /** The learner's session start hours (the defaults until the profile has loaded). */
+  sessions: { morning: number; evening: number };
+  /** The coach switches to the evening note from this hour: two hours before the evening session. */
+  eveningFrom: number;
 }
 
 /**
@@ -40,6 +45,8 @@ export function useToday(): TodayData {
   const cards = useVocab((s) => s.cards);
   const log = useVocab((s) => s.log);
   const goal = useVocab((s) => s.settings.dailyGoal);
+  const morning = useVocab((s) => s.profile?.morning ?? DEFAULT_SESSIONS.morning);
+  const evening = useVocab((s) => s.profile?.evening ?? DEFAULT_SESSIONS.evening);
 
   return useMemo(() => {
     const state = { cards, log };
@@ -71,6 +78,8 @@ export function useToday(): TodayData {
       forecast: dueForecast(state, 7, today),
       hard: hardIds(state).length,
       dayCount: DAYS.length,
+      sessions: { morning, evening },
+      eveningFrom: Math.max(12, evening - 2),
     };
-  }, [now, cards, log, goal]);
+  }, [now, cards, log, goal, morning, evening]);
 }

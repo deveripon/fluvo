@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,10 +14,24 @@ import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { promptInstall, usePwaInstall } from "@/lib/pwa-install";
 import { speak } from "@/lib/vocab";
+import { englishVoices, onVoicesChanged } from "@/lib/voice";
 import { useVocab } from "@/stores/vocab-store";
+import { TimesFields } from "@/features/vocab/profile/profile-fields";
+import { useSessions } from "@/features/vocab/profile/use-profile";
 import { meCopy } from "./copy";
 
 const GOALS = ["30", "50", "80"] as const;
+
+/** The English voices this browser offers, refreshed when it finishes loading them. */
+function useEnglishVoices() {
+  const [voices, setVoices] = useState<{ uri: string; name: string; lang: string }[]>([]);
+  useEffect(() => {
+    const read = () => setVoices(englishVoices().map((v) => ({ uri: v.voiceURI, name: v.name, lang: v.lang })));
+    read();
+    return onVoicesChanged(read);
+  }, []);
+  return voices;
+}
 
 /** Practice settings from the vocab store, then language and theme, then installing the app. */
 export function MeSettings() {
@@ -25,6 +40,10 @@ export function MeSettings() {
   const settings = useVocab((s) => s.settings);
   const setSetting = useVocab((s) => s.setSetting);
   const install = usePwaInstall();
+  const voices = useEnglishVoices();
+  const sessions = useSessions();
+  const hasProfile = useVocab((s) => Boolean(s.profile));
+  const updateProfile = useVocab((s) => s.updateProfile);
   const goal = (GOALS as readonly string[]).includes(String(settings.dailyGoal)) ? (String(settings.dailyGoal) as (typeof GOALS)[number]) : "50";
   const rateText = fill(c.rateValue, { n: fmt.num(settings.rate, { minimumFractionDigits: 1, maximumFractionDigits: 2 }) });
 
@@ -62,6 +81,30 @@ export function MeSettings() {
             {c.testVoice}
           </Button>
         </div>
+        {voices.length > 0 && (
+          <div className="px-4 py-3.5">
+            <label htmlFor="fluvo-voice" className="text-[15px]">
+              {c.voice}
+            </label>
+            <select
+              id="fluvo-voice"
+              value={voices.some((v) => v.uri === settings.voice) ? settings.voice : ""}
+              onChange={(e) => {
+                setSetting("voice", e.target.value);
+                speak(c.testSentence, settings.rate, e.target.value);
+              }}
+              className="mt-2 h-12 w-full rounded-xl bg-card px-3 text-[16px] ring-1 ring-input outline-none focus:ring-2 focus:ring-ring"
+            >
+              <option value="">{c.voiceAuto}</option>
+              {voices.map((v) => (
+                <option key={v.uri} value={v.uri}>
+                  {`${v.name} (${v.lang})`}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-[13px] text-muted-foreground">{c.voiceSub}</p>
+          </div>
+        )}
         <div className="space-y-3 px-4 py-3.5">
           <div>
             <p className="text-[15px]">{c.goal}</p>
@@ -79,6 +122,25 @@ export function MeSettings() {
           />
         </div>
       </ListGroup>
+
+      {hasProfile && (
+        <ListGroup title={c.times} footer={c.timesSub}>
+          <div className="px-4 py-3.5">
+            <TimesFields
+              morning={sessions.morning}
+              evening={sessions.evening}
+              onMorning={(h) => {
+                updateProfile({ morning: h });
+                toast(c.saved, { duration: 1200 });
+              }}
+              onEvening={(h) => {
+                updateProfile({ evening: h });
+                toast(c.saved, { duration: 1200 });
+              }}
+            />
+          </div>
+        </ListGroup>
+      )}
 
       <ListGroup title={c.look}>
         <div className="space-y-3 px-4 py-3.5">

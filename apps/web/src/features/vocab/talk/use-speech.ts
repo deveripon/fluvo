@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useClientValue } from "@/hooks/use-hydrated";
+import { pickVoice } from "@/lib/voice";
 
 /* ---------- Speech recognition (Web Speech API, en-US) ---------- */
 
@@ -152,16 +153,16 @@ export function useSpeaker() {
     setSpeakingId(null);
   }, []);
 
-  const speak = useCallback((id: string, text: string, rate: number) => {
+  const speak = useCallback((id: string, text: string, rate: number, voiceURI?: string) => {
     if (!text.trim()) return;
     try {
       const synth = window.speechSynthesis;
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US";
-      u.rate = rate;
-      const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase() === "en-us");
+      const voice = pickVoice(voiceURI);
       if (voice) u.voice = voice;
+      u.lang = voice?.lang ?? "en-US";
+      u.rate = rate;
       u.onend = () => setSpeakingId((cur) => (cur === id ? null : cur));
       u.onerror = () => setSpeakingId((cur) => (cur === id ? null : cur));
       setSpeakingId(id);

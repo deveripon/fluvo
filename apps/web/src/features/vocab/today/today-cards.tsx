@@ -13,6 +13,7 @@ import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { addDays, dayKey } from "@/lib/day";
 import { dayLabel, speak, speakableWord, type WordRef } from "@/lib/vocab";
+import { hourLabel, sessionLabel } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 import { useVocab } from "@/stores/vocab-store";
 import { buildCoach } from "./coach";
@@ -63,9 +64,10 @@ export function StreakCard({ d }: { d: TodayData }) {
   const weekday = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-GB", { weekday: "narrow", timeZone: "Asia/Dhaka" });
   const long = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-GB", { weekday: "long", day: "numeric", month: "short", timeZone: "Asia/Dhaka" });
   const left = Math.max(0, d.goal - d.graded);
+  const { morning, evening } = d.sessions;
   const sessions = [
-    { key: "m", slot: c.morningSlot, what: c.morningWhat, done: d.morningDone, now: d.hour >= 8 && d.hour < 9 },
-    { key: "e", slot: c.eveningSlot, what: c.eveningWhat, done: d.eveningDone, now: d.hour >= 18 && d.hour < 19 },
+    { key: "m", slot: fill(c.morningSlot, { t: sessionLabel(morning, locale) }), what: c.morningWhat, done: d.morningDone, now: d.hour === morning },
+    { key: "e", slot: fill(c.eveningSlot, { t: sessionLabel(evening, locale) }), what: c.eveningWhat, done: d.eveningDone, now: d.hour === evening },
   ];
 
   return (
@@ -311,7 +313,7 @@ export function JumpIn({ day }: { day?: string }) {
   );
 }
 
-/** The coach note in the paper serif: new words in the morning, review and hard words from 4 PM. */
+/** The coach note in the paper serif: new words in the morning, review and hard words in the evening. */
 export function CoachCard({ d }: { d: TodayData }) {
   const c = useCopy(todayCopy);
   const { fmt, locale } = usePrefs();
@@ -320,6 +322,7 @@ export function CoachCard({ d }: { d: TodayData }) {
     n: fmt.num(note.vars.n ?? 0),
     h: fmt.num(note.vars.h ?? 0),
     day: d.latest ? dayLabel(d.latest.id, locale) : "",
+    t: hourLabel(note.vars.t === "morning" ? d.sessions.morning : d.sessions.evening, locale),
   };
   return (
     <section className="rounded-3xl bg-paper p-5 ring-1 ring-paper-line" aria-label={c.coach}>
@@ -332,7 +335,7 @@ export function CoachCard({ d }: { d: TodayData }) {
       </div>
       <p className="font-paper text-[1.1rem] leading-snug font-semibold">{fill(c[note.title], vars)}</p>
       <p className="mt-2 font-paper text-[15px] leading-relaxed text-foreground/80">{fill(c[note.body], vars)}</p>
-      {note.next && <p className="mt-2 font-paper text-[14px] text-muted-foreground">{c[note.next]}</p>}
+      {note.next && <p className="mt-2 font-paper text-[14px] text-muted-foreground">{fill(c[note.next], vars)}</p>}
       {note.actions.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
           {note.actions.map((a, i) => (

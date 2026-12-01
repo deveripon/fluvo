@@ -2,8 +2,17 @@ import { defineCopy } from "@/i18n/copy";
 
 export const meCopy = defineCopy({
   title: { bn: "আমি", en: "Me" },
-  name: { bn: "শাহাদাত হোসেন রিপন", en: "Shahadat Hussain Ripon" },
+  you: { bn: "তুমি", en: "You" },
   tagline: { bn: "প্রতিদিন ইংরেজি শিখছি · {n} দিনের শব্দ", en: "Learning English every day · {n} days of words" },
+  editProfile: { bn: "প্রোফাইল বদলাও", en: "Edit profile" },
+  changeTarget: { bn: "লক্ষ্য বদলাও", en: "Change target" },
+  records: { bn: "রেকর্ড", en: "Records" },
+  bestSession: { bn: "এক সেশনে সর্বোচ্চ কার্ড", en: "Most cards in a session" },
+  bestCombo: { bn: "সবচেয়ে লম্বা টানা ঠিক", en: "Longest run of right answers" },
+  grammar: { bn: "ব্যাকরণের খেলায় উত্তর", en: "Grammar game answers" },
+  grammarSub: { bn: "{p} ঠিক", en: "{p} right" },
+  times: { bn: "অনুশীলনের সময়", en: "Practice times" },
+  timesSub: { bn: "আজ পাতার দুই বেলা আর পরামর্শ এই সময় মেনে চলে", en: "Today's two sessions and the coach follow these times" },
   since: { bn: "শুরু {d}", en: "Since {d}" },
 
   stats: { bn: "আমার হিসাব", en: "My numbers" },
@@ -32,6 +41,9 @@ export const meCopy = defineCopy({
   slower: { bn: "ধীরে", en: "Slower" },
   faster: { bn: "দ্রুত", en: "Faster" },
   testVoice: { bn: "কণ্ঠ শোনো", en: "Test voice" },
+  voice: { bn: "ইংরেজি কণ্ঠ", en: "English voice" },
+  voiceAuto: { bn: "ফোনের সেরা কণ্ঠ (নিজে বাছবে)", en: "Best voice on this phone (automatic)" },
+  voiceSub: { bn: "শব্দ, উদাহরণ আর কথা বলার সঙ্গী এই কণ্ঠে পড়বে। 'Natural' বা 'Google' নামের কণ্ঠ সাধারণত সবচেয়ে স্বাভাবিক শোনায়।", en: "Words, examples and the Talk partner use this voice. Voices named Natural or Google usually sound the most human." },
   testSentence: { bn: "Let's ship this feature before the deadline.", en: "Let's ship this feature before the deadline." },
   noVoice: { bn: "এই ব্রাউজারে কণ্ঠ নেই", en: "This browser has no voice" },
   goal: { bn: "দৈনিক লক্ষ্য", en: "Daily goal" },
@@ -68,12 +80,12 @@ export const meCopy = defineCopy({
   restoreCta: { bn: "ফেরাও", en: "Restore" },
   restoreDone: { bn: "অগ্রগতি ফেরানো হয়েছে", en: "Progress restored" },
   reset: { bn: "সব অগ্রগতি মুছে ফেলো", en: "Reset all progress" },
-  resetSub: { bn: "শব্দ, রিভিশন ও ধারা শূন্য থেকে শুরু", en: "Words, reviews and streak start from zero" },
+  resetSub: { bn: "শব্দ, রিভিশন, ধারা ও রেকর্ড শূন্য থেকে শুরু। প্রোফাইল থাকবে।", en: "Words, reviews, streak and records start from zero. Your profile stays." },
   resetTitle: { bn: "সব অগ্রগতি মুছবে?", en: "Reset all progress?" },
   resetBody: { bn: "শেখা শব্দ, রিভিশনের সময়সূচি ও ধারা মুছে যাবে। এটি ফেরানো যাবে না, তাই আগে ব্যাকআপ নিয়ে রাখো।", en: "Learned words, the review schedule and your streak are deleted. This cannot be undone, so back up first." },
   resetCta: { bn: "মুছে ফেলো", en: "Reset" },
   resetDone: { bn: "অগ্রগতি মুছে ফেলা হয়েছে", en: "Progress reset" },
   cancel: { bn: "বাতিল", en: "Cancel" },
 
-  footer: { bn: "তোমার অগ্রগতি শুধু এই ফোনেই সংরক্ষিত থাকে। মাঝে মাঝে ব্যাকআপ নিয়ে রাখো।", en: "Your progress is saved on this device only. Back it up now and then." },
+  footer: { bn: "তোমার প্রোফাইল আর অগ্রগতি শুধু এই ফোনেই সংরক্ষিত থাকে। মাঝে মাঝে ব্যাকআপ নিয়ে রাখো।", en: "Your profile and progress are saved on this device only. Back them up now and then." },
 });

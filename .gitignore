@@ -9,3 +9,6 @@ coverage/
 
 # Static shareable build (pnpm build:spa)
 apps/web/dist-spa/
+
+# Route table written by the static build (spa/gen-routes.mjs)
+apps/web/spa/.generated/

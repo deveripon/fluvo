@@ -1,0 +1,128 @@
+[
+  {
+    "id": "standup",
+    "name": "Daily stand-up",
+    "bn": "ডেইলি স্ট্যান্ড-আপ",
+    "emoji": "busts-in-silhouette",
+    "use": "Short updates on yesterday, today and blockers",
+    "useBn": "গতকাল, আজ আর কোথায় আটকে আছ, তার ছোট আপডেট",
+    "phrases": [
+      { "en": "Yesterday I finished the login page.", "bn": "গতকাল আমি লগইন পেজটা শেষ করেছি।" },
+      { "en": "Today I'm going to work on the payment flow.", "bn": "আজ আমি পেমেন্টের অংশটা নিয়ে কাজ করব।" },
+      { "en": "I'm blocked on the API. I'm waiting for the backend team.", "bn": "API-তে আটকে আছি। ব্যাকএন্ড টিমের জন্য অপেক্ষা করছি।" },
+      { "en": "No blockers on my side.", "bn": "আমার দিক থেকে কোনো বাধা নেই।" },
+      { "en": "It took longer than I expected.", "bn": "যতটা ভেবেছিলাম, তার চেয়ে বেশি সময় লেগেছে।" },
+      { "en": "I should have it ready by the end of the day.", "bn": "দিনের শেষে এটা তৈরি হয়ে যাওয়ার কথা।" },
+      { "en": "I fixed the bug we talked about on Monday.", "bn": "সোমবার যে বাগ নিয়ে কথা বলেছিলাম, সেটা ঠিক করেছি।" },
+      { "en": "Can someone review my pull request today?", "bn": "আজ কেউ কি আমার pull request দেখে দিতে পারবে?" }
+    ]
+  },
+  {
+    "id": "meetings",
+    "name": "Meetings",
+    "bn": "মিটিং",
+    "emoji": "speech-balloon",
+    "use": "Agreeing, disagreeing politely and moving the meeting on",
+    "useBn": "একমত হওয়া, ভদ্রভাবে দ্বিমত করা আর মিটিং এগিয়ে নেওয়া",
+    "phrases": [
+      { "en": "I agree with you on that.", "bn": "এ ব্যাপারে আমি তোমার সাথে একমত।" },
+      { "en": "I see your point, but I have a different idea.", "bn": "তোমার কথা বুঝতে পারছি, তবে আমার একটা ভিন্ন ভাবনা আছে।" },
+      { "en": "Could we go back to the first point?", "bn": "আমরা কি প্রথম বিষয়টায় একটু ফিরে যেতে পারি?" },
+      { "en": "Let's take this offline.", "bn": "এটা মিটিংয়ের পরে আলাদা করে আলোচনা করি।" },
+      { "en": "Just to add to that, we also need tests.", "bn": "এর সাথে যোগ করি, আমাদের টেস্টও লাগবে।" },
+      { "en": "What's the next step?", "bn": "পরের ধাপ কী?" },
+      { "en": "Who is going to own this?", "bn": "এটার দায়িত্ব কে নেবে?" },
+      { "en": "Let's wrap up. Thanks, everyone.", "bn": "চলো শেষ করি। সবাইকে ধন্যবাদ।" }
+    ]
+  },
+  {
+    "id": "client",
+    "name": "Client calls",
+    "bn": "ক্লায়েন্ট কল",
+    "emoji": "handshake",
+    "use": "Progress, deadlines, bad news and new requests",
+    "useBn": "অগ্রগতি, ডেডলাইন, খারাপ খবর আর নতুন অনুরোধ",
+    "phrases": [
+      { "en": "Thanks for taking the time to meet today.", "bn": "আজ সময় দিয়ে মিটিং করার জন্য ধন্যবাদ।" },
+      { "en": "Let me give you a quick update on the project.", "bn": "প্রজেক্টের একটা ছোট আপডেট দিই।" },
+      { "en": "We're on track for the release next week.", "bn": "আগামী সপ্তাহের রিলিজের জন্য আমরা ঠিক পথেই আছি।" },
+      { "en": "I'm afraid we need two more days for this.", "bn": "দুঃখিত, এটার জন্য আমাদের আরও দুই দিন লাগবে।" },
+      { "en": "That's a great idea. Let me check how long it would take.", "bn": "চমৎকার ভাবনা। কত সময় লাগবে, দেখে জানাচ্ছি।" },
+      { "en": "Could you send me an example of what you mean?", "bn": "তুমি কী বোঝাতে চাইছ, তার একটা উদাহরণ পাঠাতে পারবে?" },
+      { "en": "I'll get back to you by tomorrow.", "bn": "কালকের মধ্যে তোমাকে জানাব।" },
+      { "en": "Is there anything else you'd like to discuss?", "bn": "আর কিছু নিয়ে আলোচনা করতে চাও?" }
+    ]
+  },
+  {
+    "id": "writing",
+    "name": "Emails and Slack",
+    "bn": "ইমেইল ও স্ল্যাক",
+    "emoji": "envelope",
+    "use": "Clear, polite written messages at work",
+    "useBn": "কাজের জায়গায় পরিষ্কার আর ভদ্র লেখা",
+    "phrases": [
+      { "en": "Just a quick reminder about tomorrow's demo.", "bn": "কালকের ডেমো নিয়ে একটা ছোট মনে করিয়ে দেওয়া।" },
+      { "en": "Please find the report attached.", "bn": "রিপোর্টটা সাথে দেওয়া আছে।" },
+      { "en": "Could you take a look when you have a moment?", "bn": "সময় পেলে একবার দেখে নিতে পারবে?" },
+      { "en": "Sorry for the late reply.", "bn": "দেরিতে উত্তর দেওয়ার জন্য দুঃখিত।" },
+      { "en": "Thanks for the heads-up.", "bn": "আগে থেকে জানানোর জন্য ধন্যবাদ।" },
+      { "en": "Let me know if you have any questions.", "bn": "কোনো প্রশ্ন থাকলে জানিও।" },
+      { "en": "I'm following up on my last message.", "bn": "আমার আগের মেসেজটার বিষয়ে আবার জানতে চাইছি।" },
+      { "en": "Looking forward to hearing from you.", "bn": "তোমার উত্তরের অপেক্ষায় থাকলাম।" }
+    ]
+  },
+  {
+    "id": "clarify",
+    "name": "Asking and clarifying",
+    "bn": "জিজ্ঞেস করা ও বুঝে নেওয়া",
+    "emoji": "thinking-face",
+    "use": "When you did not catch something or need help",
+    "useBn": "কিছু শুনতে না পেলে বা সাহায্য লাগলে",
+    "phrases": [
+      { "en": "Sorry, could you say that again?", "bn": "দুঃখিত, আরেকবার বলবে?" },
+      { "en": "Could you speak a little more slowly?", "bn": "একটু আস্তে বলতে পারবে?" },
+      { "en": "Do you mean the mobile app or the website?", "bn": "তুমি কি মোবাইল অ্যাপের কথা বলছ, নাকি ওয়েবসাইটের?" },
+      { "en": "Let me make sure I understand.", "bn": "আমি ঠিক বুঝেছি কিনা নিশ্চিত হয়ে নিই।" },
+      { "en": "So, what you're saying is we should wait?", "bn": "তাহলে তুমি বলছ আমাদের অপেক্ষা করা উচিত?" },
+      { "en": "Could you help me with this for a minute?", "bn": "এক মিনিট এটায় আমাকে একটু সাহায্য করবে?" },
+      { "en": "I'm not sure I follow.", "bn": "আমি ঠিক বুঝতে পারছি না।" },
+      { "en": "What's the best way to do this?", "bn": "এটা করার সবচেয়ে ভালো উপায় কী?" }
+    ]
+  },
+  {
+    "id": "interview",
+    "name": "Interviews",
+    "bn": "ইন্টারভিউ",
+    "emoji": "identification-card",
+    "use": "Talking about yourself, your work and your strengths",
+    "useBn": "নিজের কথা, নিজের কাজ আর নিজের শক্তির জায়গা নিয়ে বলা",
+    "phrases": [
+      { "en": "I've been working as a web developer for five years.", "bn": "আমি পাঁচ বছর ধরে ওয়েব ডেভেলপার হিসেবে কাজ করছি।" },
+      { "en": "In my current role, I'm responsible for the front end.", "bn": "বর্তমান পদে ফ্রন্ট এন্ডের দায়িত্ব আমার।" },
+      { "en": "One project I'm proud of is a booking system.", "bn": "যে প্রজেক্টটা নিয়ে আমি গর্বিত, সেটা একটা বুকিং সিস্টেম।" },
+      { "en": "The biggest challenge was making it fast on slow phones.", "bn": "সবচেয়ে বড় চ্যালেঞ্জ ছিল ধীর ফোনেও এটা দ্রুত চালানো।" },
+      { "en": "I enjoy solving problems with a team.", "bn": "দলের সাথে মিলে সমস্যার সমাধান করতে আমার ভালো লাগে।" },
+      { "en": "That's a good question. Let me think for a second.", "bn": "ভালো প্রশ্ন। এক সেকেন্ড ভেবে নিই।" },
+      { "en": "I'm looking for a role where I can keep growing.", "bn": "আমি এমন একটা পদ খুঁজছি যেখানে আরও শিখতে ও এগোতে পারব।" },
+      { "en": "What does a typical day look like in this team?", "bn": "এই দলে সাধারণ একটা দিন কেমন কাটে?" }
+    ]
+  },
+  {
+    "id": "smalltalk",
+    "name": "Small talk",
+    "bn": "হালকা আড্ডা",
+    "emoji": "hot-beverage",
+    "use": "Friendly chat before a meeting or at lunch",
+    "useBn": "মিটিংয়ের আগে বা দুপুরের খাবারের সময় হালকা গল্প",
+    "phrases": [
+      { "en": "How was your weekend?", "bn": "তোমার সপ্তাহান্ত কেমন কাটল?" },
+      { "en": "Did you do anything fun?", "bn": "মজার কিছু করেছ?" },
+      { "en": "It's been a busy week.", "bn": "সপ্তাহটা বেশ ব্যস্ত গেল।" },
+      { "en": "The weather is lovely today, isn't it?", "bn": "আজ আবহাওয়াটা দারুণ, তাই না?" },
+      { "en": "Have you tried the new café nearby?", "bn": "কাছের নতুন ক্যাফেটায় গেছ?" },
+      { "en": "How's your family doing?", "bn": "তোমার পরিবারের সবাই কেমন আছে?" },
+      { "en": "That sounds great.", "bn": "শুনে ভালো লাগল।" },
+      { "en": "Anyway, shall we get started?", "bn": "যাই হোক, শুরু করা যাক?" }
+    ]
+  }
+]

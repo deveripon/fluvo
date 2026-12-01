@@ -16,6 +16,9 @@ import { latestDay, WORDS } from "@/lib/vocab";
 import { cn } from "@/lib/utils";
 import type { DrillKind } from "@/features/vocab/drill/kinds";
 import { dueForecast, dueIds, hardIds, learnedIds, useVocab } from "@/stores/vocab-store";
+import { hourLabel } from "@/lib/profile";
+import { useSessions } from "@/features/vocab/profile/use-profile";
+import type { GrammarGame } from "@/features/vocab/grammar/quiz";
 import { practiceCopy } from "./copy";
 
 type Copy = ResolvedCopy<typeof practiceCopy>;
@@ -32,6 +35,14 @@ const MODES: { kind: DrillKind; art: string; look: string; sentences?: boolean; 
   { kind: "speak", art: "speaking-head", look: "bg-marigold-soft text-marigold-ink", sentences: true, name: (c) => c.speakName, blurb: (c) => c.speakBlurb },
 ];
 
+/** The four endless grammar games, one picture and colour each. */
+const GAMES: { game: GrammarGame; art: string; look: string; name: (c: Copy) => string; blurb: (c: Copy) => string }[] = [
+  { game: "tense", art: "hourglass-not-done", look: "bg-marigold-soft text-marigold-ink", name: (c) => c.tenseGame, blurb: (c) => c.tenseGameSub },
+  { game: "verbs", art: "running-shoe", look: "bg-brand-soft text-brand-ink", name: (c) => c.verbsGame, blurb: (c) => c.verbsGameSub },
+  { game: "idioms", art: "light-bulb", look: "bg-rose-soft text-rose-ink", name: (c) => c.idiomsGame, blurb: (c) => c.idiomsGameSub },
+  { game: "mistakes", art: "magnifying-glass-tilted-left", look: "bg-lagoon-soft text-lagoon-ink", name: (c) => c.mistakesGame, blurb: (c) => c.mistakesGameSub },
+];
+
 /** Word drills need a few learned words to make good distractors; before that they use today's words. */
 const MIN_LEARNED = 8;
 
@@ -42,6 +53,8 @@ export function PracticeView() {
   const now = useNow();
   const cards = useVocab((s) => s.cards);
   const log = useVocab((s) => s.log);
+  const records = useVocab((s) => s.records);
+  const sessions = useSessions();
   const today = dayKey(now);
   const latest = latestDay();
 
@@ -101,6 +114,23 @@ export function PracticeView() {
         </ul>
       </Section>
 
+      <Section title={c.grammar} description={c.grammarSub}>
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {GAMES.map((g, i) => (
+            <li key={g.game}>
+              <ForwardLink href={`/quiz/${g.game}`} className={cn("pressable rise-in flex h-full w-full flex-col items-start rounded-3xl p-4 text-left", g.look)} style={{ "--i": i } as React.CSSProperties}>
+                <LiveEmoji name={g.art} size={48} />
+                <span className="mt-3 block text-[1.05rem] leading-tight font-semibold">{g.name(c)}</span>
+                <span className="mt-1 block text-[13px] leading-snug opacity-90">{g.blurb(c)}</span>
+              </ForwardLink>
+            </li>
+          ))}
+        </ul>
+        <p className="num mt-3 px-1 text-[13px] text-muted-foreground">
+          {records.grammarAnswered ? fill(c.grammarRecord, { n: fmt.num(records.grammarAnswered), p: fmt.pct(records.grammarCorrect / records.grammarAnswered), b: fmt.num(records.bestCombo) }) : c.endless}
+        </p>
+      </Section>
+
       <Section title={c.focus}>
         <div className="grid gap-3 sm:grid-cols-2">
           <ForwardLink href="/study/hard" className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border">
@@ -128,7 +158,7 @@ export function PracticeView() {
             [c.howAgainTitle, c.howAgain],
             [c.howGoodTitle, c.howGood],
             [c.howGoalTitle, c.howGoal],
-            [c.howDailyTitle, c.howDaily],
+            [c.howDailyTitle, fill(c.howDaily, { m: hourLabel(sessions.morning, locale), e: hourLabel(sessions.evening, locale) })],
           ].map(([t, body], i) => (
             <li key={t} className="flex gap-3 p-4">
               <span className="num grid size-7 shrink-0 place-items-center rounded-full bg-muted text-[13px] font-semibold">{fmt.num(i + 1)}</span>

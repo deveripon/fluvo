@@ -1,5 +1,6 @@
 import type { Bilingual } from "@plusmcq/contracts";
 import days from "@/data/vocab/days.json";
+import { pickVoice } from "@/lib/voice";
 
 /**
  * The vocabulary bank. `src/data/vocab/days.json` gains one day of 50 words every morning;
@@ -98,12 +99,17 @@ export function dayLabel(id: string, locale: "bn" | "en" = "en") {
 /** What the speech engine reads for a word: irregular verbs read all three forms. */
 export const speakableWord = (w: Word) => (w.forms ? w.forms.replace(/\s*–\s*/g, ", ") : w.en);
 
-/** Reads English text aloud with the device voice. Silent if the browser has no speech engine. */
-export function speak(text: string, rate = 0.9) {
+/**
+ * Reads English text aloud with the best English voice on the device, or the one chosen in
+ * settings. Silent if the browser has no speech engine.
+ */
+export function speak(text: string, rate = 0.9, voiceURI?: string) {
   try {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
+    const voice = pickVoice(voiceURI);
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang ?? "en-US";
     u.rate = rate;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
