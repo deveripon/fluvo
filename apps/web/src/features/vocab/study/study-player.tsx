@@ -79,7 +79,6 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   const counter = useRef(0);
   const bestAtStart = useRef(0);
   const announcedRecord = useRef(false);
-  const scroller = useRef<HTMLDivElement>(null);
   const nodes = useRef(new Map<string, HTMLElement>());
 
   const nextUid = useCallback((id: string) => `${id}#${++counter.current}`, []);
@@ -130,8 +129,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
 
   // Which card is in view, for the keyboard, and to keep the feed topped up while scrolling.
   useEffect(() => {
-    const root = scroller.current;
-    if (!root) return;
+    if (!ready) return;
     const io = new IntersectionObserver(
       (entries) => {
         const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -140,7 +138,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
         setActive(uid);
         setItems((list) => withMore(list, gradedRef.current, orderRef.current, uid));
       },
-      { root, threshold: [0.35, 0.6] },
+      { threshold: [0.35, 0.6] },
     );
     nodes.current.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -150,9 +148,9 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     (uid: string | undefined) => {
       if (!uid) return;
       const el = nodes.current.get(uid);
-      el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      el?.scrollIntoView({ behavior: "auto", block: "start" });
     },
-    [reduce],
+    [],
   );
 
   /** Turns a card over; the answer side reads aloud when "Read aloud on flip" is on. */
@@ -217,11 +215,8 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
         announcedRecord.current = true;
         toast.success(fill(c.newRecord, { n: fmt.num(count) }));
       }
-      // Bring the next card up once the grade has registered.
-      const after = items.slice(items.findIndex((x) => x.uid === item.uid) + 1).find((x) => !graded[x.uid]);
-      window.setTimeout(() => scrollTo(after?.uid), reduce ? 0 : 220);
     },
-    [graded, isLocked, regrade, grade, copies, order, recordSession, c.newRecord, fmt, items, scrollTo, reduce, nextUid, withMore],
+    [graded, isLocked, regrade, grade, copies, order, recordSession, c.newRecord, fmt, nextUid, withMore],
   );
 
   // Space shows the answer, 1–4 grade, arrows and j/k move between cards.
@@ -292,7 +287,8 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
 
   return (
     <FocusFrame closeHref="/today" closeLabel={c.close} top={top} className="px-0 pt-0 pb-0 sm:px-0">
-      <div ref={scroller} className="h-[calc(100dvh-3.5rem-var(--safe-top))] snap-y snap-proximity overflow-y-auto overscroll-contain scroll-smooth px-4 pt-3 pb-[40dvh] motion-reduce:scroll-auto sm:px-6">
+      {/* The page itself scrolls, with no snapping and no scripted scrolling, so it moves like any page (Ripon, 2 Dec 2026). */}
+      <div className="px-4 pt-3 pb-[40dvh] sm:px-6">
         <p className="mx-auto mb-3 max-w-md text-center text-[13px] text-muted-foreground">{c.scrollHint}</p>
         <ol className="mx-auto max-w-md border-t border-dashed border-border/60">
           {items.map((item, i) => {
@@ -306,7 +302,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
                   if (el) nodes.current.set(item.uid, el);
                   else nodes.current.delete(item.uid);
                 }}
-                className="snap-start scroll-mt-1 border-b border-dashed border-border/60 [contain-intrinsic-size:auto_26rem] [content-visibility:auto]"
+                className="scroll-mt-16 border-b border-dashed border-border/60"
               >
                 <FeedCard
                   item={item}
@@ -378,10 +374,17 @@ function FeedCard({
   // card keeps one height and nothing below it moves when it flips.
   const showGrades = !graded || editing;
 
+  // The 3D layers exist only while the card turns; at rest it is a flat block, so a long feed
+  // scrolls without dozens of composited layers (Ripon, 2 Dec 2026: scrolling felt sticky).
+  const [turning, setTurning] = useState(false);
+  const turn = () => {
+    if (!reduce) setTurning(true);
+    onFlip();
+  };
   const onCard = (e: React.MouseEvent) => {
     // The picture, the listen buttons and the grade row act on their own instead of flipping.
     if ((e.target as Element | null)?.closest?.("[data-no-flip]")) return;
-    onFlip();
+    turn();
   };
 
   const gradedLine = graded ? (
@@ -415,7 +418,7 @@ function FeedCard({
       showGrades ? grades : gradedLine
     ) : (
       gradedLine ?? (
-        <button type="button" onClick={onFlip} className="sr-only focus-visible:not-sr-only focus-visible:mx-3 focus-visible:block focus-visible:rounded-xl focus-visible:py-3 focus-visible:text-center focus-visible:text-[13.5px]">
+        <button type="button" onClick={turn} className="sr-only focus-visible:not-sr-only focus-visible:mx-3 focus-visible:block focus-visible:rounded-xl focus-visible:py-3 focus-visible:text-center focus-visible:text-[13.5px]">
           {c.tapToFlip}
         </button>
       )
@@ -425,7 +428,11 @@ function FeedCard({
     const shown = (side === "back") === flipped;
     return (
       <div
-        className={cn("flex flex-col pb-4 [grid-area:1/1] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]", side === "back" && "[transform:rotateY(180deg)]", !shown && "pointer-events-none")}
+        className={cn(
+          "flex flex-col pb-4 [grid-area:1/1]",
+          turning ? cn("[backface-visibility:hidden] [-webkit-backface-visibility:hidden]", side === "back" && "[transform:rotateY(180deg)]") : !shown && "invisible",
+          !shown && "pointer-events-none",
+        )}
         aria-hidden={!shown}
         inert={!shown}
       >
@@ -439,7 +446,7 @@ function FeedCard({
 
   return (
     <article aria-label={fill(c.cardOf, { n: fmt.num(index) })} className={cn("transition-opacity duration-300", graded && !editing && !flipped && "opacity-80")}>
-      <div className="cursor-pointer select-none [perspective:1400px]" onClick={onCard}>
+      <div className={cn("cursor-pointer select-none", turning && "[perspective:1400px]")} onClick={onCard}>
         {reduce ? (
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={flipped ? "back" : "front"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} className="pb-4">
@@ -447,11 +454,22 @@ function FeedCard({
               {foot(flipped ? "back" : "front")}
             </motion.div>
           </AnimatePresence>
-        ) : (
-          <motion.div className="grid [transform-style:preserve-3d]" initial={false} animate={{ rotateY: flipped ? 180 : 0 }} transition={{ type: "spring", stiffness: 210, damping: 26, mass: 0.9 }}>
+        ) : turning ? (
+          <motion.div
+            className="grid [transform-style:preserve-3d]"
+            initial={{ rotateY: flipped ? 0 : 180 }}
+            animate={{ rotateY: flipped ? 180 : 0 }}
+            transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.8 }}
+            onAnimationComplete={() => setTurning(false)}
+          >
             {face("front")}
             {face("back")}
           </motion.div>
+        ) : (
+          <div className="grid">
+            {face("front")}
+            {face("back")}
+          </div>
         )}
       </div>
     </article>
