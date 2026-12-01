@@ -20,6 +20,7 @@ import { fill } from "@/i18n/copy";
 import { dayKey } from "@/lib/day";
 import { saveFile } from "@/lib/save-file";
 import { useVocab } from "@/stores/vocab-store";
+import { clearSessions } from "@/features/vocab/study/saved-session";
 import { makeBackup, parseBackup } from "./backup";
 import { meCopy } from "./copy";
 
@@ -99,6 +100,7 @@ export function MeData() {
               variant="destructive"
               onClick={() => {
                 reset();
+                clearSessions();
                 toast.success(c.resetDone);
               }}
             >

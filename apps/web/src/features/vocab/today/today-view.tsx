@@ -11,6 +11,7 @@ import { latestDay } from "@/lib/vocab";
 import { useVocab } from "@/stores/vocab-store";
 import { todayCopy } from "./copy";
 import { TodayLessons } from "./lesson-cards";
+import { ResumeCard } from "./resume-card";
 import { CoachCard, JumpIn, NewTodayCard, ReviewCard, StreakCard, WordOfDayCard } from "./today-cards";
 import { useToday } from "./use-today";
 
@@ -39,6 +40,7 @@ export function TodayView() {
       </header>
 
       <div className="space-y-3">
+        <ResumeCard today={d.today} />
         <div className="rise-in" style={{ "--i": 0 } as React.CSSProperties}>
           <StreakCard d={d} />
         </div>

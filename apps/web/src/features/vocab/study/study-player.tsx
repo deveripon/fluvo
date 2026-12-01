@@ -17,19 +17,12 @@ import { speak } from "@/lib/vocab";
 import { previewInterval, useVocab } from "@/stores/vocab-store";
 import { cn } from "@/lib/utils";
 import { studyCopy } from "./copy";
-import type { StudyMode } from "./modes";
+import { TITLE, type StudyMode } from "./modes";
 import { buildIds, buildQueue, CHUNK, endlessIds, RECENT, REQUEUE_GAP, toItem, type StudyItem } from "./queue";
 import { CardFace, speakableOf } from "./study-card";
+import { loadSession, saveSession, sessionKey } from "./saved-session";
+import { dayKey } from "@/lib/day";
 
-const TITLE: Record<StudyMode, keyof typeof studyCopy> = {
-  new: "titleNew",
-  review: "titleReview",
-  hard: "titleHard",
-  day: "titleDay",
-  quick: "titleQuick",
-  verbs: "titleVerbs",
-  word: "titleWord",
-};
 
 const GRADES: { rating: Rating; label: "again" | "hard" | "good" | "easy"; variant: "secondary" | "default" | "soft"; className?: string }[] = [
   { rating: 1, label: "again", variant: "secondary", className: "text-coral-ink" },
@@ -80,6 +73,10 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   const bestAtStart = useRef(0);
   const announcedRecord = useRef(false);
   const nodes = useRef(new Map<string, HTMLElement>());
+  /** The card to bring back into view after a saved session is restored. */
+  const resumeAt = useRef<string | null>(null);
+  const key = sessionKey(mode, dayId, wordId);
+  const [today] = useState(() => dayKey());
 
   const nextUid = useCallback((id: string) => `${id}#${++counter.current}`, []);
 
@@ -110,9 +107,29 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     let live = true;
     const run = () => {
       if (!live) return;
+      bestAtStart.current = useVocab.getState().records.bestSession;
+      // Coming back the same day reopens the same feed at the same card.
+      const saved = loadSession(key, today);
+      if (saved) {
+        const restored = saved.items.flatMap((x) => {
+          const item = toItem(x.id);
+          return item ? [{ ...item, uid: x.uid }] : [];
+        });
+        if (restored.length) {
+          const g = Object.fromEntries(Object.entries(saved.graded).map(([uid, v]) => [uid, { rating: v.rating, before: v.before }]));
+          counter.current = saved.counter;
+          resumeAt.current = saved.active;
+          setGraded(g);
+          setOrder(saved.order.filter((uid) => g[uid]));
+          setCopies(saved.copies);
+          setActive(saved.active);
+          setItems(withMore(restored, g, saved.order, saved.active));
+          setReady(true);
+          return;
+        }
+      }
       const first = buildQueue(buildIds(mode, dayId, wordId)).map((x) => ({ ...x, uid: nextUid(x.id) }));
       setItems(withMore(first, {}, [], null));
-      bestAtStart.current = useVocab.getState().records.bestSession;
       setReady(true);
     };
     const unsub = useVocab.persist.onFinishHydration(run);
@@ -121,7 +138,21 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
       live = false;
       unsub();
     };
-  }, [mode, dayId, wordId, nextUid, withMore]);
+  }, [mode, dayId, wordId, nextUid, withMore, key, today]);
+
+  // Keep the session saved as it changes, so quitting at any moment loses nothing.
+  useEffect(() => {
+    if (!ready || !items.length) return;
+    saveSession(key, { v: 1, day: today, mode, dayId, wordId, items: items.map((x) => ({ uid: x.uid, id: x.id })), graded, order, copies, counter: counter.current, active });
+  }, [ready, key, today, mode, dayId, wordId, items, graded, order, copies, active]);
+
+  // After a restore, jump straight (no animation) to the card that was in view.
+  useEffect(() => {
+    if (!ready || !resumeAt.current) return;
+    const el = nodes.current.get(resumeAt.current);
+    resumeAt.current = null;
+    el?.scrollIntoView({ behavior: "auto", block: "start" });
+  }, [ready, items.length]);
 
   const pending = useMemo(() => items.filter((x) => !graded[x.uid]), [items, graded]);
   const doneCount = order.length;
