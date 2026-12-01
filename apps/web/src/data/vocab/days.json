@@ -1,0 +1,539 @@
+[
+ {
+  "id": "2026-12-01",
+  "words": [
+   {
+    "id": "2026-12-01-01",
+    "group": "work",
+    "en": "clarify",
+    "bn": "স্পষ্ট করা",
+    "example": "Could you clarify what you mean by \"done\"?",
+    "exampleBn": "তুমি \"done\" বলতে কী বোঝাচ্ছ, একটু স্পষ্ট করবে?",
+    "emoji": "magnifying-glass-tilted-left"
+   },
+   {
+    "id": "2026-12-01-02",
+    "group": "work",
+    "en": "prioritize",
+    "bn": "অগ্রাধিকার দেওয়া",
+    "example": "Let's prioritize the payment bug this week.",
+    "exampleBn": "চলো এই সপ্তাহে পেমেন্টের bug টাকে অগ্রাধিকার দিই।",
+    "emoji": "bullseye"
+   },
+   {
+    "id": "2026-12-01-03",
+    "group": "work",
+    "en": "deadline",
+    "bn": "শেষ সময়সীমা",
+    "example": "The deadline for the release is Friday.",
+    "exampleBn": "রিলিজের শেষ সময়সীমা শুক্রবার।",
+    "emoji": "alarm-clock"
+   },
+   {
+    "id": "2026-12-01-04",
+    "group": "work",
+    "en": "feasible",
+    "bn": "বাস্তবায়নযোগ্য",
+    "example": "Is it feasible to finish this by Monday?",
+    "exampleBn": "সোমবারের মধ্যে এটা শেষ করা কি সম্ভব?",
+    "emoji": "check-mark-button"
+   },
+   {
+    "id": "2026-12-01-05",
+    "group": "work",
+    "en": "outline",
+    "bn": "রূপরেখা দেওয়া",
+    "example": "Let me outline the plan first.",
+    "exampleBn": "আমাকে আগে পরিকল্পনার রূপরেখাটা দিতে দাও।",
+    "emoji": "spiral-notepad"
+   },
+   {
+    "id": "2026-12-01-06",
+    "group": "work",
+    "en": "propose",
+    "bn": "প্রস্তাব করা",
+    "example": "I propose we split this into two tasks.",
+    "exampleBn": "আমি প্রস্তাব করছি, আমরা এটাকে দুটো কাজে ভাগ করি।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-01-07",
+    "group": "work",
+    "en": "consensus",
+    "bn": "সর্বসম্মতি",
+    "example": "We reached a consensus on the design.",
+    "exampleBn": "ডিজাইন নিয়ে আমরা সবাই একমত হয়েছি।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-01-08",
+    "group": "work",
+    "en": "delegate",
+    "bn": "দায়িত্ব অর্পণ করা",
+    "example": "I'll delegate the testing to the QA team.",
+    "exampleBn": "টেস্টিংয়ের দায়িত্ব আমি QA টিমকে দেব।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-01-09",
+    "group": "work",
+    "en": "follow up",
+    "bn": "পরে খোঁজ নেওয়া",
+    "example": "I'll follow up with the client tomorrow.",
+    "exampleBn": "আমি কাল ক্লায়েন্টের সাথে আবার যোগাযোগ করব।",
+    "emoji": "envelope"
+   },
+   {
+    "id": "2026-12-01-10",
+    "group": "work",
+    "en": "bottleneck",
+    "bn": "কাজ আটকে যাওয়ার জায়গা",
+    "example": "The database is the main bottleneck.",
+    "exampleBn": "ডেটাবেসই এখানে মূল বাধা।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2026-12-01-11",
+    "group": "work",
+    "en": "estimate",
+    "bn": "আনুমানিক হিসাব করা",
+    "example": "I estimate it will take three days.",
+    "exampleBn": "আমার হিসাবে এতে তিন দিন লাগবে।",
+    "emoji": "straight-ruler"
+   },
+   {
+    "id": "2026-12-01-12",
+    "group": "work",
+    "en": "postpone",
+    "bn": "স্থগিত করা",
+    "example": "Can we postpone the meeting to Thursday?",
+    "exampleBn": "মিটিংটা কি বৃহস্পতিবার পর্যন্ত পিছিয়ে দেওয়া যায়?",
+    "emoji": "spiral-calendar"
+   },
+   {
+    "id": "2026-12-01-13",
+    "group": "work",
+    "en": "approve",
+    "bn": "অনুমোদন করা",
+    "example": "The manager approved the budget.",
+    "exampleBn": "ম্যানেজার বাজেট অনুমোদন করেছেন।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-01-14",
+    "group": "work",
+    "en": "concern",
+    "bn": "উদ্বেগ",
+    "example": "My main concern is security.",
+    "exampleBn": "আমার মূল চিন্তা নিরাপত্তা নিয়ে।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-01-15",
+    "group": "work",
+    "en": "align",
+    "bn": "সমন্বয় করা / একমত হওয়া",
+    "example": "Let's align on the goals before we start.",
+    "exampleBn": "শুরু করার আগে চলো লক্ষ্যগুলো নিয়ে একমত হই।",
+    "emoji": "puzzle-piece"
+   },
+   {
+    "id": "2026-12-01-16",
+    "group": "speaking",
+    "en": "elaborate",
+    "bn": "বিস্তারিত বলা",
+    "example": "Could you elaborate on that point?",
+    "exampleBn": "ওই বিষয়টা কি একটু বিস্তারিত বলবে?",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-01-17",
+    "group": "speaking",
+    "en": "emphasize",
+    "bn": "জোর দেওয়া",
+    "example": "I want to emphasize that testing matters.",
+    "exampleBn": "আমি জোর দিয়ে বলতে চাই যে টেস্টিং জরুরি।",
+    "emoji": "megaphone"
+   },
+   {
+    "id": "2026-12-01-18",
+    "group": "speaking",
+    "en": "suggest",
+    "bn": "পরামর্শ দেওয়া",
+    "example": "I suggest we use a simpler approach.",
+    "exampleBn": "আমার পরামর্শ, আমরা একটা সহজ পদ্ধতি নিই।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-01-19",
+    "group": "speaking",
+    "en": "assume",
+    "bn": "ধরে নেওয়া",
+    "example": "I assumed the API was ready.",
+    "exampleBn": "আমি ধরে নিয়েছিলাম API রেডি ছিল।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-01-20",
+    "group": "speaking",
+    "en": "mention",
+    "bn": "উল্লেখ করা",
+    "example": "As I mentioned earlier, the server is slow.",
+    "exampleBn": "আগেই যেমন বলেছিলাম, সার্ভারটা ধীর।",
+    "emoji": "pushpin"
+   },
+   {
+    "id": "2026-12-01-21",
+    "group": "speaking",
+    "en": "admit",
+    "bn": "স্বীকার করা",
+    "example": "I admit I made a mistake there.",
+    "exampleBn": "আমি স্বীকার করছি, ওখানে আমার ভুল হয়েছিল।",
+    "emoji": "raising-hands"
+   },
+   {
+    "id": "2026-12-01-22",
+    "group": "speaking",
+    "en": "rephrase",
+    "bn": "অন্যভাবে বলা",
+    "example": "Let me rephrase that.",
+    "exampleBn": "আমি কথাটা অন্যভাবে বলি।",
+    "emoji": "writing-hand"
+   },
+   {
+    "id": "2026-12-01-23",
+    "group": "speaking",
+    "en": "confident",
+    "bn": "আত্মবিশ্বাসী",
+    "example": "I'm confident we can fix it today.",
+    "exampleBn": "আমি নিশ্চিত, আজই আমরা এটা ঠিক করতে পারব।",
+    "emoji": "flexed-biceps"
+   },
+   {
+    "id": "2026-12-01-24",
+    "group": "speaking",
+    "en": "hesitate",
+    "bn": "দ্বিধা করা",
+    "example": "Don't hesitate to ask questions.",
+    "exampleBn": "প্রশ্ন করতে দ্বিধা কোরো না।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-01-25",
+    "group": "speaking",
+    "en": "persuade",
+    "bn": "রাজি করানো",
+    "example": "She persuaded the team to try the new tool.",
+    "exampleBn": "সে টিমকে নতুন টুলটা চেষ্টা করতে রাজি করিয়েছে।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2026-12-01-26",
+    "group": "speaking",
+    "en": "articulate",
+    "bn": "গুছিয়ে স্পষ্টভাবে প্রকাশ করা",
+    "example": "He articulated the problem very well.",
+    "exampleBn": "সে সমস্যাটা খুব গুছিয়ে বুঝিয়ে বলেছে।",
+    "emoji": "loudspeaker"
+   },
+   {
+    "id": "2026-12-01-27",
+    "group": "speaking",
+    "en": "brief",
+    "bn": "সংক্ষিপ্ত",
+    "example": "I'll keep this brief.",
+    "exampleBn": "আমি সংক্ষেপে বলব।",
+    "emoji": "stopwatch"
+   },
+   {
+    "id": "2026-12-01-28",
+    "group": "speaking",
+    "en": "overall",
+    "bn": "সব মিলিয়ে",
+    "example": "Overall, the project is on track.",
+    "exampleBn": "সব মিলিয়ে প্রজেক্ট ঠিক পথে আছে।",
+    "emoji": "bar-chart"
+   },
+   {
+    "id": "2026-12-01-29",
+    "group": "speaking",
+    "en": "specifically",
+    "bn": "নির্দিষ্টভাবে",
+    "example": "Which page, specifically, is broken?",
+    "exampleBn": "ঠিক কোন পেজটা নষ্ট?",
+    "emoji": "round-pushpin"
+   },
+   {
+    "id": "2026-12-01-30",
+    "group": "speaking",
+    "en": "essentially",
+    "bn": "মূলত",
+    "example": "Essentially, we need more time.",
+    "exampleBn": "মূলত আমাদের আরও সময় দরকার।",
+    "emoji": "key"
+   },
+   {
+    "id": "2026-12-01-31",
+    "group": "verbs",
+    "en": "begin",
+    "bn": "শুরু করা",
+    "example": "We began the sprint on Monday.",
+    "exampleBn": "আমরা সোমবার স্প্রিন্ট শুরু করেছিলাম।",
+    "emoji": "rocket",
+    "forms": "begin – began – begun"
+   },
+   {
+    "id": "2026-12-01-32",
+    "group": "verbs",
+    "en": "choose",
+    "bn": "বেছে নেওয়া",
+    "example": "We have chosen Next.js for the front end.",
+    "exampleBn": "ফ্রন্ট এন্ডের জন্য আমরা Next.js বেছে নিয়েছি।",
+    "emoji": "game-die",
+    "forms": "choose – chose – chosen"
+   },
+   {
+    "id": "2026-12-01-33",
+    "group": "verbs",
+    "en": "forget",
+    "bn": "ভুলে যাওয়া",
+    "example": "Sorry, I forgot to send the file.",
+    "exampleBn": "দুঃখিত, ফাইলটা পাঠাতে ভুলে গিয়েছিলাম।",
+    "emoji": "zzz",
+    "forms": "forget – forgot – forgotten"
+   },
+   {
+    "id": "2026-12-01-34",
+    "group": "verbs",
+    "en": "lead",
+    "bn": "নেতৃত্ব দেওয়া",
+    "example": "He led the meeting yesterday.",
+    "exampleBn": "গতকাল সে মিটিং পরিচালনা করেছিল।",
+    "emoji": "crown",
+    "forms": "lead – led – led"
+   },
+   {
+    "id": "2026-12-01-35",
+    "group": "verbs",
+    "en": "mean",
+    "bn": "বোঝানো",
+    "example": "That's not what I meant.",
+    "exampleBn": "আমি এটা বোঝাতে চাইনি।",
+    "emoji": "face-with-monocle",
+    "forms": "mean – meant – meant"
+   },
+   {
+    "id": "2026-12-01-36",
+    "group": "verbs",
+    "en": "seek",
+    "bn": "খোঁজা / চাওয়া",
+    "example": "We sought advice from a security expert.",
+    "exampleBn": "আমরা একজন সিকিউরিটি বিশেষজ্ঞের পরামর্শ চেয়েছিলাম।",
+    "emoji": "compass",
+    "forms": "seek – sought – sought"
+   },
+   {
+    "id": "2026-12-01-37",
+    "group": "verbs",
+    "en": "spend",
+    "bn": "ব্যয় করা / সময় কাটানো",
+    "example": "I spent two hours on this bug.",
+    "exampleBn": "এই bug এর পেছনে আমি দুই ঘণ্টা কাটিয়েছি।",
+    "emoji": "money-bag",
+    "forms": "spend – spent – spent"
+   },
+   {
+    "id": "2026-12-01-38",
+    "group": "verbs",
+    "en": "teach",
+    "bn": "শেখানো",
+    "example": "She taught me how to use Git.",
+    "exampleBn": "সে আমাকে Git ব্যবহার করা শিখিয়েছে।",
+    "emoji": "man-teacher",
+    "forms": "teach – taught – taught"
+   },
+   {
+    "id": "2026-12-01-39",
+    "group": "verbs",
+    "en": "understand",
+    "bn": "বোঝা",
+    "example": "I understood the requirement after the call.",
+    "exampleBn": "কলের পরে আমি চাহিদাটা বুঝেছিলাম।",
+    "emoji": "brain",
+    "forms": "understand – understood – understood"
+   },
+   {
+    "id": "2026-12-01-40",
+    "group": "verbs",
+    "en": "write",
+    "bn": "লেখা",
+    "example": "I have written the documentation.",
+    "exampleBn": "আমি ডকুমেন্টেশন লিখে ফেলেছি।",
+    "emoji": "pencil",
+    "forms": "write – wrote – written"
+   },
+   {
+    "id": "2026-12-01-41",
+    "group": "everyday",
+    "en": "appreciate",
+    "bn": "কৃতজ্ঞ হওয়া / মূল্য দেওয়া",
+    "example": "I really appreciate your help.",
+    "exampleBn": "তোমার সাহায্যের জন্য সত্যিই কৃতজ্ঞ।",
+    "emoji": "red-heart"
+   },
+   {
+    "id": "2026-12-01-42",
+    "group": "everyday",
+    "en": "convenient",
+    "bn": "সুবিধাজনক",
+    "example": "Is 3 PM convenient for you?",
+    "exampleBn": "বিকেল ৩টা কি তোমার জন্য সুবিধাজনক?",
+    "emoji": "calendar"
+   },
+   {
+    "id": "2026-12-01-43",
+    "group": "everyday",
+    "en": "reluctant",
+    "bn": "অনিচ্ছুক",
+    "example": "He was reluctant to change the plan.",
+    "exampleBn": "সে পরিকল্পনা বদলাতে অনিচ্ছুক ছিল।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2026-12-01-44",
+    "group": "everyday",
+    "en": "obvious",
+    "bn": "সুস্পষ্ট",
+    "example": "The answer seems obvious now.",
+    "exampleBn": "উত্তরটা এখন সুস্পষ্ট মনে হচ্ছে।",
+    "emoji": "sun"
+   },
+   {
+    "id": "2026-12-01-45",
+    "group": "everyday",
+    "en": "eventually",
+    "bn": "অবশেষে",
+    "example": "Eventually, we found the cause.",
+    "exampleBn": "অবশেষে আমরা কারণটা খুঁজে পেলাম।",
+    "emoji": "trophy"
+   },
+   {
+    "id": "2026-12-01-46",
+    "group": "everyday",
+    "en": "struggle",
+    "bn": "হিমশিম খাওয়া",
+    "example": "I struggled with this task at first.",
+    "exampleBn": "প্রথমে এই কাজটা নিয়ে আমি হিমশিম খেয়েছিলাম।",
+    "emoji": "mountain"
+   },
+   {
+    "id": "2026-12-01-47",
+    "group": "everyday",
+    "en": "improve",
+    "bn": "উন্নতি করা",
+    "example": "My English is improving every day.",
+    "exampleBn": "আমার ইংরেজি প্রতিদিন উন্নত হচ্ছে।",
+    "emoji": "chart-increasing"
+   },
+   {
+    "id": "2026-12-01-48",
+    "group": "everyday",
+    "en": "curious",
+    "bn": "কৌতূহলী",
+    "example": "I'm curious how this feature works.",
+    "exampleBn": "এই ফিচারটা কীভাবে কাজ করে, আমার জানতে কৌতূহল হচ্ছে।",
+    "emoji": "owl"
+   },
+   {
+    "id": "2026-12-01-49",
+    "group": "everyday",
+    "en": "reliable",
+    "bn": "নির্ভরযোগ্য",
+    "example": "We need a more reliable server.",
+    "exampleBn": "আমাদের আরও নির্ভরযোগ্য একটা সার্ভার দরকার।",
+    "emoji": "shield"
+   },
+   {
+    "id": "2026-12-01-50",
+    "group": "everyday",
+    "en": "overwhelmed",
+    "bn": "দিশেহারা / চাপে পড়া",
+    "example": "I felt overwhelmed by all the tasks.",
+    "exampleBn": "এত কাজ দেখে আমি দিশেহারা হয়ে পড়েছিলাম।",
+    "emoji": "exploding-head"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-01-s01",
+    "en": "Could you walk me through the plan?",
+    "bn": "পরিকল্পনাটা আমাকে একটু ধাপে ধাপে বুঝিয়ে বলবে?",
+    "note": "Polite request: Could you + verb",
+    "emoji": "world-map"
+   },
+   {
+    "id": "2026-12-01-s02",
+    "en": "I'll get back to you by the end of the day.",
+    "bn": "দিনের শেষে আমি তোমাকে জানাব।",
+    "note": "Future promise: I'll + verb",
+    "emoji": "envelope"
+   },
+   {
+    "id": "2026-12-01-s03",
+    "en": "Let me share my screen.",
+    "bn": "আমি আমার স্ক্রিন শেয়ার করি।",
+    "note": "Offer: Let me + verb",
+    "emoji": "laptop"
+   },
+   {
+    "id": "2026-12-01-s04",
+    "en": "Sorry, I didn't catch that. Could you repeat it?",
+    "bn": "দুঃখিত, বুঝতে পারিনি। আবার বলবে?",
+    "note": "Past simple negative: didn't + verb",
+    "emoji": "headphone"
+   },
+   {
+    "id": "2026-12-01-s05",
+    "en": "I've already fixed the login bug.",
+    "bn": "আমি লগইনের bug টা ইতিমধ্যে ঠিক করে ফেলেছি।",
+    "note": "Present perfect: have + past participle",
+    "emoji": "hammer-and-wrench"
+   },
+   {
+    "id": "2026-12-01-s06",
+    "en": "We were working on the API when the server went down.",
+    "bn": "সার্ভার বন্ধ হয়ে যাওয়ার সময় আমরা API নিয়ে কাজ করছিলাম।",
+    "note": "Past continuous + past simple",
+    "emoji": "cloud-with-lightning"
+   },
+   {
+    "id": "2026-12-01-s07",
+    "en": "If we start today, we can finish by Friday.",
+    "bn": "আজ শুরু করলে আমরা শুক্রবারের মধ্যে শেষ করতে পারব।",
+    "note": "First conditional: If + present, can + verb",
+    "emoji": "calendar"
+   },
+   {
+    "id": "2026-12-01-s08",
+    "en": "What do you think about this approach?",
+    "bn": "এই পদ্ধতি নিয়ে তোমার কী মনে হয়?",
+    "note": "Asking an opinion: What do you think about …?",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-01-s09",
+    "en": "I'm not sure, but I'll find out.",
+    "bn": "আমি নিশ্চিত না, তবে খুঁজে বের করব।",
+    "note": "Honest answer + promise",
+    "emoji": "magnifying-glass-tilted-left"
+   },
+   {
+    "id": "2026-12-01-s10",
+    "en": "Thanks for your patience. It's working now.",
+    "bn": "ধৈর্য ধরার জন্য ধন্যবাদ। এখন কাজ করছে।",
+    "note": "Thanks for + noun",
+    "emoji": "thumbs-up"
+   }
+  ]
+ }
+]

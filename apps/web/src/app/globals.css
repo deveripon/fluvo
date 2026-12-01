@@ -1,0 +1,420 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant standalone (@media (display-mode: standalone));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-anek), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-paper: var(--font-paper-serif), "Noto Serif Bengali", Georgia, serif;
+  --font-heading: var(--font-anek), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Palette beyond the shadcn roles (inherited from PLUS-MCQ) */
+  --color-brand: var(--primary);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-marigold: var(--marigold);
+  --color-marigold-soft: var(--marigold-soft);
+  --color-marigold-ink: var(--marigold-ink);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-ink: var(--coral-ink);
+  --color-lagoon: var(--lagoon);
+  --color-lagoon-soft: var(--lagoon-soft);
+  --color-lagoon-ink: var(--lagoon-ink);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-rose-ink: var(--rose-ink);
+  --color-graphite: var(--graphite);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-surface-2: var(--surface-2);
+
+  --radius-sm: calc(var(--radius) * 0.55);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.3);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: #f4f7f3;
+  --foreground: #0e1c17;
+  --card: #ffffff;
+  --card-foreground: #0e1c17;
+  --popover: #ffffff;
+  --popover-foreground: #0e1c17;
+  --primary: #0b7a55;
+  --primary-foreground: #f3fbf7;
+  --secondary: #e8eee9;
+  --secondary-foreground: #14261f;
+  --muted: #ecf1ed;
+  --muted-foreground: #56685f;
+  --accent: #e2ede7;
+  --accent-foreground: #0e1c17;
+  --destructive: #d43b41;
+  --border: #dae3dd;
+  --input: #cfd9d3;
+  --ring: #0b7a55;
+
+  --brand-soft: #dcf1e7;
+  --brand-ink: #075a3f;
+  --marigold: #f2a71b;
+  --marigold-soft: #fdf0d3;
+  --marigold-ink: #8a5600;
+  --coral: #cc3338;
+  --coral-soft: #fce5e5;
+  --coral-ink: #a8262b;
+  --lagoon: #236fd4;
+  --lagoon-soft: #e1edfd;
+  --lagoon-ink: #1a56a8;
+  --rose: #d9467c;
+  --rose-soft: #fbe4ed;
+  --rose-ink: #a02456;
+  --graphite: #27312d;
+  --paper: #fffefb;
+  --paper-line: #ece7da;
+  --surface-2: #f8faf8;
+
+  --chart-1: #0b7a55;
+  --chart-2: #f2a71b;
+  --chart-3: #2b7be4;
+  --chart-4: #d9467c;
+  --chart-5: #8a9a92;
+
+  --sidebar: #fafcfa;
+  --sidebar-foreground: #0e1c17;
+  --sidebar-primary: #0b7a55;
+  --sidebar-primary-foreground: #f3fbf7;
+  --sidebar-accent: #e7efe9;
+  --sidebar-accent-foreground: #0e1c17;
+  --sidebar-border: #dde5df;
+  --sidebar-ring: #0b7a55;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar-h: 4.25rem;
+  --text-scale: 1;
+}
+
+.dark {
+  --background: #0a1310;
+  --foreground: #e5eee9;
+  --card: #111c18;
+  --card-foreground: #e5eee9;
+  --popover: #14201b;
+  --popover-foreground: #e5eee9;
+  --primary: #34c48d;
+  --primary-foreground: #03140d;
+  --secondary: #1a2722;
+  --secondary-foreground: #e5eee9;
+  --muted: #17221e;
+  --muted-foreground: #8ea198;
+  --accent: #1b2a24;
+  --accent-foreground: #e5eee9;
+  --destructive: #f06a6e;
+  --border: #22312b;
+  --input: #2b3d35;
+  --ring: #34c48d;
+
+  --brand-soft: #113829;
+  --brand-ink: #7fe0b8;
+  --marigold: #f5b648;
+  --marigold-soft: #3a2b0e;
+  --marigold-ink: #f9cf7f;
+  --coral: #f2676b;
+  --coral-soft: #3c1b1d;
+  --coral-ink: #ff9fa2;
+  --lagoon: #5d9cf0;
+  --lagoon-soft: #092328;
+  --lagoon-ink: #a6c8fa;
+  --rose: #e96b99;
+  --rose-soft: #3a1828;
+  --rose-ink: #f6a9c6;
+  --graphite: #dbe6e0;
+  --paper: #121e1a;
+  --paper-line: #23322c;
+  --surface-2: #0e1814;
+
+  --chart-1: #34c48d;
+  --chart-2: #f5b648;
+  --chart-3: #5d9cf0;
+  --chart-4: #e96b99;
+  --chart-5: #6f8379;
+
+  --sidebar: #0d1814;
+  --sidebar-foreground: #e5eee9;
+  --sidebar-primary: #34c48d;
+  --sidebar-primary-foreground: #03140d;
+  --sidebar-accent: #172520;
+  --sidebar-accent-foreground: #e5eee9;
+  --sidebar-border: #1f2e28;
+  --sidebar-ring: #34c48d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-size: calc(100% * var(--text-scale));
+  }
+  html:has([data-app-shell]) {
+    overscroll-behavior-y: none;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern";
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Native-app feel: no callouts or text selection on app chrome. */
+  [data-chrome] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  html[data-dyslexia="true"] body {
+    letter-spacing: 0.02em;
+    word-spacing: 0.08em;
+  }
+  html[data-dyslexia="true"] .font-paper {
+    font-family: var(--font-anek), system-ui, sans-serif;
+    line-height: 1.85;
+  }
+}
+
+@layer utilities {
+  .font-paper {
+    font-family: var(--font-paper);
+  }
+  /* Narrow, tabular numerals for XP, timers and scores. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-variation-settings: "wdth" 88;
+  }
+  .num-wide {
+    font-variant-numeric: tabular-nums;
+    font-variation-settings: "wdth" 112;
+  }
+  .display-tight {
+    font-variation-settings: "wdth" 84;
+    letter-spacing: -0.01em;
+  }
+  .pressable {
+    transition: transform 160ms var(--ease-out-quint), background-color 160ms, box-shadow 160ms;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .pt-safe {
+    padding-top: var(--safe-top);
+  }
+  .pb-safe {
+    padding-bottom: var(--safe-bottom);
+  }
+  .pb-tabbar {
+    padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 1rem);
+  }
+  .paper-ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.9rem - 1px),
+      var(--paper-line) calc(1.9rem - 1px),
+      var(--paper-line) 1.9rem
+    );
+  }
+  .hairline {
+    border-width: 0.5px;
+  }
+}
+
+/* ---------- Route transitions (React <ViewTransition>, see Next docs) ---------- */
+:root {
+  --duration-exit: 140ms;
+  --duration-enter: 200ms;
+  --duration-move: 360ms;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation: var(--duration-exit) ease-in both vt-fade reverse, var(--duration-move) var(--ease-out-quint) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation: var(--duration-enter) ease-out var(--duration-exit) both vt-fade, var(--duration-move) var(--ease-out-quint) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation: var(--duration-exit) ease-in both vt-fade reverse, var(--duration-move) var(--ease-out-quint) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation: var(--duration-enter) ease-out var(--duration-exit) both vt-fade, var(--duration-move) var(--ease-out-quint) both vt-slide;
+}
+::view-transition-old(.tab-swap) {
+  animation: 120ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.tab-swap) {
+  animation: 180ms ease-out 60ms both vt-fade;
+}
+::view-transition-group(app-tabbar),
+::view-transition-group(app-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(app-tabbar),
+::view-transition-old(app-header) {
+  display: none;
+}
+::view-transition-new(app-tabbar),
+::view-transition-new(app-header) {
+  animation: none;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
+}
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* KaTeX inherits the paper colour and sits on the baseline. */
+.katex {
+  font-size: 1.05em;
+}
+.katex-display {
+  margin: 0.4em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media print {
+  [data-chrome],
+  [data-no-print] {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
+
+/* Landing page bookshelf: one slow, continuous drift. Paused for reduced motion. */
+@keyframes shelf-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.shelf-track {
+  animation: shelf-drift 80s linear infinite;
+}
+.shelf:hover .shelf-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-track {
+    animation: none;
+  }
+}

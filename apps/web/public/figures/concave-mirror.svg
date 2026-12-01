@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="sans-serif" font-size="14">
+  <rect width="640" height="360" fill="#fff"/>
+  <line x1="20" y1="200" x2="620" y2="200" stroke="#555" stroke-width="1.5"/>
+  <path d="M520 60 Q470 200 520 340" fill="none" stroke="#0b7a55" stroke-width="4"/>
+  <g stroke="#0b7a55" stroke-width="1" opacity=".5"><line x1="520" y1="60" x2="530" y2="52"/><line x1="503" y1="110" x2="513" y2="102"/><line x1="494" y1="160" x2="504" y2="152"/><line x1="494" y1="240" x2="504" y2="232"/><line x1="503" y1="290" x2="513" y2="282"/></g>
+  <circle cx="400" cy="200" r="4" fill="#111"/><text x="394" y="224">F</text>
+  <circle cx="280" cy="200" r="4" fill="#111"/><text x="274" y="224">C</text>
+  <line x1="200" y1="200" x2="200" y2="130" stroke="#e5484d" stroke-width="3"/>
+  <polygon points="193,138 200,124 207,138" fill="#e5484d"/>
+  <line x1="200" y1="130" x2="497" y2="130" stroke="#2b7be4" stroke-width="2"/>
+  <line x1="497" y1="130" x2="320" y2="251" stroke="#2b7be4" stroke-width="2"/>
+  <line x1="200" y1="130" x2="497" y2="270" stroke="#f2a71b" stroke-width="2"/>
+  <line x1="497" y1="270" x2="320" y2="251" stroke="#f2a71b" stroke-width="2"/>
+  <line x1="320" y1="200" x2="320" y2="251" stroke="#e5484d" stroke-width="3" stroke-dasharray="5 4"/>
+  <text x="180" y="120">AB</text><text x="326" y="270">A′B′</text>
+</svg>

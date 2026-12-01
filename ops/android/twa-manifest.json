@@ -1,0 +1,38 @@
+{
+  "packageId": "io.plusmcq.app",
+  "host": "plusmcq.app",
+  "name": "PLUS-MCQ",
+  "launcherName": "PLUS-MCQ",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#f4f7f3",
+  "themeColorDark": "#092328",
+  "navigationColor": "#f4f7f3",
+  "navigationColorDark": "#092328",
+  "backgroundColor": "#f4f7f3",
+  "enableNotifications": true,
+  "startUrl": "/today?source=twa",
+  "iconUrl": "https://plusmcq.app/icons/icon-512.png",
+  "maskableIconUrl": "https://plusmcq.app/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": { "path": "./android.keystore", "alias": "plusmcq" },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    { "name": "Practice", "shortName": "Practice", "url": "/practice/quick", "chosenIconUrl": "https://plusmcq.app/icons/shortcut-96.png" },
+    { "name": "Review", "shortName": "Review", "url": "/review/today", "chosenIconUrl": "https://plusmcq.app/icons/shortcut-96.png" },
+    { "name": "Live", "shortName": "Live", "url": "/live", "chosenIconUrl": "https://plusmcq.app/icons/shortcut-96.png" }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://plusmcq.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": { "enabled": true }
+  },
+  "alphaDependencies": { "enabled": false },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "minSdkVersion": 21,
+  "fullScopeUrl": "https://plusmcq.app/"
+}

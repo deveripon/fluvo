@@ -1,0 +1,27 @@
+import { defineCopy } from "@/i18n/copy";
+
+export const wordsCopy = defineCopy({
+  title: { bn: "সব শব্দ", en: "All words" },
+  back: { bn: "শেখো", en: "Learn" },
+  placeholder: { bn: "ইংরেজি, বাংলা বা ক্রিয়ার রূপ লেখো", en: "Type English, Bangla or a verb form" },
+  clear: { bn: "মুছে ফেলো", en: "Clear" },
+  all: { bn: "সব", en: "All" },
+  words: { bn: "শব্দ", en: "Words" },
+  sentences: { bn: "বাক্য", en: "Sentences" },
+  due: { bn: "আজ ঝালাই", en: "Due" },
+  hard: { bn: "কঠিন", en: "Hard" },
+  fresh: { bn: "নতুন", en: "New" },
+  mastered: { bn: "আয়ত্ত", en: "Mastered" },
+  results: { bn: "{n}টি পাওয়া গেছে", en: "{n} found" },
+  showMore: { bn: "আরও {n}টি দেখাও", en: "Show {n} more" },
+  none: { bn: "কিছু মেলেনি", en: "Nothing matches" },
+  noneBody: { bn: "বানানটা আরেকবার দেখো, বা বাংলায় লিখে খোঁজো।", en: "Check the spelling, or try the Bangla meaning." },
+  emptyDue: { bn: "আজ ঝালাইয়ের কিছু নেই", en: "Nothing is due" },
+  emptyDueBody: { bn: "সব মনে আছে। সন্ধ্যায় আবার দেখো।", en: "You remember everything for now. Look again this evening." },
+  emptyHard: { bn: "কোনো কঠিন শব্দ নেই", en: "No hard words" },
+  emptyHardBody: { bn: "ভুল হওয়া শব্দ এখানে জমা হয়, যতক্ষণ না মনে বসে যায়।", en: "Words you miss gather here until they stick." },
+  emptyNew: { bn: "সব শুরু করেছ", en: "Everything started" },
+  emptyNewBody: { bn: "কাল সকালে নতুন একটি দিন আসবে।", en: "A new day arrives tomorrow morning." },
+  emptyMastered: { bn: "এখনো আয়ত্ত হয়নি", en: "Nothing mastered yet" },
+  emptyMasteredBody: { bn: "তিন সপ্তাহ মনে থাকলে শব্দটি এখানে আসবে।", en: "A word lands here once you remember it for three weeks." },
+});

@@ -1,0 +1,1269 @@
+{
+ "tenses": [
+  {
+   "id": "present-simple",
+   "name": "Present simple",
+   "bn": "সাধারণ বর্তমান",
+   "emoji": "clipboard",
+   "use": "Habits, facts, schedules",
+   "useBn": "অভ্যাস, সত্য কথা, নির্দিষ্ট সময়সূচি",
+   "positive": "I/you/we/they + verb · he/she/it + verb-s",
+   "negative": "do/does not + verb",
+   "question": "Do/Does + subject + verb?",
+   "signals": [
+    "always",
+    "usually",
+    "every day",
+    "often",
+    "never"
+   ],
+   "examples": [
+    {
+     "en": "I check my email every morning.",
+     "bn": "আমি প্রতিদিন সকালে ইমেইল দেখি।"
+    },
+    {
+     "en": "She works from home on Fridays.",
+     "bn": "সে শুক্রবার বাসা থেকে কাজ করে।"
+    },
+    {
+     "en": "The build doesn't run on weekends.",
+     "bn": "সপ্তাহান্তে build চলে না।"
+    }
+   ],
+   "tip": "Add -s for he, she, it: he works, not he work."
+  },
+  {
+   "id": "present-continuous",
+   "name": "Present continuous",
+   "bn": "ঘটমান বর্তমান",
+   "emoji": "hourglass-not-done",
+   "use": "Happening now, temporary situations, fixed plans",
+   "useBn": "এখন চলছে, সাময়িক অবস্থা, ঠিক করা পরিকল্পনা",
+   "positive": "am/is/are + verb-ing",
+   "negative": "am/is/are not + verb-ing",
+   "question": "Am/Is/Are + subject + verb-ing?",
+   "signals": [
+    "now",
+    "right now",
+    "at the moment",
+    "today",
+    "this week"
+   ],
+   "examples": [
+    {
+     "en": "I'm fixing the login bug right now.",
+     "bn": "আমি এখন লগইনের bug ঠিক করছি।"
+    },
+    {
+     "en": "We're meeting the client tomorrow.",
+     "bn": "আমরা কাল ক্লায়েন্টের সাথে দেখা করছি।"
+    },
+    {
+     "en": "He isn't working on the API this week.",
+     "bn": "সে এই সপ্তাহে API নিয়ে কাজ করছে না।"
+    }
+   ],
+   "tip": "Know, want, need and like usually don't take -ing: I need help, not I am needing help."
+  },
+  {
+   "id": "present-perfect",
+   "name": "Present perfect",
+   "bn": "পুরাঘটিত বর্তমান",
+   "emoji": "check-mark-button",
+   "use": "A past action with a result now, experience, unfinished time",
+   "useBn": "অতীতের কাজ যার ফল এখনো আছে, অভিজ্ঞতা",
+   "positive": "have/has + past participle",
+   "negative": "have/has not + past participle",
+   "question": "Have/Has + subject + past participle?",
+   "signals": [
+    "already",
+    "yet",
+    "just",
+    "ever",
+    "never",
+    "since",
+    "for"
+   ],
+   "examples": [
+    {
+     "en": "I've already pushed the fix.",
+     "bn": "আমি ইতিমধ্যে fix টা push করেছি।"
+    },
+    {
+     "en": "Have you ever used Docker?",
+     "bn": "তুমি কি কখনো Docker ব্যবহার করেছ?"
+    },
+    {
+     "en": "She hasn't replied yet.",
+     "bn": "সে এখনো উত্তর দেয়নি।"
+    }
+   ],
+   "tip": "Don't use it with a finished time: I sent it yesterday, not I have sent it yesterday."
+  },
+  {
+   "id": "present-perfect-continuous",
+   "name": "Present perfect continuous",
+   "bn": "পুরাঘটিত ঘটমান বর্তমান",
+   "emoji": "stopwatch",
+   "use": "An action that started in the past and is still going",
+   "useBn": "অতীতে শুরু হয়ে এখনো চলছে এমন কাজ",
+   "positive": "have/has been + verb-ing",
+   "negative": "have/has not been + verb-ing",
+   "question": "Have/Has + subject + been + verb-ing?",
+   "signals": [
+    "for two hours",
+    "since morning",
+    "all day",
+    "lately"
+   ],
+   "examples": [
+    {
+     "en": "I've been debugging this for two hours.",
+     "bn": "আমি দুই ঘণ্টা ধরে এটা debug করছি।"
+    },
+    {
+     "en": "They've been working on the redesign since June.",
+     "bn": "তারা জুন থেকে redesign নিয়ে কাজ করছে।"
+    },
+    {
+     "en": "How long have you been learning English?",
+     "bn": "তুমি কত দিন ধরে ইংরেজি শিখছ?"
+    }
+   ],
+   "tip": "For = a length of time (for 3 days). Since = a starting point (since Monday)."
+  },
+  {
+   "id": "past-simple",
+   "name": "Past simple",
+   "bn": "সাধারণ অতীত",
+   "emoji": "spiral-calendar",
+   "use": "Finished actions at a finished time",
+   "useBn": "নির্দিষ্ট অতীত সময়ে শেষ হওয়া কাজ",
+   "positive": "verb-ed or the past form (went, wrote)",
+   "negative": "did not + base verb",
+   "question": "Did + subject + base verb?",
+   "signals": [
+    "yesterday",
+    "last week",
+    "in 2024",
+    "two days ago"
+   ],
+   "examples": [
+    {
+     "en": "We released the update yesterday.",
+     "bn": "আমরা গতকাল আপডেট রিলিজ করেছি।"
+    },
+    {
+     "en": "I didn't understand the requirement at first.",
+     "bn": "প্রথমে আমি চাহিদাটা বুঝিনি।"
+    },
+    {
+     "en": "Did you send the invoice?",
+     "bn": "তুমি কি ইনভয়েস পাঠিয়েছিলে?"
+    }
+   ],
+   "tip": "After did, use the base verb: Did you go? not Did you went?"
+  },
+  {
+   "id": "past-continuous",
+   "name": "Past continuous",
+   "bn": "ঘটমান অতীত",
+   "emoji": "cloud-with-lightning",
+   "use": "An action in progress at a past moment, often interrupted",
+   "useBn": "অতীতের কোনো মুহূর্তে চলছিল এমন কাজ",
+   "positive": "was/were + verb-ing",
+   "negative": "was/were not + verb-ing",
+   "question": "Was/Were + subject + verb-ing?",
+   "signals": [
+    "while",
+    "when",
+    "at 5 PM yesterday"
+   ],
+   "examples": [
+    {
+     "en": "I was writing tests when the server crashed.",
+     "bn": "সার্ভার ক্র্যাশ করার সময় আমি টেস্ট লিখছিলাম।"
+    },
+    {
+     "en": "They were talking about the budget.",
+     "bn": "তারা বাজেট নিয়ে কথা বলছিল।"
+    },
+    {
+     "en": "What were you doing at 10?",
+     "bn": "দশটার সময় তুমি কী করছিলে?"
+    }
+   ],
+   "tip": "Long action: past continuous. The short action that interrupts it: past simple."
+  },
+  {
+   "id": "past-perfect",
+   "name": "Past perfect",
+   "bn": "পুরাঘটিত অতীত",
+   "emoji": "footprints",
+   "use": "The earlier of two past actions",
+   "useBn": "অতীতের দুটি কাজের মধ্যে আগেরটি",
+   "positive": "had + past participle",
+   "negative": "had not + past participle",
+   "question": "Had + subject + past participle?",
+   "signals": [
+    "before",
+    "after",
+    "by the time",
+    "already"
+   ],
+   "examples": [
+    {
+     "en": "The meeting had started before I joined.",
+     "bn": "আমি যোগ দেওয়ার আগেই মিটিং শুরু হয়ে গিয়েছিল।"
+    },
+    {
+     "en": "I had never seen that error before.",
+     "bn": "এর আগে আমি কখনো ওই error দেখিনি।"
+    },
+    {
+     "en": "Had they tested it before the release?",
+     "bn": "রিলিজের আগে কি তারা এটা টেস্ট করেছিল?"
+    }
+   ],
+   "tip": "Use it only when the order of two past events matters."
+  },
+  {
+   "id": "past-perfect-continuous",
+   "name": "Past perfect continuous",
+   "bn": "পুরাঘটিত ঘটমান অতীত",
+   "emoji": "hourglass-done",
+   "use": "How long something had been going on before a past moment",
+   "useBn": "অতীতের কোনো মুহূর্তের আগে থেকে কতক্ষণ চলছিল",
+   "positive": "had been + verb-ing",
+   "negative": "had not been + verb-ing",
+   "question": "Had + subject + been + verb-ing?",
+   "signals": [
+    "for",
+    "since",
+    "before",
+    "when"
+   ],
+   "examples": [
+    {
+     "en": "I had been waiting for an hour when the call started.",
+     "bn": "কল শুরু হওয়ার আগে আমি এক ঘণ্টা ধরে অপেক্ষা করছিলাম।"
+    },
+    {
+     "en": "She had been working there for five years.",
+     "bn": "সে সেখানে পাঁচ বছর ধরে কাজ করছিল।"
+    },
+    {
+     "en": "Had you been coding all night?",
+     "bn": "তুমি কি সারা রাত ধরে কোড করছিলে?"
+    }
+   ],
+   "tip": "Common in stories and explanations, rare in everyday chat."
+  },
+  {
+   "id": "future-simple",
+   "name": "Future simple (will)",
+   "bn": "সাধারণ ভবিষ্যৎ",
+   "emoji": "rocket",
+   "use": "Quick decisions, promises, predictions",
+   "useBn": "তাৎক্ষণিক সিদ্ধান্ত, প্রতিশ্রুতি, অনুমান",
+   "positive": "will + base verb",
+   "negative": "will not (won't) + base verb",
+   "question": "Will + subject + base verb?",
+   "signals": [
+    "tomorrow",
+    "next week",
+    "soon",
+    "probably"
+   ],
+   "examples": [
+    {
+     "en": "I'll send you the report today.",
+     "bn": "আমি আজ তোমাকে রিপোর্টটা পাঠাব।"
+    },
+    {
+     "en": "It won't take long.",
+     "bn": "এতে বেশি সময় লাগবে না।"
+    },
+    {
+     "en": "Will you join the call?",
+     "bn": "তুমি কি কলে যোগ দেবে?"
+    }
+   ],
+   "tip": "For plans already made, use going to: I'm going to deploy on Friday."
+  },
+  {
+   "id": "future-continuous",
+   "name": "Future continuous",
+   "bn": "ঘটমান ভবিষ্যৎ",
+   "emoji": "laptop",
+   "use": "An action in progress at a future time",
+   "useBn": "ভবিষ্যতের কোনো সময়ে চলতে থাকবে এমন কাজ",
+   "positive": "will be + verb-ing",
+   "negative": "will not be + verb-ing",
+   "question": "Will + subject + be + verb-ing?",
+   "signals": [
+    "at this time tomorrow",
+    "at 3 PM",
+    "all day tomorrow"
+   ],
+   "examples": [
+    {
+     "en": "At 10 tomorrow, I'll be presenting the demo.",
+     "bn": "কাল দশটায় আমি ডেমো দেখাতে থাকব।"
+    },
+    {
+     "en": "We'll be working late tonight.",
+     "bn": "আজ রাতে আমরা দেরি পর্যন্ত কাজ করতে থাকব।"
+    },
+    {
+     "en": "Will you be using the meeting room?",
+     "bn": "তুমি কি মিটিং রুমটা ব্যবহার করবে?"
+    }
+   ],
+   "tip": "A polite way to ask about plans: Will you be coming to the party?"
+  },
+  {
+   "id": "future-perfect",
+   "name": "Future perfect",
+   "bn": "পুরাঘটিত ভবিষ্যৎ",
+   "emoji": "trophy",
+   "use": "An action finished before a future time",
+   "useBn": "ভবিষ্যতের কোনো সময়ের আগে শেষ হয়ে যাবে",
+   "positive": "will have + past participle",
+   "negative": "will not have + past participle",
+   "question": "Will + subject + have + past participle?",
+   "signals": [
+    "by Friday",
+    "by then",
+    "by the end of the month"
+   ],
+   "examples": [
+    {
+     "en": "By Friday, we'll have finished the migration.",
+     "bn": "শুক্রবারের মধ্যে আমাদের migration শেষ হয়ে যাবে।"
+    },
+    {
+     "en": "I won't have read it by then.",
+     "bn": "ততক্ষণে আমার পড়া শেষ হবে না।"
+    },
+    {
+     "en": "Will you have fixed it by tomorrow?",
+     "bn": "কালকের মধ্যে কি তুমি এটা ঠিক করে ফেলবে?"
+    }
+   ],
+   "tip": "Look for by + a time."
+  },
+  {
+   "id": "future-perfect-continuous",
+   "name": "Future perfect continuous",
+   "bn": "পুরাঘটিত ঘটমান ভবিষ্যৎ",
+   "emoji": "calendar",
+   "use": "How long something will have been going on at a future time",
+   "useBn": "ভবিষ্যতের কোনো সময়ে কত দিন ধরে চলতে থাকবে",
+   "positive": "will have been + verb-ing",
+   "negative": "will not have been + verb-ing",
+   "question": "Will + subject + have been + verb-ing?",
+   "signals": [
+    "for",
+    "by next year",
+    "by the time"
+   ],
+   "examples": [
+    {
+     "en": "By June, I'll have been working here for three years.",
+     "bn": "জুনে আমার এখানে কাজের তিন বছর পূর্ণ হবে।"
+    },
+    {
+     "en": "By 6 PM, they'll have been testing for ten hours.",
+     "bn": "সন্ধ্যা ৬টায় তাদের টেস্টিং দশ ঘণ্টা ধরে চলতে থাকবে।"
+    },
+    {
+     "en": "How long will you have been studying by then?",
+     "bn": "ততদিনে তুমি কত দিন ধরে পড়াশোনা করছ হবে?"
+    }
+   ],
+   "tip": "The rarest tense: recognising it is enough."
+  }
+ ],
+ "irregularVerbs": [
+  {
+   "base": "arise",
+   "past": "arose",
+   "participle": "arisen",
+   "bn": "উদ্ভব হওয়া"
+  },
+  {
+   "base": "be",
+   "past": "was/were",
+   "participle": "been",
+   "bn": "হওয়া"
+  },
+  {
+   "base": "bear",
+   "past": "bore",
+   "participle": "borne",
+   "bn": "সহ্য করা"
+  },
+  {
+   "base": "beat",
+   "past": "beat",
+   "participle": "beaten",
+   "bn": "হারানো"
+  },
+  {
+   "base": "become",
+   "past": "became",
+   "participle": "become",
+   "bn": "হয়ে ওঠা"
+  },
+  {
+   "base": "begin",
+   "past": "began",
+   "participle": "begun",
+   "bn": "শুরু করা"
+  },
+  {
+   "base": "bend",
+   "past": "bent",
+   "participle": "bent",
+   "bn": "বাঁকানো"
+  },
+  {
+   "base": "bet",
+   "past": "bet",
+   "participle": "bet",
+   "bn": "বাজি ধরা"
+  },
+  {
+   "base": "bind",
+   "past": "bound",
+   "participle": "bound",
+   "bn": "বাঁধা"
+  },
+  {
+   "base": "bite",
+   "past": "bit",
+   "participle": "bitten",
+   "bn": "কামড়ানো"
+  },
+  {
+   "base": "bleed",
+   "past": "bled",
+   "participle": "bled",
+   "bn": "রক্তপাত হওয়া"
+  },
+  {
+   "base": "blow",
+   "past": "blew",
+   "participle": "blown",
+   "bn": "ফুঁ দেওয়া"
+  },
+  {
+   "base": "break",
+   "past": "broke",
+   "participle": "broken",
+   "bn": "ভাঙা"
+  },
+  {
+   "base": "bring",
+   "past": "brought",
+   "participle": "brought",
+   "bn": "নিয়ে আসা"
+  },
+  {
+   "base": "build",
+   "past": "built",
+   "participle": "built",
+   "bn": "তৈরি করা"
+  },
+  {
+   "base": "burn",
+   "past": "burnt",
+   "participle": "burnt",
+   "bn": "পোড়ানো"
+  },
+  {
+   "base": "buy",
+   "past": "bought",
+   "participle": "bought",
+   "bn": "কেনা"
+  },
+  {
+   "base": "catch",
+   "past": "caught",
+   "participle": "caught",
+   "bn": "ধরা"
+  },
+  {
+   "base": "choose",
+   "past": "chose",
+   "participle": "chosen",
+   "bn": "বেছে নেওয়া"
+  },
+  {
+   "base": "come",
+   "past": "came",
+   "participle": "come",
+   "bn": "আসা"
+  },
+  {
+   "base": "cost",
+   "past": "cost",
+   "participle": "cost",
+   "bn": "দাম হওয়া"
+  },
+  {
+   "base": "cut",
+   "past": "cut",
+   "participle": "cut",
+   "bn": "কাটা"
+  },
+  {
+   "base": "deal",
+   "past": "dealt",
+   "participle": "dealt",
+   "bn": "সামলানো"
+  },
+  {
+   "base": "dig",
+   "past": "dug",
+   "participle": "dug",
+   "bn": "খোঁড়া"
+  },
+  {
+   "base": "do",
+   "past": "did",
+   "participle": "done",
+   "bn": "করা"
+  },
+  {
+   "base": "draw",
+   "past": "drew",
+   "participle": "drawn",
+   "bn": "আঁকা"
+  },
+  {
+   "base": "dream",
+   "past": "dreamt",
+   "participle": "dreamt",
+   "bn": "স্বপ্ন দেখা"
+  },
+  {
+   "base": "drink",
+   "past": "drank",
+   "participle": "drunk",
+   "bn": "পান করা"
+  },
+  {
+   "base": "drive",
+   "past": "drove",
+   "participle": "driven",
+   "bn": "গাড়ি চালানো"
+  },
+  {
+   "base": "eat",
+   "past": "ate",
+   "participle": "eaten",
+   "bn": "খাওয়া"
+  },
+  {
+   "base": "fall",
+   "past": "fell",
+   "participle": "fallen",
+   "bn": "পড়ে যাওয়া"
+  },
+  {
+   "base": "feed",
+   "past": "fed",
+   "participle": "fed",
+   "bn": "খাওয়ানো"
+  },
+  {
+   "base": "feel",
+   "past": "felt",
+   "participle": "felt",
+   "bn": "অনুভব করা"
+  },
+  {
+   "base": "fight",
+   "past": "fought",
+   "participle": "fought",
+   "bn": "লড়াই করা"
+  },
+  {
+   "base": "find",
+   "past": "found",
+   "participle": "found",
+   "bn": "খুঁজে পাওয়া"
+  },
+  {
+   "base": "fly",
+   "past": "flew",
+   "participle": "flown",
+   "bn": "উড়া"
+  },
+  {
+   "base": "forbid",
+   "past": "forbade",
+   "participle": "forbidden",
+   "bn": "নিষেধ করা"
+  },
+  {
+   "base": "forget",
+   "past": "forgot",
+   "participle": "forgotten",
+   "bn": "ভুলে যাওয়া"
+  },
+  {
+   "base": "forgive",
+   "past": "forgave",
+   "participle": "forgiven",
+   "bn": "ক্ষমা করা"
+  },
+  {
+   "base": "freeze",
+   "past": "froze",
+   "participle": "frozen",
+   "bn": "জমে যাওয়া"
+  },
+  {
+   "base": "get",
+   "past": "got",
+   "participle": "got/gotten",
+   "bn": "পাওয়া"
+  },
+  {
+   "base": "give",
+   "past": "gave",
+   "participle": "given",
+   "bn": "দেওয়া"
+  },
+  {
+   "base": "go",
+   "past": "went",
+   "participle": "gone",
+   "bn": "যাওয়া"
+  },
+  {
+   "base": "grow",
+   "past": "grew",
+   "participle": "grown",
+   "bn": "বেড়ে ওঠা"
+  },
+  {
+   "base": "hang",
+   "past": "hung",
+   "participle": "hung",
+   "bn": "ঝোলানো"
+  },
+  {
+   "base": "have",
+   "past": "had",
+   "participle": "had",
+   "bn": "থাকা / খাওয়া"
+  },
+  {
+   "base": "hear",
+   "past": "heard",
+   "participle": "heard",
+   "bn": "শোনা"
+  },
+  {
+   "base": "hide",
+   "past": "hid",
+   "participle": "hidden",
+   "bn": "লুকানো"
+  },
+  {
+   "base": "hit",
+   "past": "hit",
+   "participle": "hit",
+   "bn": "আঘাত করা"
+  },
+  {
+   "base": "hold",
+   "past": "held",
+   "participle": "held",
+   "bn": "ধরে রাখা"
+  },
+  {
+   "base": "hurt",
+   "past": "hurt",
+   "participle": "hurt",
+   "bn": "ব্যথা দেওয়া"
+  },
+  {
+   "base": "keep",
+   "past": "kept",
+   "participle": "kept",
+   "bn": "রাখা"
+  },
+  {
+   "base": "know",
+   "past": "knew",
+   "participle": "known",
+   "bn": "জানা"
+  },
+  {
+   "base": "lay",
+   "past": "laid",
+   "participle": "laid",
+   "bn": "রাখা / বিছানো"
+  },
+  {
+   "base": "lead",
+   "past": "led",
+   "participle": "led",
+   "bn": "নেতৃত্ব দেওয়া"
+  },
+  {
+   "base": "learn",
+   "past": "learnt",
+   "participle": "learnt",
+   "bn": "শেখা"
+  },
+  {
+   "base": "leave",
+   "past": "left",
+   "participle": "left",
+   "bn": "ছেড়ে যাওয়া"
+  },
+  {
+   "base": "lend",
+   "past": "lent",
+   "participle": "lent",
+   "bn": "ধার দেওয়া"
+  },
+  {
+   "base": "let",
+   "past": "let",
+   "participle": "let",
+   "bn": "করতে দেওয়া"
+  },
+  {
+   "base": "lie",
+   "past": "lay",
+   "participle": "lain",
+   "bn": "শুয়ে থাকা"
+  },
+  {
+   "base": "light",
+   "past": "lit",
+   "participle": "lit",
+   "bn": "জ্বালানো"
+  },
+  {
+   "base": "lose",
+   "past": "lost",
+   "participle": "lost",
+   "bn": "হারানো"
+  },
+  {
+   "base": "make",
+   "past": "made",
+   "participle": "made",
+   "bn": "বানানো"
+  },
+  {
+   "base": "mean",
+   "past": "meant",
+   "participle": "meant",
+   "bn": "বোঝানো"
+  },
+  {
+   "base": "meet",
+   "past": "met",
+   "participle": "met",
+   "bn": "দেখা করা"
+  },
+  {
+   "base": "pay",
+   "past": "paid",
+   "participle": "paid",
+   "bn": "পরিশোধ করা"
+  },
+  {
+   "base": "put",
+   "past": "put",
+   "participle": "put",
+   "bn": "রাখা"
+  },
+  {
+   "base": "quit",
+   "past": "quit",
+   "participle": "quit",
+   "bn": "ছেড়ে দেওয়া"
+  },
+  {
+   "base": "read",
+   "past": "read",
+   "participle": "read",
+   "bn": "পড়া"
+  },
+  {
+   "base": "ride",
+   "past": "rode",
+   "participle": "ridden",
+   "bn": "চড়া"
+  },
+  {
+   "base": "ring",
+   "past": "rang",
+   "participle": "rung",
+   "bn": "বাজানো"
+  },
+  {
+   "base": "rise",
+   "past": "rose",
+   "participle": "risen",
+   "bn": "ওঠা"
+  },
+  {
+   "base": "run",
+   "past": "ran",
+   "participle": "run",
+   "bn": "দৌড়ানো"
+  },
+  {
+   "base": "say",
+   "past": "said",
+   "participle": "said",
+   "bn": "বলা"
+  },
+  {
+   "base": "see",
+   "past": "saw",
+   "participle": "seen",
+   "bn": "দেখা"
+  },
+  {
+   "base": "seek",
+   "past": "sought",
+   "participle": "sought",
+   "bn": "খোঁজা"
+  },
+  {
+   "base": "sell",
+   "past": "sold",
+   "participle": "sold",
+   "bn": "বিক্রি করা"
+  },
+  {
+   "base": "send",
+   "past": "sent",
+   "participle": "sent",
+   "bn": "পাঠানো"
+  },
+  {
+   "base": "set",
+   "past": "set",
+   "participle": "set",
+   "bn": "স্থির করা"
+  },
+  {
+   "base": "shake",
+   "past": "shook",
+   "participle": "shaken",
+   "bn": "ঝাঁকানো"
+  },
+  {
+   "base": "shine",
+   "past": "shone",
+   "participle": "shone",
+   "bn": "চকচক করা"
+  },
+  {
+   "base": "shoot",
+   "past": "shot",
+   "participle": "shot",
+   "bn": "গুলি করা / ছবি তোলা"
+  },
+  {
+   "base": "show",
+   "past": "showed",
+   "participle": "shown",
+   "bn": "দেখানো"
+  },
+  {
+   "base": "shut",
+   "past": "shut",
+   "participle": "shut",
+   "bn": "বন্ধ করা"
+  },
+  {
+   "base": "sing",
+   "past": "sang",
+   "participle": "sung",
+   "bn": "গান গাওয়া"
+  },
+  {
+   "base": "sink",
+   "past": "sank",
+   "participle": "sunk",
+   "bn": "ডুবে যাওয়া"
+  },
+  {
+   "base": "sit",
+   "past": "sat",
+   "participle": "sat",
+   "bn": "বসা"
+  },
+  {
+   "base": "sleep",
+   "past": "slept",
+   "participle": "slept",
+   "bn": "ঘুমানো"
+  },
+  {
+   "base": "slide",
+   "past": "slid",
+   "participle": "slid",
+   "bn": "পিছলে যাওয়া"
+  },
+  {
+   "base": "speak",
+   "past": "spoke",
+   "participle": "spoken",
+   "bn": "কথা বলা"
+  },
+  {
+   "base": "spend",
+   "past": "spent",
+   "participle": "spent",
+   "bn": "ব্যয় করা"
+  },
+  {
+   "base": "split",
+   "past": "split",
+   "participle": "split",
+   "bn": "ভাগ করা"
+  },
+  {
+   "base": "spread",
+   "past": "spread",
+   "participle": "spread",
+   "bn": "ছড়ানো"
+  },
+  {
+   "base": "stand",
+   "past": "stood",
+   "participle": "stood",
+   "bn": "দাঁড়ানো"
+  },
+  {
+   "base": "steal",
+   "past": "stole",
+   "participle": "stolen",
+   "bn": "চুরি করা"
+  },
+  {
+   "base": "stick",
+   "past": "stuck",
+   "participle": "stuck",
+   "bn": "আটকে যাওয়া"
+  },
+  {
+   "base": "strike",
+   "past": "struck",
+   "participle": "struck",
+   "bn": "আঘাত করা"
+  },
+  {
+   "base": "swear",
+   "past": "swore",
+   "participle": "sworn",
+   "bn": "শপথ করা"
+  },
+  {
+   "base": "swim",
+   "past": "swam",
+   "participle": "swum",
+   "bn": "সাঁতার কাটা"
+  },
+  {
+   "base": "take",
+   "past": "took",
+   "participle": "taken",
+   "bn": "নেওয়া"
+  },
+  {
+   "base": "teach",
+   "past": "taught",
+   "participle": "taught",
+   "bn": "শেখানো"
+  },
+  {
+   "base": "tear",
+   "past": "tore",
+   "participle": "torn",
+   "bn": "ছেঁড়া"
+  },
+  {
+   "base": "tell",
+   "past": "told",
+   "participle": "told",
+   "bn": "বলা"
+  },
+  {
+   "base": "think",
+   "past": "thought",
+   "participle": "thought",
+   "bn": "চিন্তা করা"
+  },
+  {
+   "base": "throw",
+   "past": "threw",
+   "participle": "thrown",
+   "bn": "ছোড়া"
+  },
+  {
+   "base": "understand",
+   "past": "understood",
+   "participle": "understood",
+   "bn": "বোঝা"
+  },
+  {
+   "base": "wake",
+   "past": "woke",
+   "participle": "woken",
+   "bn": "জাগা"
+  },
+  {
+   "base": "wear",
+   "past": "wore",
+   "participle": "worn",
+   "bn": "পরা"
+  },
+  {
+   "base": "win",
+   "past": "won",
+   "participle": "won",
+   "bn": "জেতা"
+  },
+  {
+   "base": "withdraw",
+   "past": "withdrew",
+   "participle": "withdrawn",
+   "bn": "তুলে নেওয়া"
+  },
+  {
+   "base": "write",
+   "past": "wrote",
+   "participle": "written",
+   "bn": "লেখা"
+  }
+ ],
+ "idioms": [
+  {
+   "id": "idiom-01",
+   "en": "break the ice",
+   "bn": "অস্বস্তি কাটিয়ে কথা শুরু করা",
+   "example": "A quick joke helped break the ice in the meeting.",
+   "emoji": "snowflake"
+  },
+  {
+   "id": "idiom-02",
+   "en": "on the same page",
+   "bn": "একই ধারণায় থাকা",
+   "example": "Let's make sure we're all on the same page before we start.",
+   "emoji": "open-book"
+  },
+  {
+   "id": "idiom-03",
+   "en": "hit the ground running",
+   "bn": "শুরু থেকেই পুরোদমে কাজ শুরু করা",
+   "example": "The new developer hit the ground running.",
+   "emoji": "running-shoe"
+  },
+  {
+   "id": "idiom-04",
+   "en": "a piece of cake",
+   "bn": "খুব সহজ",
+   "example": "The CSS fix was a piece of cake.",
+   "emoji": "wrapped-gift"
+  },
+  {
+   "id": "idiom-05",
+   "en": "call it a day",
+   "bn": "আজকের মতো কাজ শেষ করা",
+   "example": "It's late. Let's call it a day.",
+   "emoji": "crescent-moon"
+  },
+  {
+   "id": "idiom-06",
+   "en": "cut corners",
+   "bn": "তাড়াহুড়ো করে কাজ খারাপভাবে করা",
+   "example": "Don't cut corners on security.",
+   "emoji": "warning"
+  },
+  {
+   "id": "idiom-07",
+   "en": "get the ball rolling",
+   "bn": "কাজ শুরু করা",
+   "example": "I'll send the first draft to get the ball rolling.",
+   "emoji": "soccer-ball"
+  },
+  {
+   "id": "idiom-08",
+   "en": "back to square one",
+   "bn": "আবার শুরু থেকে",
+   "example": "The client rejected the design, so we're back to square one.",
+   "emoji": "puzzle-piece"
+  },
+  {
+   "id": "idiom-09",
+   "en": "think outside the box",
+   "bn": "নতুনভাবে চিন্তা করা",
+   "example": "We need to think outside the box to solve this.",
+   "emoji": "light-bulb"
+  },
+  {
+   "id": "idiom-10",
+   "en": "keep someone in the loop",
+   "bn": "কাউকে খবর জানাতে থাকা",
+   "example": "Please keep me in the loop about the release.",
+   "emoji": "link"
+  },
+  {
+   "id": "idiom-11",
+   "en": "touch base",
+   "bn": "অল্প কথায় যোগাযোগ করা",
+   "example": "Let's touch base tomorrow morning.",
+   "emoji": "handshake"
+  },
+  {
+   "id": "idiom-12",
+   "en": "under the weather",
+   "bn": "একটু অসুস্থ",
+   "example": "I'm feeling a bit under the weather today.",
+   "emoji": "cloud"
+  },
+  {
+   "id": "idiom-13",
+   "en": "the ball is in your court",
+   "bn": "এখন সিদ্ধান্ত তোমার",
+   "example": "I've sent the offer. The ball is in your court.",
+   "emoji": "ping-pong"
+  },
+  {
+   "id": "idiom-14",
+   "en": "bite off more than you can chew",
+   "bn": "সামর্থ্যের বেশি দায়িত্ব নেওয়া",
+   "example": "I took three projects and bit off more than I could chew.",
+   "emoji": "banana"
+  },
+  {
+   "id": "idiom-15",
+   "en": "burn the midnight oil",
+   "bn": "গভীর রাত পর্যন্ত কাজ করা",
+   "example": "We burned the midnight oil before the launch.",
+   "emoji": "fire"
+  },
+  {
+   "id": "idiom-16",
+   "en": "by the book",
+   "bn": "নিয়ম মেনে",
+   "example": "The audit was done by the book.",
+   "emoji": "ledger"
+  },
+  {
+   "id": "idiom-17",
+   "en": "learn the ropes",
+   "bn": "কাজের নিয়মকানুন শেখা",
+   "example": "It took me a month to learn the ropes.",
+   "emoji": "man-student"
+  },
+  {
+   "id": "idiom-18",
+   "en": "go the extra mile",
+   "bn": "প্রত্যাশার চেয়ে বেশি করা",
+   "example": "She always goes the extra mile for clients.",
+   "emoji": "footprints"
+  },
+  {
+   "id": "idiom-19",
+   "en": "in a nutshell",
+   "bn": "সংক্ষেপে",
+   "example": "In a nutshell, the project is on time.",
+   "emoji": "package"
+  },
+  {
+   "id": "idiom-20",
+   "en": "once in a blue moon",
+   "bn": "খুব কালেভদ্রে",
+   "example": "The server goes down once in a blue moon.",
+   "emoji": "crescent-moon"
+  },
+  {
+   "id": "idiom-21",
+   "en": "speak your mind",
+   "bn": "মনের কথা খোলাখুলি বলা",
+   "example": "Feel free to speak your mind in the review.",
+   "emoji": "speaking-head"
+  },
+  {
+   "id": "idiom-22",
+   "en": "time flies",
+   "bn": "সময় দ্রুত চলে যায়",
+   "example": "Time flies when you're working on something fun.",
+   "emoji": "alarm-clock"
+  },
+  {
+   "id": "idiom-23",
+   "en": "up in the air",
+   "bn": "অনিশ্চিত",
+   "example": "The launch date is still up in the air.",
+   "emoji": "balloon"
+  },
+  {
+   "id": "idiom-24",
+   "en": "a blessing in disguise",
+   "bn": "আপাত খারাপ কিন্তু আসলে ভালো",
+   "example": "Losing that client was a blessing in disguise.",
+   "emoji": "wrapped-gift"
+  },
+  {
+   "id": "idiom-25",
+   "en": "better late than never",
+   "bn": "না হওয়ার চেয়ে দেরিতে হওয়া ভালো",
+   "example": "The docs are finally done. Better late than never.",
+   "emoji": "hourglass-done"
+  },
+  {
+   "id": "idiom-26",
+   "en": "hang in there",
+   "bn": "হাল ছেড়ো না",
+   "example": "The deadline is close, but hang in there.",
+   "emoji": "flexed-biceps"
+  },
+  {
+   "id": "idiom-27",
+   "en": "no pain, no gain",
+   "bn": "কষ্ট না করলে কিছু পাওয়া যায় না",
+   "example": "Daily practice is hard, but no pain, no gain.",
+   "emoji": "mountain"
+  },
+  {
+   "id": "idiom-28",
+   "en": "practice makes perfect",
+   "bn": "অনুশীলনে দক্ষতা আসে",
+   "example": "Speak every day. Practice makes perfect.",
+   "emoji": "bullseye"
+  },
+  {
+   "id": "idiom-29",
+   "en": "get the hang of it",
+   "bn": "কোনো কিছু রপ্ত করা",
+   "example": "English tenses are tricky, but you'll get the hang of it.",
+   "emoji": "thumbs-up"
+  },
+  {
+   "id": "idiom-30",
+   "en": "on the fence",
+   "bn": "দ্বিধায় থাকা",
+   "example": "I'm still on the fence about switching frameworks.",
+   "emoji": "thinking-face"
+  }
+ ]
+}

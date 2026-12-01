@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" font-family="sans-serif" font-size="16">
+  <rect width="520" height="520" fill="#fff"/>
+  <circle cx="260" cy="260" r="34" fill="#f2a71b"/><text x="246" y="266" font-weight="bold">17p</text>
+  <g fill="none" stroke="#2b7be4" stroke-width="2"><circle cx="260" cy="260" r="80"/><circle cx="260" cy="260" r="140"/><circle cx="260" cy="260" r="200"/></g>
+  <g fill="#e5484d">
+    <circle cx="340" cy="260" r="8"/><circle cx="180" cy="260" r="8"/>
+    <circle cx="400" cy="260" r="8"/><circle cx="120" cy="260" r="8"/><circle cx="260" cy="120" r="8"/><circle cx="260" cy="400" r="8"/><circle cx="359" cy="161" r="8"/><circle cx="161" cy="359" r="8"/><circle cx="359" cy="359" r="8"/><circle cx="161" cy="161" r="8"/>
+    <circle cx="460" cy="260" r="8"/><circle cx="60" cy="260" r="8"/><circle cx="260" cy="60" r="8"/><circle cx="260" cy="460" r="8"/><circle cx="401" cy="119" r="8"/><circle cx="119" cy="401" r="8"/><circle cx="401" cy="401" r="8"/>
+  </g>
+  <text x="20" y="500">2, 8, 7</text>
+</svg>

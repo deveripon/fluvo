@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="sans-serif" font-size="16">
+  <rect width="640" height="360" fill="#fff"/>
+  <path d="M120 80 H520 V280 H120 Z" fill="none" stroke="#111" stroke-width="3"/>
+  <rect x="200" y="66" width="80" height="28" fill="#fff" stroke="#111" stroke-width="3"/><text x="226" y="56">4 Ω</text>
+  <rect x="360" y="66" width="80" height="28" fill="#fff" stroke="#111" stroke-width="3"/><text x="386" y="56">6 Ω</text>
+  <rect x="300" y="262" width="40" height="36" fill="#fff" stroke="none"/>
+  <line x1="306" y1="258" x2="306" y2="302" stroke="#111" stroke-width="3"/>
+  <line x1="326" y1="268" x2="326" y2="292" stroke="#111" stroke-width="6"/>
+  <text x="296" y="328">12 V</text>
+  <circle cx="520" cy="180" r="20" fill="#fff" stroke="#111" stroke-width="3"/><text x="513" y="186">A</text>
+</svg>
