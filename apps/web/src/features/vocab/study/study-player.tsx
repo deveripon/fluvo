@@ -49,7 +49,8 @@ interface Graded {
 
 /**
  * A study session as one vertical feed of cards (Ripon, 1 Dec 2026: scroll up and down, not
- * swipe). Each card reveals its answer in place and is graded Again, Hard, Good or Easy (FSRS
+ * swipe). Tapping a card flips it to the answer and tapping again flips it back (Ripon, 2 Dec
+ * 2026: no Show answer button); with the answer showing it is graded Again, Hard, Good or Easy (FSRS
  * 1–4). A grade can be changed while it is the latest one for that card. The feed never ends:
  * when the session's own cards run low, the endless queue appends more, and the session only
  * tracks its count, its accuracy and the personal best.
@@ -66,7 +67,8 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
 
   const [ready, setReady] = useState(false);
   const [items, setItems] = useState<StudyItem[]>([]);
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  /** Cards turned to their answer side right now. */
+  const [flipped, setFlipped] = useState<Record<string, boolean>>({});
   const [graded, setGraded] = useState<Record<string, Graded>>({});
   /** uids in the order they were first graded, for the count and the milestones. */
   const [order, setOrder] = useState<string[]>([]);
@@ -153,14 +155,15 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     [reduce],
   );
 
-  const reveal = useCallback(
+  /** Turns a card over; the answer side reads aloud when "Read aloud on flip" is on. */
+  const flip = useCallback(
     (item: StudyItem) => {
-      if (revealed[item.uid]) return;
       haptic("tap");
-      if (settings.autoSpeak) speak(speakableOf(item), settings.rate);
-      setRevealed((r) => ({ ...r, [item.uid]: true }));
+      const toBack = !flipped[item.uid];
+      if (toBack && settings.autoSpeak) speak(speakableOf(item), settings.rate);
+      setFlipped((f) => ({ ...f, [item.uid]: toBack }));
     },
-    [revealed, settings.autoSpeak, settings.rate],
+    [flipped, settings.autoSpeak, settings.rate],
   );
 
   /** A later copy of the same card has been graded, so this grade is history now. */
@@ -233,8 +236,8 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
       if (!item) return;
       if (e.key === " ") {
         e.preventDefault();
-        reveal(item);
-      } else if (revealed[item.uid] && ["1", "2", "3", "4"].includes(e.key)) {
+        flip(item);
+      } else if (flipped[item.uid] && ["1", "2", "3", "4"].includes(e.key)) {
         e.preventDefault();
         answer(item, Number(e.key) as Rating);
       } else if (e.key === "ArrowDown" || e.key === "j") {
@@ -247,7 +250,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [ready, items, active, revealed, reveal, answer, scrollTo]);
+  }, [ready, items, active, flipped, flip, answer, scrollTo]);
 
   const title = c[TITLE[mode]];
   const top = (
@@ -255,7 +258,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
       <span className="hidden shrink-0 text-[15px] font-semibold sm:inline">{title}</span>
       <span className="min-w-0 flex-1" />
       <span className="num shrink-0 rounded-full bg-muted px-2.5 py-1 text-[13px] font-semibold" aria-live="polite">
-        {fill(c.done, { n: fmt.num(doneCount) })}
+        {doneCount === 1 ? c.doneOne : fill(c.done, { n: fmt.num(doneCount) })}
       </span>
       {doneCount > 0 && <span className="num shrink-0 text-[13px] text-muted-foreground">{fill(c.knewPct, { p: fmt.pct(knew / doneCount) })}</span>}
       {best > 0 && <span className="num hidden shrink-0 text-[13px] text-muted-foreground min-[400px]:inline">{fill(c.best, { n: fmt.num(Math.max(best, doneCount)) })}</span>}
@@ -291,7 +294,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     <FocusFrame closeHref="/today" closeLabel={c.close} top={top} className="px-0 pt-0 pb-0 sm:px-0">
       <div ref={scroller} className="h-[calc(100dvh-3.5rem-var(--safe-top))] snap-y snap-proximity overflow-y-auto overscroll-contain scroll-smooth px-4 pt-3 pb-[40dvh] motion-reduce:scroll-auto sm:px-6">
         <p className="mx-auto mb-3 max-w-md text-center text-[13px] text-muted-foreground">{c.scrollHint}</p>
-        <ol className="mx-auto max-w-md space-y-4">
+        <ol className="mx-auto max-w-md border-t border-dashed border-border/60">
           {items.map((item, i) => {
             const g = graded[item.uid];
             const n = milestoneAfter.get(item.uid);
@@ -303,21 +306,24 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
                   if (el) nodes.current.set(item.uid, el);
                   else nodes.current.delete(item.uid);
                 }}
-                className="snap-start scroll-mt-3 [contain-intrinsic-size:auto_26rem] [content-visibility:auto]"
+                className="snap-start scroll-mt-1 border-b border-dashed border-border/60 [contain-intrinsic-size:auto_26rem] [content-visibility:auto]"
               >
                 <FeedCard
                   item={item}
                   index={i + 1}
-                  revealed={Boolean(revealed[item.uid])}
+                  flipped={Boolean(flipped[item.uid])}
                   graded={g}
                   editing={editing === item.uid}
                   locked={Boolean(g) && isLocked(item.uid)}
-                  onReveal={() => reveal(item)}
+                  onFlip={() => flip(item)}
                   onGrade={(r) => answer(item, r)}
-                  onEdit={() => setEditing(item.uid)}
+                  onEdit={() => {
+                    setEditing(item.uid);
+                    setFlipped((f) => ({ ...f, [item.uid]: true }));
+                  }}
                 />
                 {n !== undefined && (
-                  <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex items-center gap-3 rounded-2xl bg-marigold-soft px-4 py-3 text-marigold-ink" role="status">
+                  <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 border-t border-dashed border-border/60 px-2 py-3 text-marigold-ink" role="status">
                     <LiveEmoji name="fire" size={32} react={n} />
                     <p className="num text-[14px] font-medium">{fill(c.milestone, { n: fmt.num(n) })}</p>
                   </motion.div>
@@ -332,25 +338,31 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   );
 }
 
-/** One card in the feed: the question, the answer revealed in place, and the grade row. */
+/**
+ * One card in the feed. The card itself is the control: a tap flips it over to the answer with a
+ * 3D turn, another tap flips it back to the word. Both sides share one grid cell, so the card is
+ * as tall as its longer side and nothing below it jumps while it turns. The grade row sits under
+ * the card and does not turn with it. Cards are flat and run on as one sheet, split by a dimmed
+ * dashed line (Ripon, 2 Dec 2026: no rounded cards).
+ */
 function FeedCard({
   item,
   index,
-  revealed,
+  flipped,
   graded,
   editing,
   locked,
-  onReveal,
+  onFlip,
   onGrade,
   onEdit,
 }: {
   item: StudyItem;
   index: number;
-  revealed: boolean;
+  flipped: boolean;
   graded?: Graded;
   editing: boolean;
   locked: boolean;
-  onReveal: () => void;
+  onFlip: () => void;
   onGrade: (r: Rating) => void;
   onEdit: () => void;
 }) {
@@ -360,61 +372,87 @@ function FeedCard({
   const card = useVocab((s) => s.cards[item.id]);
   const react = graded ? graded.rating + (editing ? 10 : 0) : 0;
   const reaction = graded?.rating === 1 ? "wiggle" : "pop";
-  const showGrades = revealed && (!graded || editing);
   // Intervals for a changed grade come from the card as it was before the first grade.
   const base = graded ? graded.before : card;
+  // The answer side always carries its grade row (hidden while the word side faces up), so the
+  // card keeps one height and nothing below it moves when it flips.
+  const showGrades = !graded || editing;
+
+  const onCard = (e: React.MouseEvent) => {
+    // The picture, the listen buttons and the grade row act on their own instead of flipping.
+    if ((e.target as Element | null)?.closest?.("[data-no-flip]")) return;
+    onFlip();
+  };
+
+  const gradedLine = graded ? (
+    <div data-no-flip="" className="flex min-h-14 items-center justify-between gap-3 px-4">
+      <span className={cn("text-[14px] font-medium", graded.rating === 1 ? "text-coral-ink" : "text-brand-ink")}>{fill(c.gradedAs, { g: c[GRADES[graded.rating - 1].label] })}</span>
+      {locked ? (
+        <span className="text-right text-[12px] text-muted-foreground">{c.locked}</span>
+      ) : (
+        <Button variant="ghost" size="sm" onClick={onEdit}>
+          {c.change}
+        </Button>
+      )}
+    </div>
+  ) : null;
+
+  const grades = (
+    <div data-no-flip="" className="grid grid-cols-4 gap-2 px-3">
+      {GRADES.map((g) => (
+        <Button key={g.rating} size="xl" variant={g.variant} className={cn("h-14 flex-col gap-0 px-1", g.className, graded?.rating === g.rating && "ring-2 ring-ring/60")} onClick={() => onGrade(g.rating)}>
+          <span>{c[g.label]}</span>
+          <span className="num text-[11px] font-medium opacity-70">{previewInterval(base, g.rating)}</span>
+        </Button>
+      ))}
+    </div>
+  );
+
+  // What sits at the foot of each side: the grades on the answer side, the grade already given
+  // on either side, and on the word side a flip control that only keyboards and screen readers see.
+  const foot = (side: "front" | "back") =>
+    side === "back" ? (
+      showGrades ? grades : gradedLine
+    ) : (
+      gradedLine ?? (
+        <button type="button" onClick={onFlip} className="sr-only focus-visible:not-sr-only focus-visible:mx-3 focus-visible:block focus-visible:rounded-xl focus-visible:py-3 focus-visible:text-center focus-visible:text-[13.5px]">
+          {c.tapToFlip}
+        </button>
+      )
+    );
+
+  const face = (side: "front" | "back") => {
+    const shown = (side === "back") === flipped;
+    return (
+      <div
+        className={cn("flex flex-col pb-4 [grid-area:1/1] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]", side === "back" && "[transform:rotateY(180deg)]", !shown && "pointer-events-none")}
+        aria-hidden={!shown}
+        inert={!shown}
+      >
+        <div className="min-h-0 flex-1">
+          <CardFace item={item} face={side} react={react} reaction={reaction} />
+        </div>
+        {foot(side)}
+      </div>
+    );
+  };
 
   return (
-    <article
-      aria-label={fill(c.cardOf, { n: fmt.num(index) })}
-      className={cn("overflow-hidden rounded-3xl ring-1 transition-[box-shadow,background-color] duration-300", revealed ? "bg-card ring-border" : "bg-paper ring-paper-line", graded && !editing && "opacity-[0.92]")}
-    >
-      <div
-        className={cn(!revealed && "cursor-pointer")}
-        onClick={(e) => {
-          if ((e.target as Element | null)?.closest?.("[data-no-flip]")) return;
-          if (!revealed) onReveal();
-        }}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={revealed ? "back" : "front"}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <CardFace item={item} face={revealed ? "back" : "front"} react={react} reaction={reaction} />
+    <article aria-label={fill(c.cardOf, { n: fmt.num(index) })} className={cn("transition-opacity duration-300", graded && !editing && !flipped && "opacity-80")}>
+      <div className="cursor-pointer select-none [perspective:1400px]" onClick={onCard}>
+        {reduce ? (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={flipped ? "back" : "front"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} className="pb-4">
+              <CardFace item={item} face={flipped ? "back" : "front"} react={react} reaction={reaction} />
+              {foot(flipped ? "back" : "front")}
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          <motion.div className="grid [transform-style:preserve-3d]" initial={false} animate={{ rotateY: flipped ? 180 : 0 }} transition={{ type: "spring", stiffness: 210, damping: 26, mass: 0.9 }}>
+            {face("front")}
+            {face("back")}
           </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="border-t border-border/70 bg-background/40 p-3">
-        {!revealed ? (
-          <Button size="xl" className="h-12 w-full" onClick={onReveal}>
-            {c.show}
-          </Button>
-        ) : showGrades ? (
-          <div className="grid grid-cols-4 gap-2">
-            {GRADES.map((g) => (
-              <Button key={g.rating} size="xl" variant={g.variant} className={cn("h-14 flex-col gap-0 px-1", g.className, graded?.rating === g.rating && "ring-2 ring-ring/60")} onClick={() => onGrade(g.rating)}>
-                <span>{c[g.label]}</span>
-                <span className="num text-[11px] font-medium opacity-70">{previewInterval(base, g.rating)}</span>
-              </Button>
-            ))}
-          </div>
-        ) : graded ? (
-          <div className="flex min-h-12 items-center justify-between gap-3 px-1">
-            <span className={cn("text-[14px] font-medium", graded.rating === 1 ? "text-coral-ink" : "text-brand-ink")}>{fill(c.gradedAs, { g: c[GRADES[graded.rating - 1].label] })}</span>
-            {locked ? (
-              <span className="text-right text-[12px] text-muted-foreground">{c.locked}</span>
-            ) : (
-              <Button variant="ghost" size="sm" onClick={onEdit}>
-                {c.change}
-              </Button>
-            )}
-          </div>
-        ) : null}
+        )}
       </div>
     </article>
   );
