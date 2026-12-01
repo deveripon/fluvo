@@ -8,6 +8,7 @@ import { Section } from "@/components/shared/section";
 import { ChipRow } from "@/components/shared/segmented";
 import { useFormat } from "@/components/providers/prefs-provider";
 import { Button } from "@/components/ui/button";
+import { ForwardLink } from "@/components/shared/nav-link";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { SENTENCES, WORDS, type SentenceRef, type WordRef } from "@/lib/vocab";
@@ -17,8 +18,7 @@ import { RowList, WordRow } from "@/features/vocab/learn/word-row";
 import { WordSheet } from "@/features/vocab/learn/word-sheet";
 import { wordsCopy } from "./copy";
 
-type Filter = "all" | "words" | "sentences" | "due" | "hard" | "new" | "mastered";
-const FILTERS: Filter[] = ["all", "words", "sentences", "due", "hard", "new", "mastered"];
+import { FILTERS, type Filter } from "./filters";
 const PAGE = 60;
 
 /** Newest day first, so today's list is on top. */
@@ -29,20 +29,24 @@ const norm = (s: string) => s.toLowerCase().replace(/[–—-]/g, " ").replace(/
 const WORD_TEXT = new Map(ALL_WORDS.map((w) => [w.id, norm([w.en, w.bn, w.forms ?? ""].join(" | "))]));
 const SENTENCE_TEXT = new Map(ALL_SENTENCES.map((s) => [s.id, norm([s.en, s.bn, s.note].join(" | "))]));
 
-const EMPTY: Partial<Record<Filter, { art: string; title: "emptyDue" | "emptyHard" | "emptyNew" | "emptyMastered"; body: "emptyDueBody" | "emptyHardBody" | "emptyNewBody" | "emptyMasteredBody" }>> = {
+const EMPTY: Partial<Record<Filter, { art: string; title: "emptyDue" | "emptyHard" | "emptyNew" | "emptyMastered" | "emptyLearned"; body: "emptyDueBody" | "emptyHardBody" | "emptyNewBody" | "emptyMasteredBody" | "emptyLearnedBody" }>> = {
+  learned: { art: "seedling", title: "emptyLearned", body: "emptyLearnedBody" },
   due: { art: "check-mark-button", title: "emptyDue", body: "emptyDueBody" },
   hard: { art: "flexed-biceps", title: "emptyHard", body: "emptyHardBody" },
   new: { art: "party-popper", title: "emptyNew", body: "emptyNewBody" },
   mastered: { art: "seedling", title: "emptyMastered", body: "emptyMasteredBody" },
 };
 
-/** Search every word and sentence, cloned from PLUS-MCQ's search screen, with status filters. */
-export function WordsView() {
+/**
+ * Search every word and sentence, cloned from PLUS-MCQ's search screen, with status filters.
+ * Learned is everything graded at least once, so it is where finished cards are found again.
+ */
+export function WordsView({ initialFilter = "all" }: { initialFilter?: Filter }) {
   const c = useCopy(wordsCopy);
   const fmt = useFormat();
   const cards = useVocab((s) => s.cards);
   const [text, setText] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const [open, setOpen] = useState<WordRef | undefined>();
   const query = norm(useDeferredValue(text));
   const key = `${query}|${filter}`;
@@ -61,6 +65,7 @@ export function WordsView() {
       due: (id) => isDueWord(st, id),
       hard: (id) => isHardWord(st, id),
       new: (id) => !cards[id],
+      learned: (id) => Boolean(cards[id]),
       mastered: (id) => isMastered(st, id),
     };
     const counts = {} as Record<Filter, number>;
@@ -77,7 +82,7 @@ export function WordsView() {
 
   const total = words.length + sentences.length;
   const empty = EMPTY[filter];
-  const label: Record<Filter, string> = { all: c.all, words: c.words, sentences: c.sentences, due: c.due, hard: c.hard, new: c.fresh, mastered: c.mastered };
+  const label: Record<Filter, string> = { all: c.all, words: c.words, sentences: c.sentences, learned: c.learned, due: c.due, hard: c.hard, new: c.fresh, mastered: c.mastered };
 
   return (
     <>
@@ -111,9 +116,16 @@ export function WordsView() {
         query || !empty ? <EmptyState art="thinking-face" title={c.none} body={c.noneBody} /> : <EmptyState art={empty.art} title={c[empty.title]} body={c[empty.body]} />
       ) : (
         <>
-          <p className="num mb-1 px-1 text-sm text-muted-foreground" aria-live="polite">
-            {fill(c.results, { n: fmt.num(total) })}
-          </p>
+          <div className="mb-1 flex items-center justify-between gap-3 px-1">
+            <p className="num text-sm text-muted-foreground" aria-live="polite">
+              {fill(c.results, { n: fmt.num(total) })}
+            </p>
+            {filter === "learned" && (
+              <Button asChild variant="soft" size="sm" className="rounded-full">
+                <ForwardLink href="/study/quick">{c.practiseLearned}</ForwardLink>
+              </Button>
+            )}
+          </div>
           {words.length > 0 && (
             <Section title={<span className="num">{`${c.words} · ${fmt.num(words.length)}`}</span>} className="pt-2">
               <RowList>

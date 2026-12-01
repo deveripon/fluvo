@@ -133,6 +133,16 @@ export function PracticeView() {
 
       <Section title={c.focus}>
         <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border sm:col-span-2">
+            <LiveEmoji name="check-mark-button" size={48} />
+            <ForwardLink href={learned ? "/study/quick" : "/study/new"} className="pressable min-w-0 flex-1">
+              <span className="block font-semibold">{c.learnedTitle}</span>
+              <span className="num block text-[13px] text-muted-foreground">{learned ? fill(c.learnedSub, { n: fmt.num(learned) }) : c.learnedNone}</span>
+            </ForwardLink>
+            <Button asChild variant="outline" size="sm" className="shrink-0 rounded-full">
+              <ForwardLink href="/words?f=learned">{c.learnedList}</ForwardLink>
+            </Button>
+          </div>
           <ForwardLink href="/study/hard" className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border">
             <LiveEmoji name="fire" size={48} />
             <span className="min-w-0 flex-1">

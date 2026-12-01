@@ -62,8 +62,12 @@ export function LearnView() {
       <div className="mt-5 grid grid-cols-4 gap-3 border-y py-4">
         <Stat value={fmt.num(WORDS.length)} label={c.words} />
         <Stat value={fmt.num(SENTENCES.length)} label={c.sentences} />
-        <Stat value={fmt.num(all.learned)} label={c.learned} />
-        <Stat value={fmt.num(all.mastered)} label={c.mastered} tone={all.mastered ? "text-primary" : undefined} />
+        <ForwardLink href="/words?f=learned" className="pressable -m-1 rounded-xl p-1 hover:bg-muted/60" aria-label={`${c.learned}: ${fmt.num(all.learned)}`}>
+          <Stat value={fmt.num(all.learned)} label={<span className="underline decoration-dotted underline-offset-2">{c.learned}</span>} />
+        </ForwardLink>
+        <ForwardLink href="/words?f=mastered" className="pressable -m-1 rounded-xl p-1 hover:bg-muted/60" aria-label={`${c.mastered}: ${fmt.num(all.mastered)}`}>
+          <Stat value={fmt.num(all.mastered)} label={<span className="underline decoration-dotted underline-offset-2">{c.mastered}</span>} tone={all.mastered ? "text-primary" : undefined} />
+        </ForwardLink>
       </div>
 
       <Section title={g.hubTitle} description={g.hubSub} className="pt-5">

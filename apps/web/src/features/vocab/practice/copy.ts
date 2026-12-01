@@ -37,6 +37,10 @@ export const practiceCopy = defineCopy({
   sentencesTag: { bn: "বাক্য", en: "Sentences" },
 
   focus: { bn: "আলাদা করে দেখো", en: "Focus" },
+  learnedTitle: { bn: "শেখা শব্দ", en: "Learned words" },
+  learnedSub: { bn: "{n}টি শেখা · যখন খুশি আবার অনুশীলন", en: "{n} learned · practise again any time" },
+  learnedNone: { bn: "কার্ডে নম্বর দিলেই এখানে জমা হবে", en: "Cards you grade collect here" },
+  learnedList: { bn: "তালিকা দেখো", en: "See the list" },
   hard: { bn: "কঠিন শব্দ", en: "Hard words" },
   hardSub: { bn: "সম্প্রতি ভুল হওয়া {n}টি", en: "{n} you missed lately" },
   hardNone: { bn: "এখন কিছু নেই। ভুল হওয়া শব্দ এখানে জমা হবে।", en: "None right now. Words you miss land here." },

@@ -11,6 +11,7 @@ export const wordsCopy = defineCopy({
   due: { bn: "আজ ঝালাই", en: "Due" },
   hard: { bn: "কঠিন", en: "Hard" },
   fresh: { bn: "নতুন", en: "New" },
+  learned: { bn: "শেখা হয়েছে", en: "Learned" },
   mastered: { bn: "আয়ত্ত", en: "Mastered" },
   results: { bn: "{n}টি পাওয়া গেছে", en: "{n} found" },
   showMore: { bn: "আরও {n}টি দেখাও", en: "Show {n} more" },
@@ -22,6 +23,9 @@ export const wordsCopy = defineCopy({
   emptyHardBody: { bn: "ভুল হওয়া শব্দ এখানে জমা হয়, যতক্ষণ না মনে বসে যায়।", en: "Words you miss gather here until they stick." },
   emptyNew: { bn: "সব শুরু করেছ", en: "Everything started" },
   emptyNewBody: { bn: "কাল সকালে নতুন একটি দিন আসবে।", en: "A new day arrives tomorrow morning." },
+  emptyLearned: { bn: "এখনো কিছু শেখা হয়নি", en: "Nothing learned yet" },
+  emptyLearnedBody: { bn: "কার্ডে নম্বর দিলেই শব্দটি এখানে জমা হবে, আর রিভিশনের সময় হলে ফিরে আসবে।", en: "Every card you grade lands here, and comes back for review when it is due." },
+  practiseLearned: { bn: "শেখা শব্দগুলো অনুশীলন করো", en: "Practise learned words" },
   emptyMastered: { bn: "এখনো আয়ত্ত হয়নি", en: "Nothing mastered yet" },
   emptyMasteredBody: { bn: "তিন সপ্তাহ মনে থাকলে শব্দটি এখানে আসবে।", en: "A word lands here once you remember it for three weeks." },
 });
