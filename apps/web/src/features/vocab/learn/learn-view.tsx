@@ -18,6 +18,7 @@ import { grammarCopy } from "@/features/vocab/grammar/copy";
 import { MaterialTile } from "@/features/vocab/grammar/parts";
 import { learnCopy } from "./copy";
 import { DayBook } from "./day-book";
+import { DayCalendar } from "./day-calendar";
 import { SentenceCard } from "./sentence-card";
 import { allStats, dayStats } from "./stats";
 
@@ -93,8 +94,9 @@ export function LearnView() {
         </Section>
       )}
 
-      <Section id="days" title={c.days} description={c.daysNote} className="scroll-mt-20">
-        <ul className="space-y-2.5">
+      <Section id="days" title={c.days} description={c.daysPick} className="scroll-mt-20">
+        <DayCalendar />
+        <ul className="mt-4 space-y-2.5">
           {NEWEST_FIRST.map(({ day, no }, i) => {
             const st = dayStats(day.id, cards);
             const sentences = sentencesOfDay(day.id).length;

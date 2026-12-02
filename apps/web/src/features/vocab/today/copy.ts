@@ -35,7 +35,7 @@ export const todayCopy = defineCopy({
 
   newToday: { bn: "আজ নতুন", en: "New today" },
   latestDay: { bn: "সর্বশেষ দিন", en: "Latest day" },
-  earlierDays: { bn: "আগের দিনগুলো দেখো", en: "Look back at earlier days" },
+  earlierDays: { bn: "ক্যালেন্ডার থেকে যেকোনো দিনের অনুশীলন করো", en: "Pick any day on the calendar to practise" },
   lessonDone: { bn: "হয়েছে", en: "Done" },
   newCounts: { bn: "{w}টি শব্দ ও {s}টি বাক্য বাকি", en: "{w} words and {s} sentences left" },
   newDone: { bn: "আজকের সব শব্দ ও বাক্য শেখা হয়েছে", en: "Every word and sentence learned" },
