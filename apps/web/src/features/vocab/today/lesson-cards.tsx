@@ -84,9 +84,9 @@ export function DayLessons({ date, title, description, more = true }: { date: st
   return (
     <Section title={title ?? c.lessons} description={description ?? c.lessonsSub} href={more ? "/learn" : undefined} linkLabel={more ? c.readLesson : undefined}>
       <ul className="grid gap-3 sm:grid-cols-2">
-        <li className="rise-in" style={{ "--i": 0 } as React.CSSProperties} onClickCapture={mark("tense")}>
+        <li className="rise-in relative" style={{ "--i": 0 } as React.CSSProperties} onClickCapture={mark("tense")}>
           <ForwardLink href={`/learn/tenses/${tense.id}`} className={cn(card, "pressable group hover:ring-foreground/20")}>
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3 pr-9">
               <LiveEmoji name={tense.emoji} size={44} />
               <div className="min-w-0 flex-1">
                 <p className="text-[12.5px] text-muted-foreground">{label(c.tenseOfDay, "tense")}</p>
@@ -102,6 +102,8 @@ export function DayLessons({ date, title, description, more = true }: { date: st
               {example.en}
             </p>
           </ForwardLink>
+          {/* Outside the link, so sharing never opens the tense page. */}
+          <ShareButton what={{ kind: "tense", tenseId: tense.id }} look="quiet" className="absolute top-2.5 right-2.5" />
         </li>
 
         <li className="rise-in" style={{ "--i": 1 } as React.CSSProperties} onClickCapture={mark("idiom")}>

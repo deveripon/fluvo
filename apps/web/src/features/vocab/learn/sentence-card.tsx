@@ -16,10 +16,12 @@ import { ListenButton, useSpeak } from "./listen-button";
 import { StatusPill, useLevelLabel, useWordLevel } from "./word-row";
 import type { ItemStatus } from "./stats";
 import { LevelBars } from "./level-bars";
+import { ShareButton } from "@/features/vocab/share/share-button";
 
 /**
  * One sentence to learn: its picture (tap to hear it), the English line, the Bangla meaning
- * behind a tap so the person guesses first, and the grammar pattern it teaches.
+ * behind a tap so the person guesses first, and the grammar pattern it teaches. It can be heard
+ * or shared as a picture card like every other lesson (Ripon, 2 Dec 2026).
  */
 export function SentenceCard({ sentence, showDay, status }: { sentence: SentenceRef; showDay?: boolean; status?: ItemStatus }) {
   const c = useCopy(learnCopy);
@@ -44,7 +46,10 @@ export function SentenceCard({ sentence, showDay, status }: { sentence: Sentence
             {status && <StatusPill status={status} />}
           </div>
         </div>
-        <ListenButton text={sentence.en} label={fill(c.listen, { w: sentence.en })} className="-mt-1.5 -mr-2" />
+        <span className="-mt-1.5 -mr-2 flex shrink-0 items-center">
+          <ListenButton text={sentence.en} label={fill(c.listen, { w: sentence.en })} />
+          <ShareButton what={{ kind: "sentence", sentence }} look="quiet" />
+        </span>
       </div>
 
       <div className="mt-3 flex items-center gap-3">

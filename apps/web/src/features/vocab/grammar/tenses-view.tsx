@@ -13,6 +13,7 @@ import { TENSE_GROUPS, tenseById } from "@/lib/grammar";
 import { cn } from "@/lib/utils";
 import { grammarCopy } from "./copy";
 import { GameLink } from "./parts";
+import { ShareButton } from "@/features/vocab/share/share-button";
 
 const ASPECTS = ["simple", "continuous", "perfect", "perfectContinuous"] as const;
 
@@ -102,8 +103,8 @@ export function TensesView() {
             {g.ids.map((id) => {
               const t = tenseById(id)!;
               return (
-                <li key={id}>
-                  <ForwardLink href={`/learn/tenses/${id}`} className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50 active:bg-muted">
+                <li key={id} className="flex items-center">
+                  <ForwardLink href={`/learn/tenses/${id}`} className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3 pr-2 pl-4 transition-colors hover:bg-muted/50 active:bg-muted">
                     <LiveEmoji name={t.emoji} size={36} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15.5px] font-semibold">{t.name}</span>
@@ -114,6 +115,7 @@ export function TensesView() {
                     </span>
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden />
                   </ForwardLink>
+                  <ShareButton what={{ kind: "tense", tenseId: id }} look="quiet" label={fill(c.shareTenseOf, { t: t.name })} className="mr-2" />
                 </li>
               );
             })}
