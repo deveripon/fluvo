@@ -6,7 +6,9 @@
  * (stale while revalidate). Only the Talk API needs the network. A new version replaces the old
  * caches when it activates; the refreshed pages show on the next open.
  */
-const VERSION = "fluvo-v2";
+// Raise this when a release must reach installed phones at once: a new value makes every phone
+// install the worker again and fetch fresh pages (v3, 2 Dec 2026: the usage counter).
+const VERSION = "fluvo-v3";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const OFFLINE_URL = "/offline";
