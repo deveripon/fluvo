@@ -205,15 +205,37 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   );
 
   /** Turns a card over; the answer side reads aloud when "Read aloud on flip" is on. */
+  /** The trophy toast, when the day this feed is about has just been finished. */
+  const celebrate = useCallback(
+    (wasDone: boolean) => {
+      if (wasDone || !trophyDay || !dayProgress(trophyDay, useVocab.getState().cards).complete) return;
+      haptic("success");
+      toast.success(lc.dayCompleteToast, { icon: <Emoji3D name="trophy" size={22} /> });
+    },
+    [trophyDay, lc.dayCompleteToast],
+  );
+  const isDone = () => (trophyDay ? dayProgress(trophyDay, useVocab.getState().cards).complete : true);
+
+  // Turning a card to its answer counts it as learned at once, as Good (Ripon, 2 Dec 2026: a
+  // flipped card should show as learned straight away). The card it had before is kept, so a
+  // grade given afterwards replaces that first Good instead of adding a second review.
+  const credited = useRef<Record<string, Card | undefined>>({});
   const flip = useCallback(
     (item: StudyItem) => {
       haptic("tap");
       const toBack = !flipped[item.uid];
       if (toBack) seen.current.add(item.uid);
       if (toBack && settings.autoSpeak) speak(speakableOf(item), settings.rate);
+      if (toBack && !gradedRef.current[item.uid] && !(item.uid in credited.current)) {
+        const wasDone = isDone();
+        credited.current[item.uid] = useVocab.getState().cards[item.id];
+        grade(item.id, 3);
+        celebrate(wasDone);
+      }
       setFlipped((f) => ({ ...f, [item.uid]: toBack }));
     },
-    [flipped, settings.autoSpeak, settings.rate],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- isDone reads the store and trophyDay, both covered by celebrate.
+    [flipped, settings.autoSpeak, settings.rate, grade, celebrate],
   );
 
   /** A later copy of the same card has been graded, so this grade is history now. */
@@ -229,14 +251,12 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
       const prev = g0[item.uid];
       if (prev && lockedIn(itemsRef.current, g0, item.uid)) return;
       if (!auto) haptic(rating === 1 ? "tap" : "success");
-      const before = prev ? prev.before : useVocab.getState().cards[item.id];
-      const wasDone = trophyDay ? dayProgress(trophyDay, useVocab.getState().cards).complete : true;
-      if (prev) regrade(item.id, before, rating);
+      const flippedFirst = item.uid in credited.current;
+      const before = prev ? prev.before : flippedFirst ? credited.current[item.uid] : useVocab.getState().cards[item.id];
+      const wasDone = isDone();
+      if (prev || flippedFirst) regrade(item.id, before, rating);
       else grade(item.id, rating);
-      if (!wasDone && trophyDay && dayProgress(trophyDay, useVocab.getState().cards).complete) {
-        haptic("success");
-        toast.success(lc.dayCompleteToast, { icon: <Emoji3D name="trophy" size={22} /> });
-      }
+      celebrate(wasDone);
       const g = { ...g0, [item.uid]: auto ? { rating, before, auto: true } : { rating, before } };
       gradedRef.current = g;
       setGraded(g);
@@ -276,7 +296,8 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
         toast.success(fill(c.newRecord, { n: fmt.num(count) }));
       }
     },
-    [regrade, grade, recordSession, c.newRecord, fmt, nextUid, withMore, trophyDay, lc.dayCompleteToast],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- isDone reads the store and trophyDay, both covered by celebrate.
+    [regrade, grade, recordSession, c.newRecord, fmt, nextUid, withMore, celebrate],
   );
 
   /** Counts as Good every card in `uids` (all of them when left out) that was flipped and not graded. */

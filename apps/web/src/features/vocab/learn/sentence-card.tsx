@@ -63,6 +63,8 @@ export function SentenceCard({ sentence, showDay, status }: { sentence: Sentence
           onClick={() => {
             haptic("tap");
             setShown((v) => !v);
+            // Reading its meaning counts the sentence as learned (Ripon, 2 Dec 2026).
+            markLearned(sentence.id, sentence.dayId, { quiet: true });
           }}
           aria-expanded={shown}
           className={cn("min-h-11 min-w-0 flex-1 rounded-xl px-3 py-2 text-left transition-colors", shown ? "bg-muted/60" : "bg-muted text-muted-foreground hover:bg-accent")}

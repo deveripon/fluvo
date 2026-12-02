@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { ShareButton } from "@/features/vocab/share/share-button";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
@@ -17,8 +18,8 @@ import { useMarkLearned } from "./mark-learned";
 import { useVocab } from "@/stores/vocab-store";
 
 /**
- * One word up close: big picture, meaning, verb forms, the example in both languages, and ways to
- * study it or, once read here, to count it as learned.
+ * One word up close: big picture, meaning, verb forms, the example in both languages and a way to
+ * study it. Opening it counts the word as learned.
  */
 export function WordSheet({ word, open, onOpenChange }: { word?: WordRef; open: boolean; onOpenChange: (o: boolean) => void }) {
   return word ? <WordSheetBody word={word} open={open} onOpenChange={onOpenChange} /> : null;
@@ -35,6 +36,10 @@ function WordSheetBody({ word, open, onOpenChange }: { word: WordRef; open: bool
   const spoken = speakableWord(word);
   const learned = useVocab((s) => Boolean(s.cards[word.id]));
   const markLearned = useMarkLearned();
+  // Opening a word to read it counts as learning it (Ripon, 2 Dec 2026), on any day.
+  useEffect(() => {
+    if (open && !learned) markLearned(word.id, word.dayId, { quiet: true });
+  }, [open, learned, markLearned, word.id, word.dayId]);
 
   return (
     <ResponsiveSheet
@@ -43,20 +48,9 @@ function WordSheetBody({ word, open, onOpenChange }: { word: WordRef; open: bool
       title={<span className="num text-[13px] font-medium text-muted-foreground">{`${dayLabel(word.dayId, locale)} · ${bi(GROUP_LABEL[word.group])}`}</span>}
       description={<span className="sr-only">{word.en}</span>}
       footer={
-        learned ? (
-          <Button asChild size="xl" className="w-full">
-            <ForwardLink href={`/study/word?id=${encodeURIComponent(word.id)}`}>{c.studyWord}</ForwardLink>
-          </Button>
-        ) : (
-          <div className="grid grid-cols-2 gap-2">
-            <Button asChild size="xl" variant="outline">
-              <ForwardLink href={`/study/word?id=${encodeURIComponent(word.id)}`}>{c.studyWord}</ForwardLink>
-            </Button>
-            <Button size="xl" onClick={() => markLearned(word.id, word.dayId)}>
-              {c.markLearned}
-            </Button>
-          </div>
-        )
+        <Button asChild size="xl" className="w-full">
+          <ForwardLink href={`/study/word?id=${encodeURIComponent(word.id)}`}>{c.studyWord}</ForwardLink>
+        </Button>
       }
     >
       <div className="flex flex-col items-center pt-1 pb-2 text-center">
