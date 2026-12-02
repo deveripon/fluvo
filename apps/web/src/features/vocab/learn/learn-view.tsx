@@ -1,5 +1,6 @@
 "use client";
 
+import { Deferred } from "@/components/shared/deferred";
 import { ChevronRight, Search } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { ForwardLink } from "@/components/shared/nav-link";
@@ -84,48 +85,50 @@ export function LearnView() {
         </ul>
       </Section>
 
-      {todays.length > 0 && (
-        <Section title={g.todaySentences} href="/learn/sentences" linkLabel={g.allSentences}>
+      <Deferred minHeight={900}>
+        {todays.length > 0 && (
+          <Section title={g.todaySentences} href="/learn/sentences" linkLabel={g.allSentences}>
+            <ul className="space-y-2.5">
+              {todays.slice(0, TODAY_SENTENCES).map((x) => (
+                <SentenceCard key={x.id} sentence={x} />
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        <Section id="days" title={c.days} description={c.daysPick} className="scroll-mt-20" action={<CalendarButton />}>
           <ul className="space-y-2.5">
-            {todays.slice(0, TODAY_SENTENCES).map((x) => (
-              <SentenceCard key={x.id} sentence={x} />
-            ))}
+            {NEWEST_FIRST.map(({ day, no }, i) => {
+              const st = dayStats(day.id, cards);
+              const sentences = sentencesOfDay(day.id).length;
+              return (
+                <li key={day.id}>
+                  <ForwardLink href={`/learn/${day.id}`} className="pressable group flex items-center gap-4 rounded-2xl bg-card p-3 pr-2 ring-1 ring-border hover:ring-foreground/20">
+                    <DayBook no={no} emoji={day.words[0]?.emoji ?? "open-book"} number={fmt.num(no)} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="num truncate text-[15.5px] font-semibold">{dayLabel(day.id, locale)}</span>
+                        {i === 0 && <Pill tone="brand">{c.newest}</Pill>}
+                      </span>
+                      <span className="num mt-0.5 block truncate text-[13px] text-muted-foreground">
+                        {today && day.id < today ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })}
+                      </span>
+                      <span className="num block truncate text-[13px] text-muted-foreground">
+                        {fill(c.daySentences, { n: fmt.num(sentences) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day.id]?.length ?? 0) })}
+                      </span>
+                      <span className="mt-2 flex items-center gap-2">
+                        <Meter value={st.total ? st.learned / st.total : 0} className="h-1 flex-1" label={fill(c.dayProgress, { p: fmt.pct(st.total ? st.learned / st.total : 0) })} />
+                        <span className="num text-[11px] text-muted-foreground">{fmt.pct(st.total ? st.learned / st.total : 0)}</span>
+                      </span>
+                    </span>
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden />
+                  </ForwardLink>
+                </li>
+              );
+            })}
           </ul>
         </Section>
-      )}
-
-      <Section id="days" title={c.days} description={c.daysPick} className="scroll-mt-20" action={<CalendarButton />}>
-        <ul className="space-y-2.5">
-          {NEWEST_FIRST.map(({ day, no }, i) => {
-            const st = dayStats(day.id, cards);
-            const sentences = sentencesOfDay(day.id).length;
-            return (
-              <li key={day.id}>
-                <ForwardLink href={`/learn/${day.id}`} className="pressable group flex items-center gap-4 rounded-2xl bg-card p-3 pr-2 ring-1 ring-border hover:ring-foreground/20">
-                  <DayBook no={no} emoji={day.words[0]?.emoji ?? "open-book"} number={fmt.num(no)} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2">
-                      <span className="num truncate text-[15.5px] font-semibold">{dayLabel(day.id, locale)}</span>
-                      {i === 0 && <Pill tone="brand">{c.newest}</Pill>}
-                    </span>
-                    <span className="num mt-0.5 block truncate text-[13px] text-muted-foreground">
-                      {today && day.id < today ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })}
-                    </span>
-                    <span className="num block truncate text-[13px] text-muted-foreground">
-                      {fill(c.daySentences, { n: fmt.num(sentences) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day.id]?.length ?? 0) })}
-                    </span>
-                    <span className="mt-2 flex items-center gap-2">
-                      <Meter value={st.total ? st.learned / st.total : 0} className="h-1 flex-1" label={fill(c.dayProgress, { p: fmt.pct(st.total ? st.learned / st.total : 0) })} />
-                      <span className="num text-[11px] text-muted-foreground">{fmt.pct(st.total ? st.learned / st.total : 0)}</span>
-                    </span>
-                  </span>
-                  <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden />
-                </ForwardLink>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
+      </Deferred>
     </>
   );
 }

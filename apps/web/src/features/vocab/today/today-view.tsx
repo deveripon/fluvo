@@ -1,5 +1,6 @@
 "use client";
 
+import { Deferred } from "@/components/shared/deferred";
 import { CalendarButton } from "@/features/vocab/learn/day-calendar";
 import { Section } from "@/components/shared/section";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -62,13 +63,15 @@ export function TodayView() {
         </div>
       </div>
 
-      <TodayLessons today={d.today} />
+      <Deferred minHeight={1200}>
+        <TodayLessons today={d.today} />
 
-      <Section title={c.jump}>
-        <JumpIn day={d.latest?.id} />
-      </Section>
+        <Section title={c.jump}>
+          <JumpIn day={d.latest?.id} />
+        </Section>
 
-      <CoachCard d={d} />
+        <CoachCard d={d} />
+      </Deferred>
     </div>
   );
 }

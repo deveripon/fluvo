@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Deferred } from "@/components/shared/deferred";
 import { Check, ChevronRight, Minus } from "lucide-react";
 import { Emoji3D } from "@/components/media/emoji-3d";
 import { LiveEmoji } from "@/components/media/live-emoji";
@@ -81,83 +82,85 @@ export function DayView({ dayId }: { dayId: string }) {
       </PageHeader>
 
       {today && dayId <= today && <ThatDay dayId={dayId} isToday={dayId === today} />}
-      {today && dayId <= today && <DayLessons date={dayId} title={dayId === today ? undefined : c.dayLessonsTitle} description={c.dayLessonsSub} more={false} />}
+      <Deferred minHeight={1600}>
+        {today && dayId <= today && <DayLessons date={dayId} title={dayId === today ? undefined : c.dayLessonsTitle} description={c.dayLessonsSub} more={false} />}
 
-      <Segmented
-        value={tab}
-        onChange={(t) => {
-          setTab(t);
-          setFilter("all");
-        }}
-        ariaLabel={c.title}
-        options={[
-          { value: "words", label: <span className="num">{`${c.words} · ${fmt.num(words.length)}`}</span> },
-          { value: "sentences", label: <span className="num">{`${c.sentences} · ${fmt.num(sentences.length)}`}</span> },
-        ]}
-      />
+        <Segmented
+          value={tab}
+          onChange={(t) => {
+            setTab(t);
+            setFilter("all");
+          }}
+          ariaLabel={c.title}
+          options={[
+            { value: "words", label: <span className="num">{`${c.words} · ${fmt.num(words.length)}`}</span> },
+            { value: "sentences", label: <span className="num">{`${c.sentences} · ${fmt.num(sentences.length)}`}</span> },
+          ]}
+        />
 
-      {counts && (
-        <div role="group" aria-label={c.statusFilter} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-          {(["all", ...STATUS_ORDER] as Filter[])
-            .filter((f) => f === "all" || counts[f] > 0)
-            .map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={filter === f}
-                onClick={() => setFilter(f)}
-                className={cn("pressable flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium ring-1 transition-colors", filter === f ? "bg-accent text-accent-foreground ring-transparent" : "bg-card text-muted-foreground ring-border hover:bg-muted")}
-              >
-                {f === "all" ? c.statusAll : c[STATUS_KEY[f]]}
-                <span className="num text-[12px] opacity-75">{fmt.num(f === "all" ? ids.length : counts[f])}</span>
-              </button>
-            ))}
-        </div>
-      )}
-
-      {tab === "words" ? (
-        <>
-          {words.filter((w) => keep(w.id)).length === 0 && <p className="px-1 py-8 text-center text-[14px] text-muted-foreground">{c.noneInStatus}</p>}
-          {GROUPS.map((g) => {
-            const list = words.filter((w) => w.group === g && keep(w.id));
-            if (!list.length) return null;
-            return (
-              <Section
-                key={g}
-                title={
-                  <span className="flex items-center gap-2.5">
-                    <Emoji3D name={GROUP_EMOJI[g]} size={28} />
-                    <span>{bi(GROUP_LABEL[g])}</span>
-                    <span className="num text-sm font-normal text-muted-foreground">{fmt.num(list.length)}</span>
-                  </span>
-                }
-              >
-                <RowList>
-                  {list.map((w) => (
-                    <WordRow key={w.id} word={w} onOpen={setOpen} status={statusOf(w.id)} />
-                  ))}
-                </RowList>
-              </Section>
-            );
-          })}
-          <p className="px-1 pb-6 text-[12.5px] text-muted-foreground">{c.legend}</p>
-          <WordSheet word={open} open={Boolean(open)} onOpenChange={(o) => !o && setOpen(undefined)} />
-        </>
-      ) : (
-        <Section description={c.sentencesNote} className="pb-8">
-          <div className="mb-3 grid grid-cols-2 gap-2.5">
-            <DrillTile href={`/drill/build?from=sentences&${q}`} emoji="puzzle-piece" title={c.buildIt} sub={c.buildItSub} />
-            <DrillTile href={`/drill/speak?from=sentences&${q}`} emoji="speaking-head" title={c.sayIt} sub={c.sayItSub} />
-          </div>
-          <ul className="space-y-2.5">
-            {sentences
-              .filter((x) => keep(x.id))
-              .map((x) => (
-                <SentenceCard key={x.id} sentence={x} status={statusOf(x.id)} />
+        {counts && (
+          <div role="group" aria-label={c.statusFilter} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+            {(["all", ...STATUS_ORDER] as Filter[])
+              .filter((f) => f === "all" || counts[f] > 0)
+              .map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={filter === f}
+                  onClick={() => setFilter(f)}
+                  className={cn("pressable flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium ring-1 transition-colors", filter === f ? "bg-accent text-accent-foreground ring-transparent" : "bg-card text-muted-foreground ring-border hover:bg-muted")}
+                >
+                  {f === "all" ? c.statusAll : c[STATUS_KEY[f]]}
+                  <span className="num text-[12px] opacity-75">{fmt.num(f === "all" ? ids.length : counts[f])}</span>
+                </button>
               ))}
-          </ul>
-        </Section>
-      )}
+          </div>
+        )}
+
+        {tab === "words" ? (
+          <>
+            {words.filter((w) => keep(w.id)).length === 0 && <p className="px-1 py-8 text-center text-[14px] text-muted-foreground">{c.noneInStatus}</p>}
+            {GROUPS.map((g) => {
+              const list = words.filter((w) => w.group === g && keep(w.id));
+              if (!list.length) return null;
+              return (
+                <Section
+                  key={g}
+                  title={
+                    <span className="flex items-center gap-2.5">
+                      <Emoji3D name={GROUP_EMOJI[g]} size={28} />
+                      <span>{bi(GROUP_LABEL[g])}</span>
+                      <span className="num text-sm font-normal text-muted-foreground">{fmt.num(list.length)}</span>
+                    </span>
+                  }
+                >
+                  <RowList>
+                    {list.map((w) => (
+                      <WordRow key={w.id} word={w} onOpen={setOpen} status={statusOf(w.id)} />
+                    ))}
+                  </RowList>
+                </Section>
+              );
+            })}
+            <p className="px-1 pb-6 text-[12.5px] text-muted-foreground">{c.legend}</p>
+            <WordSheet word={open} open={Boolean(open)} onOpenChange={(o) => !o && setOpen(undefined)} />
+          </>
+        ) : (
+          <Section description={c.sentencesNote} className="pb-8">
+            <div className="mb-3 grid grid-cols-2 gap-2.5">
+              <DrillTile href={`/drill/build?from=sentences&${q}`} emoji="puzzle-piece" title={c.buildIt} sub={c.buildItSub} />
+              <DrillTile href={`/drill/speak?from=sentences&${q}`} emoji="speaking-head" title={c.sayIt} sub={c.sayItSub} />
+            </div>
+            <ul className="space-y-2.5">
+              {sentences
+                .filter((x) => keep(x.id))
+                .map((x) => (
+                  <SentenceCard key={x.id} sentence={x} status={statusOf(x.id)} />
+                ))}
+            </ul>
+          </Section>
+        )}
+      </Deferred>
     </>
   );
 }

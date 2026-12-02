@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { Card, Rating } from "@/lib/fsrs";
 import { Button } from "@/components/ui/button";
@@ -168,10 +168,12 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     saveSession(key, { v: 1, day: today, mode, dayId, wordId, items: list.map((x) => ({ uid: x.uid, id: x.id })), graded: gradedRef.current, order: orderRef.current, copies: copiesRef.current, counter: counter.current, active: activeRef.current });
   }, [key, today, mode, dayId, wordId]);
 
-  // Keep the session saved as it changes, so quitting at any moment loses nothing.
+  // Keep the session saved as it changes. Writes wait for a short pause, so scrolling never
+  // stalls on storage; leaving the feed saves at once (see the leave handlers below).
   useEffect(() => {
     if (!ready || !items.length) return;
-    saveSession(key, { v: 1, day: today, mode, dayId, wordId, items: items.map((x) => ({ uid: x.uid, id: x.id })), graded, order, copies, counter: counter.current, active });
+    const t = setTimeout(() => saveSession(key, { v: 1, day: today, mode, dayId, wordId, items: items.map((x) => ({ uid: x.uid, id: x.id })), graded, order, copies, counter: counter.current, active }), 250);
+    return () => clearTimeout(t);
   }, [ready, key, today, mode, dayId, wordId, items, graded, order, copies, active]);
 
   // After a restore, jump straight (no animation) to the card that was in view.
@@ -324,6 +326,21 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     return () => io.disconnect();
   }, [items.length, ready, withMore]);
 
+  // Stable handlers for the cards, so a card re-renders only when its own state changes, not on
+  // every scroll step (setActive) of the feed.
+  const flipRef = useRef(flip);
+  const answerRef = useRef(answer);
+  useEffect(() => {
+    flipRef.current = flip;
+    answerRef.current = answer;
+  }, [flip, answer]);
+  const onFlip = useCallback((item: StudyItem) => flipRef.current(item), []);
+  const onGrade = useCallback((item: StudyItem, r: Rating) => answerRef.current(item, r), []);
+  const onEdit = useCallback((uid: string) => {
+    setEditing(uid);
+    setFlipped((f) => ({ ...f, [uid]: true }));
+  }, []);
+
   // Space shows the answer, 1–4 grade, arrows and j/k move between cards.
   useEffect(() => {
     if (!ready) return;
@@ -416,12 +433,9 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
                   graded={g}
                   editing={editing === item.uid}
                   locked={Boolean(g) && isLocked(item.uid)}
-                  onFlip={() => flip(item)}
-                  onGrade={(r) => answer(item, r)}
-                  onEdit={() => {
-                    setEditing(item.uid);
-                    setFlipped((f) => ({ ...f, [item.uid]: true }));
-                  }}
+                  onFlip={onFlip}
+                  onGrade={onGrade}
+                  onEdit={onEdit}
                 />
                 {n !== undefined && (
                   <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 border-t border-dashed border-border/60 px-2 py-3 text-marigold-ink" role="status">
@@ -446,7 +460,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
  * the card and does not turn with it. Cards are flat and run on as one sheet, split by a dimmed
  * dashed line (Ripon, 2 Dec 2026: no rounded cards).
  */
-function FeedCard({
+const FeedCard = memo(function FeedCard({
   item,
   index,
   flipped,
@@ -463,9 +477,9 @@ function FeedCard({
   graded?: Graded;
   editing: boolean;
   locked: boolean;
-  onFlip: () => void;
-  onGrade: (r: Rating) => void;
-  onEdit: () => void;
+  onFlip: (item: StudyItem) => void;
+  onGrade: (item: StudyItem, r: Rating) => void;
+  onEdit: (uid: string) => void;
 }) {
   const c = useCopy(studyCopy);
   const fmt = useFormat();
@@ -484,7 +498,7 @@ function FeedCard({
   const [turning, setTurning] = useState(false);
   const turn = () => {
     if (!reduce) setTurning(true);
-    onFlip();
+    onFlip(item);
   };
   const onCard = (e: React.MouseEvent) => {
     // The picture, the listen buttons and the grade row act on their own instead of flipping.
@@ -498,7 +512,7 @@ function FeedCard({
       {locked ? (
         <span className="text-right text-[12px] text-muted-foreground">{c.locked}</span>
       ) : (
-        <Button variant="ghost" size="sm" onClick={onEdit}>
+        <Button variant="ghost" size="sm" onClick={() => onEdit(item.uid)}>
           {c.change}
         </Button>
       )}
@@ -508,7 +522,7 @@ function FeedCard({
   const grades = (
     <div data-no-flip="" className="grid grid-cols-4 gap-2 px-3">
       {GRADES.map((g) => (
-        <Button key={g.rating} size="xl" variant={g.variant} className={cn("h-14 flex-col gap-0 px-1", g.className, graded?.rating === g.rating && "ring-2 ring-ring/60")} onClick={() => onGrade(g.rating)}>
+        <Button key={g.rating} size="xl" variant={g.variant} className={cn("h-14 flex-col gap-0 px-1", g.className, graded?.rating === g.rating && "ring-2 ring-ring/60")} onClick={() => onGrade(item, g.rating)}>
           <span>{c[g.label]}</span>
           <span className="num text-[11px] font-medium opacity-70">{previewInterval(base, g.rating)}</span>
         </Button>
@@ -579,4 +593,4 @@ function FeedCard({
       </div>
     </article>
   );
-}
+});

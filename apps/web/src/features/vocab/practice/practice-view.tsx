@@ -1,5 +1,6 @@
 "use client";
 
+import { Deferred } from "@/components/shared/deferred";
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -131,55 +132,57 @@ export function PracticeView() {
         </p>
       </Section>
 
-      <Section title={c.focus}>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border sm:col-span-2">
-            <LiveEmoji name="check-mark-button" size={48} />
-            <ForwardLink href={learned ? "/study/quick" : "/study/new"} className="pressable min-w-0 flex-1">
-              <span className="block font-semibold">{c.learnedTitle}</span>
-              <span className="num block text-[13px] text-muted-foreground">{learned ? fill(c.learnedSub, { n: fmt.num(learned) }) : c.learnedNone}</span>
-            </ForwardLink>
-            <Button asChild variant="outline" size="sm" className="shrink-0 rounded-full">
-              <ForwardLink href="/words?f=learned">{c.learnedList}</ForwardLink>
-            </Button>
-          </div>
-          <ForwardLink href="/study/hard" className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border">
-            <LiveEmoji name="fire" size={48} />
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{c.hard}</span>
-              <span className="num block text-[13px] text-muted-foreground">{hard ? fill(c.hardSub, { n: fmt.num(hard) }) : c.hardNone}</span>
-            </span>
-            <ArrowRight className="size-5 text-muted-foreground" aria-hidden />
-          </ForwardLink>
-          <ForwardLink href="/study/verbs" className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border">
-            <LiveEmoji name="running-shoe" size={48} />
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{c.verbs}</span>
-              <span className="num block text-[13px] text-muted-foreground">{verbs ? fill(c.verbsSub, { n: fmt.num(verbs) }) : c.verbsNone}</span>
-            </span>
-            <ArrowRight className="size-5 text-muted-foreground" aria-hidden />
-          </ForwardLink>
-        </div>
-      </Section>
-
-      <Section title={c.how} description={c.howIntro}>
-        <ol className="overflow-hidden rounded-3xl bg-card ring-1 ring-border [&>li+li]:border-t">
-          {[
-            [c.howAgainTitle, c.howAgain],
-            [c.howGoodTitle, c.howGood],
-            [c.howGoalTitle, c.howGoal],
-            [c.howDailyTitle, fill(c.howDaily, { m: hourLabel(sessions.morning, locale), e: hourLabel(sessions.evening, locale) })],
-          ].map(([t, body], i) => (
-            <li key={t} className="flex gap-3 p-4">
-              <span className="num grid size-7 shrink-0 place-items-center rounded-full bg-muted text-[13px] font-semibold">{fmt.num(i + 1)}</span>
-              <span className="min-w-0">
-                <span className="block font-semibold">{t}</span>
-                <span className="mt-0.5 block text-[14px] leading-relaxed text-muted-foreground">{body}</span>
+      <Deferred minHeight={800}>
+        <Section title={c.focus}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border sm:col-span-2">
+              <LiveEmoji name="check-mark-button" size={48} />
+              <ForwardLink href={learned ? "/study/quick" : "/study/new"} className="pressable min-w-0 flex-1">
+                <span className="block font-semibold">{c.learnedTitle}</span>
+                <span className="num block text-[13px] text-muted-foreground">{learned ? fill(c.learnedSub, { n: fmt.num(learned) }) : c.learnedNone}</span>
+              </ForwardLink>
+              <Button asChild variant="outline" size="sm" className="shrink-0 rounded-full">
+                <ForwardLink href="/words?f=learned">{c.learnedList}</ForwardLink>
+              </Button>
+            </div>
+            <ForwardLink href="/study/hard" className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border">
+              <LiveEmoji name="fire" size={48} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{c.hard}</span>
+                <span className="num block text-[13px] text-muted-foreground">{hard ? fill(c.hardSub, { n: fmt.num(hard) }) : c.hardNone}</span>
               </span>
-            </li>
-          ))}
-        </ol>
-      </Section>
+              <ArrowRight className="size-5 text-muted-foreground" aria-hidden />
+            </ForwardLink>
+            <ForwardLink href="/study/verbs" className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border">
+              <LiveEmoji name="running-shoe" size={48} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{c.verbs}</span>
+                <span className="num block text-[13px] text-muted-foreground">{verbs ? fill(c.verbsSub, { n: fmt.num(verbs) }) : c.verbsNone}</span>
+              </span>
+              <ArrowRight className="size-5 text-muted-foreground" aria-hidden />
+            </ForwardLink>
+          </div>
+        </Section>
+
+        <Section title={c.how} description={c.howIntro}>
+          <ol className="overflow-hidden rounded-3xl bg-card ring-1 ring-border [&>li+li]:border-t">
+            {[
+              [c.howAgainTitle, c.howAgain],
+              [c.howGoodTitle, c.howGood],
+              [c.howGoalTitle, c.howGoal],
+              [c.howDailyTitle, fill(c.howDaily, { m: hourLabel(sessions.morning, locale), e: hourLabel(sessions.evening, locale) })],
+            ].map(([t, body], i) => (
+              <li key={t} className="flex gap-3 p-4">
+                <span className="num grid size-7 shrink-0 place-items-center rounded-full bg-muted text-[13px] font-semibold">{fmt.num(i + 1)}</span>
+                <span className="min-w-0">
+                  <span className="block font-semibold">{t}</span>
+                  <span className="mt-0.5 block text-[14px] leading-relaxed text-muted-foreground">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      </Deferred>
     </>
   );
 }

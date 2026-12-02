@@ -1,5 +1,6 @@
 "use client";
 
+import { Deferred } from "@/components/shared/deferred";
 import { useMemo, useState } from "react";
 import { Pencil } from "lucide-react";
 import { UserAvatar } from "@/components/media/user-avatar";
@@ -97,14 +98,16 @@ export function MeView() {
         </div>
       </section>
 
-      <div className="mt-3">
-        <ActivityHeatmap log={log} today={today} goal={Math.max(1, goal)} />
-      </div>
+      <Deferred minHeight={1400}>
+        <div className="mt-3">
+          <ActivityHeatmap log={log} today={today} goal={Math.max(1, goal)} />
+        </div>
 
-      <div className="mt-6 space-y-6">
-        <MeSettings />
-        <MeData />
-      </div>
+        <div className="mt-6 space-y-6">
+          <MeSettings />
+          <MeData />
+        </div>
+      </Deferred>
 
       <p className="mt-6 text-center text-[12.5px] text-muted-foreground">{c.footer}</p>
       <EditProfileSheet open={editing} onOpenChange={setEditing} />

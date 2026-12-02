@@ -25,9 +25,29 @@ export function toBnDigits(s: string): string {
   return s.replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
 }
 
+/**
+ * Intl formatters are slow to build and screens format hundreds of numbers and dates, so each
+ * formatter is built once per options and reused (Ripon, 2 Dec 2026: every navigation within
+ * 100 ms; building them on every call was a large share of each screen's render time).
+ */
+function cached<T>(build: (opts: object | undefined) => T) {
+  const cache = new Map<string, T>();
+  return (opts?: object) => {
+    const key = opts ? JSON.stringify(opts) : "";
+    let f = cache.get(key);
+    if (!f) {
+      f = build(opts);
+      cache.set(key, f);
+    }
+    return f;
+  };
+}
+
 export function createFormatter(locale: Locale, digits: DigitStyle): Formatter {
   const tag = (locale === "bn" ? "bn-BD" : "en-IN") + (digits === "bn" ? "-u-nu-beng" : "-u-nu-latn");
-  const nf = (opts?: Intl.NumberFormatOptions) => new Intl.NumberFormat(tag, opts);
+  const nf = cached((opts) => new Intl.NumberFormat(tag, opts as Intl.NumberFormatOptions | undefined)) as (opts?: Intl.NumberFormatOptions) => Intl.NumberFormat;
+  const df = cached((opts) => new Intl.DateTimeFormat(tag, { timeZone: "Asia/Dhaka", ...(opts as Intl.DateTimeFormatOptions) })) as (opts?: Intl.DateTimeFormatOptions) => Intl.DateTimeFormat;
+  const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
   const fixDigits = (s: string) => (digits === "bn" ? toBnDigits(s) : s);
 
   const num = (n: number, opts?: Intl.NumberFormatOptions) => nf(opts).format(n);
@@ -44,12 +64,10 @@ export function createFormatter(locale: Locale, digits: DigitStyle): Formatter {
     return `${num(Math.round((n / 1000) * 10) / 10)}k`;
   };
   const date = (d: Date | string | number, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" }) =>
-    new Intl.DateTimeFormat(tag, { timeZone: "Asia/Dhaka", ...opts }).format(new Date(d));
-  const time = (d: Date | string | number) =>
-    new Intl.DateTimeFormat(tag, { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" }).format(new Date(d));
+    df(opts).format(new Date(d));
+  const time = (d: Date | string | number) => df({ hour: "numeric", minute: "2-digit" }).format(new Date(d));
   const relative = (d: Date | string | number, now = new Date()) => {
     const diff = (new Date(d).getTime() - now.getTime()) / 1000;
-    const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
     const abs = Math.abs(diff);
     if (abs < 60) return rtf.format(Math.round(diff), "second");
     if (abs < 3600) return rtf.format(Math.round(diff / 60), "minute");
