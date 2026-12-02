@@ -27,7 +27,7 @@ export const meCopy = defineCopy({
   activity: { bn: "গত ১২ সপ্তাহ", en: "Last 12 weeks" },
   activitySub: { bn: "{n} দিন অনুশীলন", en: "{n} days practised" },
   activitySubOne: { bn: "১ দিন অনুশীলন", en: "1 day practised" },
-  cell: { bn: "{d}: {n}টি কার্ড", en: "{d}: {n} cards" },
+  cell: { bn: "{d}: {n}টি অনুশীলন", en: "{d}: {n} practised" },
   less: { bn: "কম", en: "Less" },
   more: { bn: "বেশি", en: "More" },
 

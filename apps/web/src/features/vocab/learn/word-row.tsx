@@ -1,6 +1,8 @@
 "use client";
 
 import { LiveEmoji } from "@/components/media/live-emoji";
+import { Pill } from "@/components/shared/pill";
+import type { Tone } from "@plusmcq/contracts";
 import { useFormat } from "@/components/providers/prefs-provider";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
@@ -10,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { learnCopy } from "./copy";
 import { LevelBars } from "./level-bars";
 import { useSpeak } from "./listen-button";
+import type { ItemStatus } from "./stats";
 
 /** Level and hard flag of one word, read from the store (zero until the store hydrates). */
 export function useWordLevel(id: string) {
@@ -31,7 +34,7 @@ export function useLevelLabel(level: number, hard: boolean) {
  * English word or its three verb forms, the Bangla meaning and the 5-step memory bar. Tapping the
  * rest of the row opens the word sheet.
  */
-export function WordRow({ word, onOpen, showDay }: { word: WordRef; onOpen: (w: WordRef) => void; showDay?: boolean }) {
+export function WordRow({ word, onOpen, showDay, status }: { word: WordRef; onOpen: (w: WordRef) => void; showDay?: boolean; status?: ItemStatus }) {
   const c = useCopy(learnCopy);
   const fmt = useFormat();
   const say = useSpeak();
@@ -49,9 +52,29 @@ export function WordRow({ word, onOpen, showDay }: { word: WordRef; onOpen: (w: 
             {showDay && <span className="num"> · {fill(c.dayShort, { n: fmt.num(word.dayNo) })}</span>}
           </span>
         </span>
+        {status && <StatusPill status={status} />}
         <LevelBars level={level} hard={hard} label={label} />
       </button>
     </li>
+  );
+}
+
+const STATUS_LOOK: Record<ItemStatus, { tone: Tone; key: "statusLearned" | "statusHard" | "statusMastered" | "statusNew" | "statusSkipped" }> = {
+  learned: { tone: "brand", key: "statusLearned" },
+  hard: { tone: "coral", key: "statusHard" },
+  mastered: { tone: "marigold", key: "statusMastered" },
+  new: { tone: "lagoon", key: "statusNew" },
+  skipped: { tone: "neutral", key: "statusSkipped" },
+};
+
+/** A word's or sentence's status on its day page: learned, hard, mastered, new or skipped. */
+export function StatusPill({ status, className }: { status: ItemStatus; className?: string }) {
+  const c = useCopy(learnCopy);
+  const look = STATUS_LOOK[status];
+  return (
+    <Pill tone={look.tone} className={cn("h-5 px-2 text-[11px]", className)}>
+      {c[look.key]}
+    </Pill>
   );
 }
 

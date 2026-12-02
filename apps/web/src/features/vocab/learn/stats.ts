@@ -26,3 +26,30 @@ export function statsOf(words: { id: string }[], cards: Record<string, Card>): W
 
 export const dayStats = (dayId: string, cards: Record<string, Card>) => statsOf(wordsOfDay(dayId), cards);
 export const allStats = (cards: Record<string, Card>) => statsOf(WORDS, cards);
+
+/**
+ * Where one word or sentence of a day stands, for the day page and its filters (Ripon, 2 Dec 2026:
+ * every day stays with each item's status). Not studied yet is "new" on its own day and
+ * "skipped" once that day is over.
+ */
+export type ItemStatus = "learned" | "hard" | "mastered" | "skipped" | "new";
+
+/** Display order of the status filters. */
+export const STATUS_ORDER: ItemStatus[] = ["learned", "hard", "mastered", "new", "skipped"];
+
+/** Mirrors `isHardWord` in the vocab store: missed at least once and still young. */
+const HARD_BELOW_DAYS = 7;
+
+export function itemStatus(card: Card | undefined, dayId: string, today: string): ItemStatus {
+  if (!card) return dayId < today ? "skipped" : "new";
+  if (card.s >= MASTERED_DAYS) return "mastered";
+  if (card.lapses > 0 && card.s < HARD_BELOW_DAYS) return "hard";
+  return "learned";
+}
+
+/** How many of `ids` are in each status. */
+export function statusCounts(ids: string[], cards: Record<string, Card>, dayId: string, today: string): Record<ItemStatus, number> {
+  const out: Record<ItemStatus, number> = { learned: 0, hard: 0, mastered: 0, skipped: 0, new: 0 };
+  for (const id of ids) out[itemStatus(cards[id], dayId, today)] += 1;
+  return out;
+}

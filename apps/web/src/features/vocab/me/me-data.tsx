@@ -77,7 +77,7 @@ export function MeData() {
             <AlertDialogAction
               onClick={() => {
                 if (!pending) return;
-                useVocab.setState({ cards: pending.cards, log: pending.log, settings: pending.settings, records: pending.records, ...(pending.profile ? { profile: pending.profile } : {}) });
+                useVocab.setState({ cards: pending.cards, log: pending.log, settings: pending.settings, records: pending.records, lessons: pending.lessons, ...(pending.profile ? { profile: pending.profile } : {}) });
                 setPending(null);
                 toast.success(c.restoreDone);
               }}

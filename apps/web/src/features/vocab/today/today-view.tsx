@@ -1,5 +1,8 @@
 "use client";
 
+import { ChevronRight } from "lucide-react";
+import { Emoji3D } from "@/components/media/emoji-3d";
+import { ForwardLink } from "@/components/shared/nav-link";
 import { Section } from "@/components/shared/section";
 import { EmptyState } from "@/components/shared/empty-state";
 import { usePrefs } from "@/components/providers/prefs-provider";
@@ -50,9 +53,14 @@ export function TodayView() {
         </div>
         {d.latest && (
           <div className="rise-in" style={{ "--i": 2 } as React.CSSProperties}>
-            <NewTodayCard latest={d.latest} />
+            <NewTodayCard latest={d.latest} today={d.today} />
           </div>
         )}
+        <ForwardLink href="/learn#days" className="pressable flex min-h-12 items-center gap-3 rounded-2xl px-4 text-[14.5px] font-medium text-muted-foreground ring-1 ring-border hover:bg-muted/50">
+          <Emoji3D name="calendar" size={28} />
+          <span className="min-w-0 flex-1 truncate">{c.earlierDays}</span>
+          <ChevronRight className="size-4 shrink-0 opacity-60" aria-hidden />
+        </ForwardLink>
         <div className="rise-in" style={{ "--i": 3 } as React.CSSProperties}>
           <ReviewCard d={d} />
         </div>

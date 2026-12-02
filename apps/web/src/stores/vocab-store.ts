@@ -24,7 +24,16 @@ export interface DayLog {
   /** Practised in the morning slot (before noon) or the evening slot (from 4 PM). */
   m?: boolean;
   e?: boolean;
+  /** Grammar game answers given that day (Ripon, 2 Dec 2026: every kind of practice counts). */
+  g?: number;
 }
+
+/** The four lessons each day hands out on Today: a tense, an idiom, a mistake and a verb. */
+export const LESSON_KINDS = ["tense", "idiom", "mistake", "verb"] as const;
+export type LessonKind = (typeof LESSON_KINDS)[number];
+
+/** A day counts as practised when a card was graded or a grammar question answered. */
+export const isActiveDay = (L: DayLog | undefined) => Boolean(L && (L.c > 0 || (L.g ?? 0) > 0));
 
 export interface VocabSettings {
   /** Show the Bangla meaning on the front and ask for the English word. */
@@ -58,6 +67,8 @@ interface VocabState {
   settings: VocabSettings;
   profile: VocabProfile | null;
   records: VocabRecords;
+  /** Lessons done, by the Dhaka date they were handed out on (not the day they were done). */
+  lessons: Record<string, LessonKind[]>;
   grade: (wordId: string, rating: Rating) => void;
   /**
    * Changes a grade given earlier in the same session: the card is rescheduled from the state it
@@ -71,6 +82,8 @@ interface VocabState {
   recordSession: (cards: number) => void;
   recordCombo: (combo: number) => void;
   recordGrammar: (correct: boolean) => void;
+  /** Marks one of a day's lessons done: opened, revealed or listened to. */
+  markLesson: (date: string, kind: LessonKind) => void;
   reset: () => void;
 }
 
@@ -84,6 +97,7 @@ export const useVocab = create<VocabState>()(
       settings: DEFAULTS,
       profile: null,
       records: NO_RECORDS,
+      lessons: {},
       grade: (wordId, rating) =>
         set((s) => {
           const prev = s.cards[wordId];
@@ -103,20 +117,32 @@ export const useVocab = create<VocabState>()(
       updateProfile: (patch) => set((s) => (s.profile ? { profile: { ...s.profile, ...patch } } : {})),
       recordSession: (cards) => set((s) => (cards > s.records.bestSession ? { records: { ...s.records, bestSession: cards } } : {})),
       recordCombo: (combo) => set((s) => (combo > s.records.bestCombo ? { records: { ...s.records, bestCombo: combo } } : {})),
-      recordGrammar: (correct) => set((s) => ({ records: { ...s.records, grammarAnswered: s.records.grammarAnswered + 1, grammarCorrect: s.records.grammarCorrect + (correct ? 1 : 0) } })),
+      recordGrammar: (correct) =>
+        set((s) => {
+          const today = dayKey();
+          const L = { ...(s.log[today] ?? { c: 0, n: 0 }) };
+          L.g = (L.g ?? 0) + 1;
+          return {
+            records: { ...s.records, grammarAnswered: s.records.grammarAnswered + 1, grammarCorrect: s.records.grammarCorrect + (correct ? 1 : 0) },
+            log: { ...s.log, [today]: L },
+          };
+        }),
+      markLesson: (date, kind) => set((s) => (s.lessons[date]?.includes(kind) ? {} : { lessons: { ...s.lessons, [date]: [...(s.lessons[date] ?? []), kind] } })),
       // Reset clears learning progress and records; the profile and settings stay.
-      reset: () => set({ cards: {}, log: {}, records: NO_RECORDS }),
+      reset: () => set({ cards: {}, log: {}, records: NO_RECORDS, lessons: {} }),
     }),
     {
       name: "fluvo-v1",
       storage: persistStorage,
       skipHydration: true,
-      version: 2,
+      version: 3,
       // Version 1 had no profile or records: the person gets the first-run setup once, and
-      // progress is untouched.
+      // progress is untouched. Version 2 had no lessons map.
       migrate: (persisted, version) => {
-        const state = (persisted ?? {}) as Partial<VocabState>;
-        return version < 2 ? { ...state, profile: null, records: NO_RECORDS, settings: { ...DEFAULTS, ...state.settings } } : state;
+        let state = (persisted ?? {}) as Partial<VocabState>;
+        if (version < 2) state = { ...state, profile: null, records: NO_RECORDS, settings: { ...DEFAULTS, ...state.settings } };
+        if (version < 3) state = { ...state, lessons: {} };
+        return state;
       },
     },
   ),
@@ -163,7 +189,7 @@ export function dueForecast(s: S, n = 7, today = dayKey()): number[] {
 }
 
 export function streakOf(s: S, today = dayKey()) {
-  const active = new Set(Object.keys(s.log).filter((k) => s.log[k].c > 0));
+  const active = new Set(Object.keys(s.log).filter((k) => isActiveDay(s.log[k])));
   return { current: streakFrom(active, new Set(), today), best: longestFrom(active, new Set()) };
 }
 

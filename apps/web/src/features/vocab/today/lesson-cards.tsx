@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useMemo, useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { ForwardLink } from "@/components/shared/nav-link";
 import { Section } from "@/components/shared/section";
@@ -12,6 +12,7 @@ import { fill } from "@/i18n/copy";
 import { haptic } from "@/lib/haptics";
 import { lessonsOf, verbChant } from "@/lib/grammar";
 import { cn } from "@/lib/utils";
+import { useVocab, type LessonKind } from "@/stores/vocab-store";
 import { todayCopy } from "./copy";
 
 const card = "flex h-full flex-col rounded-3xl bg-card p-4 ring-1 ring-border";
@@ -45,27 +46,49 @@ function Reveal({ label, children, onShow }: { label: string; children: React.Re
   );
 }
 
+/** The small "Done" tag beside a lesson's label once it has been opened, revealed or heard. */
+function DoneTag({ label }: { label: string }) {
+  return (
+    <span className="inline-flex h-5 items-center gap-0.5 rounded-full bg-brand-soft px-1.5 text-[11px] font-semibold text-brand-ink">
+      <Check className="size-3" strokeWidth={3} aria-hidden />
+      {label}
+    </span>
+  );
+}
+
 /**
- * Today's lessons (Ripon, 1 Dec 2026: every page carries real learning material): a tense, an
- * idiom, a mistake to spot and an irregular verb, the same all day and new each morning.
+ * A day's lessons (Ripon, 1 Dec 2026: every page carries real learning material): a tense, an
+ * idiom, a mistake to spot and an irregular verb, the same all day and new each morning. Any tap
+ * on a lesson (opening, revealing, listening) marks it done for that date, so Today and the day
+ * page in Learn both show which ones were done (Ripon, 2 Dec 2026: every day keeps its status).
  */
-export function TodayLessons({ today }: { today: string }) {
+export function DayLessons({ date, title, description, more = true }: { date: string; title?: string; description?: string; more?: boolean }) {
   const c = useCopy(todayCopy);
   const say = useSpeak();
-  const { tense, idiom, mistake, verb } = useMemo(() => lessonsOf(today), [today]);
+  const { tense, idiom, mistake, verb } = useMemo(() => lessonsOf(date), [date]);
   const [nod, setNod] = useState(0);
+  const done = useVocab((s) => s.lessons[date]);
+  const markLesson = useVocab((s) => s.markLesson);
   if (!tense || !idiom || !mistake || !verb) return null;
   const example = tense.examples[0];
+  const isDone = (k: LessonKind) => Boolean(done?.includes(k));
+  const mark = (k: LessonKind) => () => markLesson(date, k);
+  const label = (text: string, k: LessonKind) => (
+    <span className="flex items-center gap-1.5">
+      {text}
+      {isDone(k) && <DoneTag label={c.lessonDone} />}
+    </span>
+  );
 
   return (
-    <Section title={c.lessons} description={c.lessonsSub} href="/learn" linkLabel={c.readLesson}>
+    <Section title={title ?? c.lessons} description={description ?? c.lessonsSub} href={more ? "/learn" : undefined} linkLabel={more ? c.readLesson : undefined}>
       <ul className="grid gap-3 sm:grid-cols-2">
-        <li className="rise-in" style={{ "--i": 0 } as React.CSSProperties}>
+        <li className="rise-in" style={{ "--i": 0 } as React.CSSProperties} onClickCapture={mark("tense")}>
           <ForwardLink href={`/learn/tenses/${tense.id}`} className={cn(card, "pressable group hover:ring-foreground/20")}>
             <div className="flex items-start gap-3">
               <LiveEmoji name={tense.emoji} size={44} />
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] text-muted-foreground">{c.tenseOfDay}</p>
+                <p className="text-[12.5px] text-muted-foreground">{label(c.tenseOfDay, "tense")}</p>
                 <p className="text-[1.05rem] leading-tight font-semibold">{tense.name}</p>
                 <p className="text-[13px] text-muted-foreground" lang="bn">
                   {tense.bn}
@@ -80,12 +103,12 @@ export function TodayLessons({ today }: { today: string }) {
           </ForwardLink>
         </li>
 
-        <li className="rise-in" style={{ "--i": 1 } as React.CSSProperties}>
+        <li className="rise-in" style={{ "--i": 1 } as React.CSSProperties} onClickCapture={mark("idiom")}>
           <div className={card}>
             <div className="flex items-start gap-3">
               <LiveEmoji name={idiom.emoji} size={44} react={nod} reaction="nod" label={fill(c.listenTo, { w: idiom.en })} onPress={() => say(`${idiom.en}. ${idiom.example}`)} />
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] text-muted-foreground">{c.idiomOfDay}</p>
+                <p className="text-[12.5px] text-muted-foreground">{label(c.idiomOfDay, "idiom")}</p>
                 <p className="text-[1.05rem] leading-tight font-semibold" lang="en">
                   {idiom.en}
                 </p>
@@ -105,9 +128,9 @@ export function TodayLessons({ today }: { today: string }) {
           </div>
         </li>
 
-        <li className="rise-in" style={{ "--i": 2 } as React.CSSProperties}>
+        <li className="rise-in" style={{ "--i": 2 } as React.CSSProperties} onClickCapture={mark("mistake")}>
           <div className={card}>
-            <p className="text-[12.5px] text-muted-foreground">{c.mistakeOfDay}</p>
+            <p className="text-[12.5px] text-muted-foreground">{label(c.mistakeOfDay, "mistake")}</p>
             <p className="mt-2 flex items-start gap-2 text-[15px] leading-snug">
               <span className="mt-0.5 shrink-0 rounded-md bg-coral-soft px-1.5 py-0.5 text-[11px] font-semibold text-coral-ink">{c.wrongLabel}</span>
               <span className="text-foreground/80 line-through decoration-coral/60" lang="en">
@@ -131,12 +154,12 @@ export function TodayLessons({ today }: { today: string }) {
           </div>
         </li>
 
-        <li className="rise-in" style={{ "--i": 3 } as React.CSSProperties}>
+        <li className="rise-in" style={{ "--i": 3 } as React.CSSProperties} onClickCapture={mark("verb")}>
           <div className={card}>
             <div className="flex items-start gap-3">
               <LiveEmoji name="running-shoe" size={44} label={fill(c.listenTo, { w: verbChant(verb) })} onPress={() => say(verbChant(verb))} />
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] text-muted-foreground">{c.verbOfDay}</p>
+                <p className="text-[12.5px] text-muted-foreground">{label(c.verbOfDay, "verb")}</p>
                 <p className="text-[13px] text-muted-foreground" lang="bn">
                   {verb.bn}
                 </p>
@@ -157,3 +180,6 @@ export function TodayLessons({ today }: { today: string }) {
     </Section>
   );
 }
+
+/** Today's lessons on the Today page. */
+export const TodayLessons = ({ today }: { today: string }) => <DayLessons date={today} />;

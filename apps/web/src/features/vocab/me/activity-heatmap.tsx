@@ -30,7 +30,7 @@ export function ActivityHeatmap({ log, today, goal }: { log: Record<string, DayL
     return Array.from({ length: WEEKS }, (_, w) =>
       Array.from({ length: 7 }, (_, i) => {
         const date = addDays(start, w * 7 + i);
-        return { date, future: date > today, count: log[date]?.c ?? 0 };
+        return { date, future: date > today, count: (log[date]?.c ?? 0) + (log[date]?.g ?? 0) };
       }),
     );
   }, [log, today]);

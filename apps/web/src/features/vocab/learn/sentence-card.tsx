@@ -13,14 +13,15 @@ import type { SentenceRef } from "@/lib/vocab";
 import { cn } from "@/lib/utils";
 import { learnCopy } from "./copy";
 import { ListenButton, useSpeak } from "./listen-button";
-import { useLevelLabel, useWordLevel } from "./word-row";
+import { StatusPill, useLevelLabel, useWordLevel } from "./word-row";
+import type { ItemStatus } from "./stats";
 import { LevelBars } from "./level-bars";
 
 /**
  * One sentence to learn: its picture (tap to hear it), the English line, the Bangla meaning
  * behind a tap so the person guesses first, and the grammar pattern it teaches.
  */
-export function SentenceCard({ sentence, showDay }: { sentence: SentenceRef; showDay?: boolean }) {
+export function SentenceCard({ sentence, showDay, status }: { sentence: SentenceRef; showDay?: boolean; status?: ItemStatus }) {
   const c = useCopy(learnCopy);
   const fmt = useFormat();
   const say = useSpeak();
@@ -40,6 +41,7 @@ export function SentenceCard({ sentence, showDay }: { sentence: SentenceRef; sho
               {sentence.note}
             </Pill>
             {showDay && <span className="num text-[12px] text-muted-foreground">{fill(c.dayShort, { n: fmt.num(sentence.dayNo) })}</span>}
+            {status && <StatusPill status={status} />}
           </div>
         </div>
         <ListenButton text={sentence.en} label={fill(c.listen, { w: sentence.en })} className="-mt-1.5 -mr-2" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { dayKey } from "@/lib/day";
 
 /**
  * Shared wall clocks. Components read the time through these hooks instead of calling
@@ -35,4 +36,12 @@ export function useNow() {
 /** Now, to the second, or null until the page has hydrated (a server-rendered countdown would be stale). */
 export function useSecondClock(): number | null {
   return useSyncExternalStore(seconds.subscribe, seconds.read, () => null);
+}
+
+/**
+ * Today's Dhaka date, or null on the server and while the page hydrates: a prebuilt page must not
+ * bake in the day it was built on, or "new" and "skipped" would disagree with the phone's date.
+ */
+export function useDhakaDay(): string | null {
+  return useSyncExternalStore(minutes.subscribe, () => dayKey(minutes.read()), () => null);
 }

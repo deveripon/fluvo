@@ -5,7 +5,7 @@ import { useNow } from "@/hooks/use-clock";
 import { addDays, dayKey, dhakaHourNow } from "@/lib/day";
 import { DAYS, latestDay, wordsOfDay, type WordRef } from "@/lib/vocab";
 import { DEFAULT_SESSIONS } from "@/lib/profile";
-import { dueForecast, dueIds, hardIds, newIdsOfDay, newSentenceIdsOfDay, streakOf, useVocab } from "@/stores/vocab-store";
+import { dueForecast, dueIds, hardIds, isActiveDay, newIdsOfDay, newSentenceIdsOfDay, streakOf, useVocab } from "@/stores/vocab-store";
 
 /** Seconds a review card takes on average, for the "about N min" estimate. */
 const SECONDS_PER_CARD = 10;
@@ -63,7 +63,7 @@ export function useToday(): TodayData {
       streak: streakOf(state, today),
       week: Array.from({ length: 7 }, (_, i) => {
         const date = addDays(today, i - 6);
-        return { date, done: (log[date]?.c ?? 0) > 0 };
+        return { date, done: isActiveDay(log[date]) };
       }),
       graded: L?.c ?? 0,
       goal: Math.max(1, goal),

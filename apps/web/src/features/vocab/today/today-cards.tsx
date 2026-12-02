@@ -12,7 +12,7 @@ import { usePrefs } from "@/components/providers/prefs-provider";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { addDays, dayKey } from "@/lib/day";
-import { dayLabel, speak, speakableWord, type WordRef } from "@/lib/vocab";
+import { dayById, dayLabel, speak, speakableWord, type WordRef } from "@/lib/vocab";
 import { hourLabel, sessionLabel } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 import { useVocab } from "@/stores/vocab-store";
@@ -98,7 +98,8 @@ export function StreakCard({ d }: { d: TodayData }) {
               <span className="text-[11px] text-muted-foreground" aria-hidden>
                 {weekday.format(date)}
               </span>
-              <span
+              <DayDot
+                href={dayById(day.date) ? `/learn/${day.date}` : undefined}
                 className={cn(
                   "grid size-9 place-items-center rounded-full text-[13px] font-semibold",
                   day.done && !isToday && "bg-marigold text-[#3d2600]",
@@ -108,7 +109,7 @@ export function StreakCard({ d }: { d: TodayData }) {
                 aria-label={label}
               >
                 {day.done || (isToday && ratio >= 1) ? <Check className="size-4" strokeWidth={3} /> : isToday ? fmt.num(Number(day.date.slice(-2))) : "·"}
-              </span>
+              </DayDot>
             </li>
           );
         })}
@@ -212,8 +213,21 @@ export function WordOfDayCard({ word }: { word: WordRef }) {
   );
 }
 
-/** PLUS-MCQ's continue card, for the newest day: what is still new and one tap into it. */
-export function NewTodayCard({ latest }: { latest: NonNullable<TodayData["latest"]> }) {
+/** A week-strip day: a link to that day's page when the day has words, otherwise a plain dot. */
+function DayDot({ href, className, children, "aria-label": label }: { href?: string; className: string; children: React.ReactNode; "aria-label": string }) {
+  if (!href) return <span className={className} aria-label={label}>{children}</span>;
+  return (
+    <ForwardLink href={href} className={cn(className, "pressable")} aria-label={label}>
+      {children}
+    </ForwardLink>
+  );
+}
+
+/**
+ * PLUS-MCQ's continue card, for the newest day: what is still new and one tap into it. It says
+ * "New today" only when the newest day is today; otherwise it is the latest day.
+ */
+export function NewTodayCard({ latest, today }: { latest: NonNullable<TodayData["latest"]>; today: string }) {
   const c = useCopy(todayCopy);
   const { fmt, locale } = usePrefs();
   const all = latest.total + latest.sentences;
@@ -223,7 +237,9 @@ export function NewTodayCard({ latest }: { latest: NonNullable<TodayData["latest
     <ForwardLink href={`/study/new?day=${latest.id}`} className="pressable flex items-center gap-4 rounded-3xl bg-card p-4 ring-1 ring-border hover:ring-foreground/20">
       <LiveEmoji name="open-book" size={56} />
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] text-muted-foreground">{c.newToday}</p>
+        <p className="text-[13px] text-muted-foreground" suppressHydrationWarning>
+          {latest.id === today ? c.newToday : c.latestDay}
+        </p>
         <p className="mt-0.5 truncate text-[1.05rem] font-semibold">{dayLabel(latest.id, locale)}</p>
         <p className="truncate text-sm text-muted-foreground">{left === 0 ? c.newDone : fill(c.newCounts, { w: fmt.num(latest.left), s: fmt.num(latest.sentencesLeft) })}</p>
         <div className="mt-2.5 flex items-center gap-3">
