@@ -1,6 +1,7 @@
 /*
- * What and why: renders one short page clip, a two-person chat or a word of the day (Ripon,
- * 2 Dec 2026: reels with subtle music, typing and chat sounds), then its soundtrack, and joins them.
+ * What and why: renders one short page clip (a two-person chat, a word of the day, a quiz or five
+ * flashcards), then its soundtrack, and joins them (Ripon, 2 Dec 2026: reels with subtle music,
+ * typing and chat sounds, and every reel with sound).
  * The clip is drawn by clip.js frame by frame, so every run gives the same video.
  *
  * Usage: node ops/social/clip/render.mjs <id> [<id> ...]   (ids are the keys of clips.json)
@@ -62,6 +63,15 @@ for (const id of ids) {
   const mux = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-i", path.join(out, `${id}.wav`), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", `${final}.part.mp4`], { stdio: "inherit" });
   if (mux.status !== 0) throw new Error(`joining failed on ${id}`);
   fs.renameSync(`${final}.part.mp4`, final);
+  // A busy clip (the flashcards turning over) can pass the browser's 3.8 MB upload limit at CRF 20;
+  // then the picture is encoded again in two passes at the bitrate that lands near 3.5 MB.
+  if (fs.statSync(final).size > 3.7e6) {
+    const kbps = Math.floor((3.5e6 * 8) / clip.duration / 1000) - 140;
+    const log = path.join(out, `${id}.2pass`);
+    const pass = (n, dest) => spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", final, "-c:v", "libx264", "-preset", "medium", "-b:v", `${kbps}k`, "-pass", String(n), "-passlogfile", log, ...(n === 1 ? ["-an", "-f", "null", "/dev/null"] : ["-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", dest])], { stdio: "inherit" });
+    if (pass(1).status !== 0 || pass(2, `${final}.small.mp4`).status !== 0) throw new Error(`shrinking failed on ${id}`);
+    fs.renameSync(`${final}.small.mp4`, final);
+  }
   console.log(`${id}: ${n} frames, ${clip.duration.toFixed(1)}s, ${(fs.statSync(final).size / 1e6).toFixed(2)} MB -> ${final}`, errors);
   await p.close();
 }

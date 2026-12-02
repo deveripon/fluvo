@@ -1,0 +1,414 @@
+[
+ {
+  "slot": "2026-12-10 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "word",
+   "find": "clarify"
+  },
+  "file": "2026-12-10-0900-word.png",
+  "caption": "আজকের শব্দ: clarify 🔍\nমানে: স্পষ্ট করা\n\"Could you clarify what you mean by \"done\"?\"\nclarify দিয়ে নিজের একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-10 20:00",
+  "type": "Reel",
+  "clip": "quiz-went",
+  "file": "fluvoc-quiz-went.mp4",
+  "caption": "৫ সেকেন্ডে উত্তর দাও ⏱️\nI ___ to the office yesterday.\nA) go  B) went  C) gone\nভিডিওর শেষে উত্তর আছে, তার আগে কমেন্টে তোমারটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishQuiz #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-11 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "hit the ground running"
+  },
+  "file": "2026-12-11-0900-idiom.png",
+  "caption": "আজকের বাগধারা: hit the ground running 🏃\nমানে: শুরু থেকেই পুরোদমে কাজ শুরু করা।\n\"The new developer hit the ground running.\"\nনতুন কাজে প্রথম দিন তুমি কী করো? কমেন্টে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishIdioms #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-11 20:00",
+  "type": "Reel",
+  "clip": "client",
+  "file": "fluvoc-client.mp4",
+  "caption": "ক্লায়েন্টকে ইংরেজিতে আপডেট দেবে কীভাবে? 💼\n\"Let me give you a quick update\" দিয়ে শুরু করো, \"I'll get back to you by…\" দিয়ে শেষ।\nতোমার প্রজেক্টের আপডেটটা এক লাইনে ইংরেজিতে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-12 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "mistake",
+   "find": "Can you explain me this error?"
+  },
+  "file": "2026-12-12-0900-mistake.png",
+  "caption": "❌ Can you explain me this error?\n✅ Can you explain this error to me?\nexplain-এর পরে সরাসরি মানুষ বসে না: explain something to someone।\nএই ভুলটা কি তুমিও করো? 😅\nfluvoc.vercel.app\n#Fluvoc #CommonMistakes #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-12 20:00",
+  "type": "Reel",
+  "clip": "flash-plan",
+  "file": "fluvoc-flash-plan.mp4",
+  "caption": "কাজের পরিকল্পনার ৫টি শব্দ, ফ্ল্যাশকার্ডে 🃏\nestimate · postpone · approve · delegate · follow up\nকয়টা আগে থেকেই জানতে? কমেন্টে সংখ্যাটা লেখো 👇\nপ্রতিদিন ৫০টি নতুন শব্দ: fluvoc.vercel.app\n#Fluvoc #Flashcards #WordOfTheDay",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-13 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "verb",
+   "find": "bring"
+  },
+  "file": "2026-12-13-0900-verb.png",
+  "caption": "bring → brought → brought 🎒\nমানে: নিয়ে আসা\n\"I brought my laptop to the meeting.\"\nতিনটা রূপ দিয়ে তিনটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #IrregularVerbs #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-13 20:00",
+  "type": "Text",
+  "caption": "৭ দিনের চ্যালেঞ্জ 💪\nআজ থেকে প্রতিদিন ইংরেজিতে ৩টা বাক্য লেখো: আজ কী করলে, কাল কী করবে, আর নতুন কী শিখলে।\nশুরুটা এখানেই করো, কমেন্টে আজকের ৩টা বাক্য লেখো 👇\nপ্রতিদিনের শব্দ আর বাক্য: fluvoc.vercel.app\n#Fluvoc #EnglishChallenge #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-14 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "phrase",
+   "find": "Could you take a look when you have a moment?"
+  },
+  "file": "2026-12-14-0900-phrase.png",
+  "caption": "কাউকে কাজটা দেখে দিতে ভদ্রভাবে বলবে কীভাবে? ✉️\n\"Could you take a look when you have a moment?\"\nমানে: সময় পেলে একবার দেখে নিতে পারবে?\nসেভ করে রাখো, পরের ইমেইলে কাজে লাগবে।\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #EmailEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-14 20:00",
+  "type": "Reel",
+  "clip": "clarify",
+  "file": "fluvoc-clarify.mp4",
+  "caption": "কথা বুঝতে না পারলে চুপ করে থেকো না 🙋\n\"Sorry, could you say that again?\"\n\"Do you mean … or …?\"\nএই দুইটা বাক্য মনে রাখো, মিটিংয়ে খুব কাজে লাগবে।\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-15 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "tense",
+   "find": "past-simple"
+  },
+  "file": "2026-12-15-0900-tense.png",
+  "caption": "Past simple: কাজটা অতীতে শেষ, সময়ও শেষ ✅\n\"I fixed the bug yesterday.\"\nyesterday, last week, two days ago দেখলেই past simple।\nগতকাল তুমি কী করেছ? এক লাইনে ইংরেজিতে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishGrammar #Tense",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-15 20:00",
+  "type": "Reel",
+  "clip": "quiz-at",
+  "file": "fluvoc-quiz-at.mp4",
+  "caption": "৫ সেকেন্ডে উত্তর দাও ⏱️\nI'm good ___ English.\nA) in  B) on  C) at\nভিডিওর শেষে উত্তর আছে, তার আগে কমেন্টে তোমারটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishQuiz #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-16 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "word",
+   "find": "prioritize"
+  },
+  "file": "2026-12-16-0900-word.png",
+  "caption": "আজকের শব্দ: prioritize 🎯\nমানে: অগ্রাধিকার দেওয়া\n\"Let's prioritize the payment bug this week.\"\nএই সপ্তাহে তুমি কোন কাজটা prioritize করবে? কমেন্টে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-16 20:00",
+  "type": "Reel",
+  "clip": "stakeholder",
+  "file": "fluvoc-stakeholder.mp4",
+  "caption": "আজকের শব্দ: stakeholder 👥\nমানে: সংশ্লিষ্ট পক্ষ\n\"Please keep every stakeholder in the loop.\"\nতোমার প্রজেক্টে stakeholder কারা? ইংরেজিতে লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-17 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "keep someone in the loop"
+  },
+  "file": "2026-12-17-0900-idiom.png",
+  "caption": "আজকের বাগধারা: keep someone in the loop 🔗\nমানে: কাউকে খবর জানাতে থাকা।\n\"Please keep me in the loop about the release.\"\nঅফিসে এটা প্রায়ই শুনবে, মনে রেখো 😉\nfluvoc.vercel.app\n#Fluvoc #EnglishIdioms #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-17 20:00",
+  "type": "Reel",
+  "clip": "interview",
+  "file": "fluvoc-interview.mp4",
+  "caption": "ইন্টারভিউতে \"Tell me about yourself\" শুনলে কী বলবে? 🎤\n\"I've been working as a … for … years.\" দিয়ে শুরু করো।\nতোমার উত্তরটা ইংরেজিতে কমেন্টে লেখো, প্র্যাকটিস হয়ে যাবে 👇\nfluvoc.vercel.app\n#Fluvoc #InterviewEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-18 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "mistake",
+   "find": "I am working here since 2020."
+  },
+  "file": "2026-12-18-0900-mistake.png",
+  "caption": "❌ I am working here since 2020.\n✅ I have been working here since 2020.\nঅতীতে শুরু হয়ে এখনো চলছে এমন কাজে present perfect continuous বসে।\nতুমি কত দিন ধরে তোমার কাজটা করছ? ইংরেজিতে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #CommonMistakes #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-18 20:00",
+  "type": "Reel",
+  "clip": "flash-people",
+  "file": "fluvoc-flash-people.mp4",
+  "caption": "মানুষকে বোঝানোর ৫টি শব্দ, ফ্ল্যাশকার্ডে 🃏\nreliable · confident · fluent · curious · grateful\nকোন শব্দটা তোমার সাথে সবচেয়ে বেশি মেলে? কমেন্টে বলো 👇\nপ্রতিদিন ৫০টি নতুন শব্দ: fluvoc.vercel.app\n#Fluvoc #Flashcards #WordOfTheDay",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-19 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "verb",
+   "find": "think"
+  },
+  "file": "2026-12-19-0900-verb.png",
+  "caption": "think → thought → thought 💭\nমানে: চিন্তা করা\n\"I thought about your idea last night.\"\nthought দিয়ে একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #IrregularVerbs #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-19 20:00",
+  "type": "Reel",
+  "clip": "quiz-doesnt",
+  "file": "fluvoc-quiz-doesnt.mp4",
+  "caption": "৫ সেকেন্ডে উত্তর দাও ⏱️\nHe ___ the answer.\nA) doesn't know  B) don't know  C) not know\nভিডিওর শেষে উত্তর আছে, তার আগে কমেন্টে তোমারটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishQuiz #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-20 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "phrase",
+   "find": "I'm afraid we need two more days for this."
+  },
+  "file": "2026-12-20-0900-phrase.png",
+  "caption": "খারাপ খবর ভদ্রভাবে দেবে কীভাবে? 🤝\n\"I'm afraid we need two more days for this.\"\nমানে: দুঃখিত, এটার জন্য আমাদের আরও দুই দিন লাগবে।\nI'm afraid… দিয়ে শুরু করলে কথাটা নরম শোনায়।\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-20 20:00",
+  "type": "Text",
+  "caption": "রিয়্যাক্ট দিয়ে ভোট দাও 🗳️\nইংরেজিতে তোমার কাছে সবচেয়ে কঠিন কোনটা?\n👍 কথা বলা\n❤️ লেখা\n😮 শোনা\n😆 ব্যাকরণ\nসবচেয়ে বেশি ভোট যেটা পাবে, সেটা নিয়ে আরও পোস্ট আসবে।\nfluvoc.vercel.app\n#Fluvoc #SpokenEnglish #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-21 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "tense",
+   "find": "present-continuous"
+  },
+  "file": "2026-12-21-0900-tense.png",
+  "caption": "Present continuous: এই মুহূর্তে যা চলছে ⏳\nam/is/are + verb-ing\n\"I'm working on the new design right now.\"\nতুমি এখন কী করছ? ইংরেজিতে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishGrammar #Tense",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-21 20:00",
+  "type": "Reel",
+  "clip": "review",
+  "file": "fluvoc-review.mp4",
+  "caption": "সহকর্মীকে কাজ দেখে দিতে ভদ্রভাবে বলো 👀\n\"Could you take a look … when you have a moment?\"\n\"Let me know if you have any questions.\"\nতুমি কাকে কী দেখে দিতে বলবে? ইংরেজিতে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-22 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "word",
+   "find": "consensus"
+  },
+  "file": "2026-12-22-0900-word.png",
+  "caption": "আজকের শব্দ: consensus 🤝\nমানে: সর্বসম্মতি\n\"We reached a consensus on the design.\"\nconsensus দিয়ে নিজের একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-22 20:00",
+  "type": "Reel",
+  "clip": "quiz-postpone",
+  "file": "fluvoc-quiz-postpone.mp4",
+  "caption": "৫ সেকেন্ডে উত্তর দাও ⏱️\nCan we ___ the meeting to Monday?\nA) prepone  B) postpone  C) prepare\nভিডিওর শেষে উত্তর আছে, তার আগে কমেন্টে তোমারটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishQuiz #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-23 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "the ball is in your court"
+  },
+  "file": "2026-12-23-0900-idiom.png",
+  "caption": "আজকের বাগধারা: the ball is in your court 🏓\nমানে: এখন সিদ্ধান্ত তোমার।\n\"I've sent the offer. The ball is in your court.\"\nএমন পরিস্থিতিতে কখনো পড়েছ? কমেন্টে বলো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishIdioms #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-23 20:00",
+  "type": "Reel",
+  "clip": "milestone",
+  "file": "fluvoc-milestone.mp4",
+  "caption": "আজকের শব্দ: milestone 🚩\nমানে: গুরুত্বপূর্ণ ধাপ\n\"We hit our first milestone this week.\"\nএই বছর তোমার সবচেয়ে বড় milestone কোনটা? কমেন্টে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-24 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "mistake",
+   "find": "She said me that she was busy."
+  },
+  "file": "2026-12-24-0900-mistake.png",
+  "caption": "❌ She said me that she was busy.\n✅ She told me that she was busy.\ntell-এর পরে মানুষ বসে (told me), say-এর পরে সরাসরি মানুষ বসে না।\nsaid আর told দিয়ে একটা করে বাক্য লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #CommonMistakes #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-24 20:00",
+  "type": "Reel",
+  "clip": "flash-project",
+  "file": "fluvoc-flash-project.mp4",
+  "caption": "প্রজেক্টের ৫টি শব্দ, ফ্ল্যাশকার্ডে 🃏\nscope · agenda · rollout · iterate · handover\nকয়টা আগে থেকেই জানতে? কমেন্টে সংখ্যাটা লেখো 👇\nপ্রতিদিন ৫০টি নতুন শব্দ: fluvoc.vercel.app\n#Fluvoc #Flashcards #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-25 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "verb",
+   "find": "speak"
+  },
+  "file": "2026-12-25-0900-verb.png",
+  "caption": "speak → spoke → spoken 🗣️\nমানে: কথা বলা\n\"I have spoken to the client.\"\nআজ কার সাথে ইংরেজিতে কথা বলবে? কমেন্টে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #IrregularVerbs #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-25 20:00",
+  "type": "Reel",
+  "clip": "weekend",
+  "file": "fluvoc-weekend.mp4",
+  "caption": "ছুটির পরে সহকর্মীর সাথে আলাপ শুরু করো এভাবে ☕\n\"How was your weekend?\"\n\"It was great! I went to …\"\nতোমার ছুটি কেমন কাটল? ইংরেজিতে লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #SmallTalk #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-26 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "phrase",
+   "find": "How was your weekend?"
+  },
+  "file": "2026-12-26-0900-phrase.png",
+  "caption": "আলাপ শুরু করার সবচেয়ে সহজ বাক্য 😊\n\"How was your weekend?\"\nমানে: তোমার সপ্তাহান্ত কেমন কাটল?\nউত্তরে বলতে পারো: \"It was relaxing.\" বা \"It was busy.\"\nfluvoc.vercel.app\n#Fluvoc #SmallTalk #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-26 20:00",
+  "type": "Reel",
+  "clip": "quiz-for",
+  "file": "fluvoc-quiz-for.mp4",
+  "caption": "৫ সেকেন্ডে উত্তর দাও ⏱️\nI've been waiting ___ two hours.\nA) since  B) from  C) for\nভিডিওর শেষে উত্তর আছে, তার আগে কমেন্টে তোমারটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishQuiz #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-27 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "tense",
+   "find": "future-simple"
+  },
+  "file": "2026-12-27-0900-tense.png",
+  "caption": "Future simple: will + base verb 🚀\nতাৎক্ষণিক সিদ্ধান্ত, প্রতিশ্রুতি আর অনুমানে বসে।\n\"I'll send you the report tomorrow.\"\nনতুন বছরে তুমি কী করবে? will দিয়ে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishGrammar #Tense",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-27 20:00",
+  "type": "Text",
+  "caption": "নতুন বছর আসছে 🎉\n২০২৭-এ ইংরেজিতে তোমার লক্ষ্য কী? একটা বাক্যে ইংরেজিতে লেখো।\nযেমন: \"I want to speak English confidently in meetings.\"\nকমেন্টে তোমার লক্ষ্যটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #NewYearGoals #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-28 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "word",
+   "find": "articulate"
+  },
+  "file": "2026-12-28-0900-word.png",
+  "caption": "আজকের শব্দ: articulate 📣\nমানে: গুছিয়ে স্পষ্টভাবে প্রকাশ করা\n\"He articulated the problem very well.\"\narticulate দিয়ে নিজের একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-28 20:00",
+  "type": "Reel",
+  "clip": "nextstep",
+  "file": "fluvoc-nextstep.mp4",
+  "caption": "মিটিং শেষে কী বলবে? 🗂️\n\"What's the next step?\"\n\"Who is going to own this?\"\n\"Let's wrap up. Thanks, everyone.\"\nসেভ করে রাখো, পরের মিটিংয়ে কাজে লাগবে।\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-29 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "get the hang of it"
+  },
+  "file": "2026-12-29-0900-idiom.png",
+  "caption": "আজকের বাগধারা: get the hang of it 👍\nমানে: কোনো কিছু রপ্ত করা।\n\"English tenses are tricky, but you'll get the hang of it.\"\nহাল ছেড়ো না, প্রতিদিন একটু একটু করে 💪\nfluvoc.vercel.app\n#Fluvoc #EnglishIdioms #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-29 20:00",
+  "type": "Reel",
+  "clip": "flash-daily",
+  "file": "fluvoc-flash-daily.mp4",
+  "caption": "রোজকার জীবনের ৫টি শব্দ, ফ্ল্যাশকার্ডে 🃏\nroutine · improve · struggle · errand · affordable\nকোনটা আজ কাজে লাগাবে? কমেন্টে বাক্য লেখো 👇\nপ্রতিদিন ৫০টি নতুন শব্দ: fluvoc.vercel.app\n#Fluvoc #Flashcards #WordOfTheDay",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-30 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "mistake",
+   "find": "I will call you when I will reach home."
+  },
+  "file": "2026-12-30-0900-mistake.png",
+  "caption": "❌ I will call you when I will reach home.\n✅ I will call you when I reach home.\nwhen, if, before-এর পরে ভবিষ্যৎ বোঝাতেও present simple বসে, will নয়।\nwhen দিয়ে একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #CommonMistakes #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-30 20:00",
+  "type": "Reel",
+  "clip": "quiz-friends",
+  "file": "fluvoc-quiz-friends.mp4",
+  "caption": "৫ সেকেন্ডে উত্তর দাও ⏱️\nOne of my ___ works at Google.\nA) friends  B) friend  C) friend's\nভিডিওর শেষে উত্তর আছে, তার আগে কমেন্টে তোমারটা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishQuiz #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-31 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "time flies"
+  },
+  "file": "2026-12-31-0900-idiom.png",
+  "caption": "আজকের বাগধারা: time flies ⏰\nমানে: সময় দ্রুত চলে যায়।\nবছরটা কীভাবে কেটে গেল! \"Time flies when you're learning something new.\"\nএই বছর ইংরেজিতে নতুন কী শিখলে? কমেন্টে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishIdioms #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-31 20:00",
+  "type": "Reel",
+  "clip": "habit",
+  "file": "fluvoc-habit.mp4",
+  "caption": "নতুন বছর, নতুন habit 🎉\nhabit মানে: অভ্যাস\n\"Reading every morning is a good habit.\"\n২০২৭-এ কোন habit শুরু করবে? ইংরেজিতে লেখো কমেন্টে 👇\nপ্রতিদিন ১০ মিনিট ইংরেজি: fluvoc.vercel.app\n#Fluvoc #NewYearGoals #ইংরেজিশিখি",
+  "status": "approved"
+ }
+]

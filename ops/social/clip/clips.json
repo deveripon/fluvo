@@ -1,37 +1,108 @@
 {
   "standup": {
     "type": "chat",
-    "theme": ["#1d5fb8", "#0e356e"],
+    "theme": [
+      "#1d5fb8",
+      "#0e356e"
+    ],
     "chip": "অফিসের ইংরেজি · Daily stand-up",
     "title": "স্ট্যান্ড-আপে কী বলবে?",
     "en": "What to say in a daily stand-up",
-    "people": { "a": { "name": "টিম লিড", "en": "Team lead", "img": "woman-teacher" }, "b": { "name": "তুমি", "en": "You", "img": "man-student" } },
+    "people": {
+      "a": {
+        "name": "টিম লিড",
+        "en": "Team lead",
+        "img": "woman-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "man-student"
+      }
+    },
     "lines": [
-      { "who": "a", "en": "Good morning! What did you do yesterday?", "bn": "সুপ্রভাত! গতকাল কী করেছ?", "hl": "What did you do" },
-      { "who": "b", "en": "Yesterday I finished the login page.", "bn": "গতকাল আমি লগইন পেজটা শেষ করেছি।", "hl": "I finished" },
-      { "who": "a", "en": "Nice! Any blockers?", "bn": "দারুণ! কোনো বাধা আছে?", "hl": "Any blockers?" },
-      { "who": "b", "en": "I'm blocked on the API. I'm waiting for the backend team.", "bn": "API-তে আটকে আছি। ব্যাকএন্ড টিমের জন্য অপেক্ষা করছি।", "hl": "I'm blocked on" }
+      {
+        "who": "a",
+        "en": "Good morning! What did you do yesterday?",
+        "bn": "সুপ্রভাত! গতকাল কী করেছ?",
+        "hl": "What did you do"
+      },
+      {
+        "who": "b",
+        "en": "Yesterday I finished the login page.",
+        "bn": "গতকাল আমি লগইন পেজটা শেষ করেছি।",
+        "hl": "I finished"
+      },
+      {
+        "who": "a",
+        "en": "Nice! Any blockers?",
+        "bn": "দারুণ! কোনো বাধা আছে?",
+        "hl": "Any blockers?"
+      },
+      {
+        "who": "b",
+        "en": "I'm blocked on the API. I'm waiting for the backend team.",
+        "bn": "API-তে আটকে আছি। ব্যাকএন্ড টিমের জন্য অপেক্ষা করছি।",
+        "hl": "I'm blocked on"
+      }
     ],
     "outro": "প্রতিদিন এমন বাক্য শিখতে"
   },
   "meeting": {
     "type": "chat",
-    "theme": ["#5b3fc4", "#321f80"],
+    "theme": [
+      "#5b3fc4",
+      "#321f80"
+    ],
     "chip": "অফিসের ইংরেজি · Meetings",
     "title": "মিটিংয়ে ভদ্রভাবে দ্বিমত",
     "en": "Disagree politely in a meeting",
-    "people": { "a": { "name": "টিম লিড", "en": "Team lead", "img": "man-teacher" }, "b": { "name": "তুমি", "en": "You", "img": "woman-student" } },
+    "people": {
+      "a": {
+        "name": "টিম লিড",
+        "en": "Team lead",
+        "img": "man-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "woman-student"
+      }
+    },
     "lines": [
-      { "who": "a", "en": "Let's launch the new design on Monday.", "bn": "চলো সোমবার নতুন ডিজাইনটা চালু করি।", "hl": "Let's launch" },
-      { "who": "b", "en": "I see your point, but I have a different idea.", "bn": "তোমার কথা বুঝতে পারছি, তবে আমার একটা ভিন্ন ভাবনা আছে।", "hl": "I see your point, but" },
-      { "who": "a", "en": "Sure. What's your idea?", "bn": "অবশ্যই। তোমার ভাবনাটা কী?", "hl": "What's your idea?" },
-      { "who": "b", "en": "Could we test it with a few users first?", "bn": "আগে কয়েকজন ইউজারের সাথে একটু টেস্ট করে দেখতে পারি?", "hl": "Could we" }
+      {
+        "who": "a",
+        "en": "Let's launch the new design on Monday.",
+        "bn": "চলো সোমবার নতুন ডিজাইনটা চালু করি।",
+        "hl": "Let's launch"
+      },
+      {
+        "who": "b",
+        "en": "I see your point, but I have a different idea.",
+        "bn": "তোমার কথা বুঝতে পারছি, তবে আমার একটা ভিন্ন ভাবনা আছে।",
+        "hl": "I see your point, but"
+      },
+      {
+        "who": "a",
+        "en": "Sure. What's your idea?",
+        "bn": "অবশ্যই। তোমার ভাবনাটা কী?",
+        "hl": "What's your idea?"
+      },
+      {
+        "who": "b",
+        "en": "Could we test it with a few users first?",
+        "bn": "আগে কয়েকজন ইউজারের সাথে একটু টেস্ট করে দেখতে পারি?",
+        "hl": "Could we"
+      }
     ],
     "outro": "প্রতিদিন এমন বাক্য শিখতে"
   },
   "blocker": {
     "type": "word",
-    "theme": ["#0b7a55", "#05452f"],
+    "theme": [
+      "#0b7a55",
+      "#05452f"
+    ],
     "word": "blocker",
     "emoji": "locked",
     "bn": "কাজ আটকে দেওয়া বাধা",
@@ -41,12 +112,628 @@
   },
   "tradeoff": {
     "type": "word",
-    "theme": ["#a85e06", "#633500"],
+    "theme": [
+      "#a85e06",
+      "#633500"
+    ],
     "word": "trade-off",
     "emoji": "coin",
     "bn": "আপস (একটা পেতে আরেকটা ছাড়া)",
     "example": "It's a trade-off between speed and quality.",
     "hl": "trade-off",
     "exampleBn": "এটা গতি আর মানের মধ্যে একটা আপস।"
+  },
+  "quiz-went": {
+    "type": "quiz",
+    "theme": [
+      "#1d5fb8",
+      "#0e356e"
+    ],
+    "chip": "কুইজ · Quiz",
+    "title": "৫ সেকেন্ডে উত্তর দাও",
+    "q": "I ___ to the office yesterday.",
+    "options": [
+      "go",
+      "went",
+      "gone"
+    ],
+    "right": 1,
+    "why": "yesterday মানেই অতীত, তাই go-এর past: went।",
+    "outro": "প্রতিদিন এমন প্র্যাকটিস"
+  },
+  "client": {
+    "type": "chat",
+    "theme": [
+      "#0b6b69",
+      "#03403f"
+    ],
+    "chip": "অফিসের ইংরেজি · Client call",
+    "title": "ক্লায়েন্টকে আপডেট দাও",
+    "en": "Give a client a quick update",
+    "people": {
+      "a": {
+        "name": "ক্লায়েন্ট",
+        "en": "Client",
+        "img": "woman-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "man-student"
+      }
+    },
+    "lines": [
+      {
+        "who": "a",
+        "en": "Hi! How's the project going?",
+        "bn": "হাই! প্রজেক্ট কেমন চলছে?",
+        "hl": "How's the project going?"
+      },
+      {
+        "who": "b",
+        "en": "Let me give you a quick update on the project.",
+        "bn": "প্রজেক্টের একটা ছোট আপডেট দিই।",
+        "hl": "Let me give you a quick update"
+      },
+      {
+        "who": "a",
+        "en": "Are we still on track for next week?",
+        "bn": "আমরা কি এখনো আগামী সপ্তাহের পরিকল্পনামতো এগোচ্ছি?",
+        "hl": "on track"
+      },
+      {
+        "who": "b",
+        "en": "Yes, we're on track. I'll get back to you by Friday.",
+        "bn": "হ্যাঁ, ঠিকঠাক এগোচ্ছি। শুক্রবারের মধ্যে তোমাকে জানাব।",
+        "hl": "I'll get back to you"
+      }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "flash-plan": {
+    "type": "flash",
+    "theme": [
+      "#5b3fc4",
+      "#321f80"
+    ],
+    "chip": "ফ্ল্যাশকার্ড · Flashcards",
+    "title": "কাজের পরিকল্পনার ৫টি শব্দ",
+    "en": "5 words for planning work",
+    "cards": [
+      {
+        "en": "estimate",
+        "bn": "আনুমানিক হিসাব করা",
+        "example": "I estimate it will take three days.",
+        "emoji": "straight-ruler"
+      },
+      {
+        "en": "postpone",
+        "bn": "স্থগিত করা",
+        "example": "Can we postpone the meeting to Thursday?",
+        "emoji": "spiral-calendar"
+      },
+      {
+        "en": "approve",
+        "bn": "অনুমোদন করা",
+        "example": "The manager approved the budget.",
+        "emoji": "thumbs-up"
+      },
+      {
+        "en": "delegate",
+        "bn": "দায়িত্ব অর্পণ করা",
+        "example": "I'll delegate the testing to the QA team.",
+        "emoji": "busts-in-silhouette"
+      },
+      {
+        "en": "follow up",
+        "bn": "পরে খোঁজ নেওয়া",
+        "example": "I'll follow up with the client tomorrow.",
+        "emoji": "envelope"
+      }
+    ],
+    "outro": "প্রতিদিন ৫০টি নতুন শব্দ"
+  },
+  "clarify": {
+    "type": "chat",
+    "theme": [
+      "#0b7a55",
+      "#05452f"
+    ],
+    "chip": "অফিসের ইংরেজি · Asking again",
+    "title": "না বুঝলে কী বলবে?",
+    "en": "When you didn't catch it",
+    "people": {
+      "a": {
+        "name": "টিম লিড",
+        "en": "Team lead",
+        "img": "man-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "woman-student"
+      }
+    },
+    "lines": [
+      {
+        "who": "a",
+        "en": "We need the report by Thursday, with the new numbers.",
+        "bn": "বৃহস্পতিবারের মধ্যে নতুন সংখ্যাসহ রিপোর্টটা লাগবে।",
+        "hl": "by Thursday"
+      },
+      {
+        "who": "b",
+        "en": "Sorry, could you say that again?",
+        "bn": "দুঃখিত, আরেকবার বলবে?",
+        "hl": "could you say that again?"
+      },
+      {
+        "who": "a",
+        "en": "Sure. The report, by Thursday.",
+        "bn": "অবশ্যই। রিপোর্টটা, বৃহস্পতিবারের মধ্যে।",
+        "hl": "Sure."
+      },
+      {
+        "who": "b",
+        "en": "Do you mean the sales report or the bug report?",
+        "bn": "সেলস রিপোর্ট বোঝাচ্ছ, নাকি বাগ রিপোর্ট?",
+        "hl": "Do you mean"
+      }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "quiz-at": {
+    "type": "quiz",
+    "theme": [
+      "#a85e06",
+      "#633500"
+    ],
+    "chip": "কুইজ · Quiz",
+    "title": "৫ সেকেন্ডে উত্তর দাও",
+    "q": "I'm good ___ English.",
+    "options": [
+      "in",
+      "on",
+      "at"
+    ],
+    "right": 2,
+    "why": "good at মানে কোনো কিছুতে দক্ষ: I'm good at English।",
+    "outro": "প্রতিদিন এমন প্র্যাকটিস"
+  },
+  "stakeholder": {
+    "type": "word",
+    "theme": [
+      "#b8282e",
+      "#6e1014"
+    ],
+    "word": "stakeholder",
+    "emoji": "busts-in-silhouette",
+    "bn": "সংশ্লিষ্ট পক্ষ",
+    "example": "Please keep every stakeholder in the loop.",
+    "hl": "stakeholder",
+    "exampleBn": "প্রত্যেক সংশ্লিষ্ট পক্ষকে খবর জানিয়ে রেখো।"
+  },
+  "interview": {
+    "type": "chat",
+    "theme": [
+      "#5b3fc4",
+      "#321f80"
+    ],
+    "chip": "চাকরির ইন্টারভিউ · Job interview",
+    "title": "ইন্টারভিউতে নিজের কথা",
+    "en": "Talk about yourself in an interview",
+    "people": {
+      "a": {
+        "name": "ইন্টারভিউয়ার",
+        "en": "Interviewer",
+        "img": "woman-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "man-student"
+      }
+    },
+    "lines": [
+      {
+        "who": "a",
+        "en": "Tell me a little about yourself.",
+        "bn": "তোমার সম্পর্কে একটু বলো।",
+        "hl": "Tell me a little about yourself."
+      },
+      {
+        "who": "b",
+        "en": "I've been working as a web developer for five years.",
+        "bn": "আমি পাঁচ বছর ধরে ওয়েব ডেভেলপার হিসেবে কাজ করছি।",
+        "hl": "I've been working as"
+      },
+      {
+        "who": "a",
+        "en": "What was your biggest challenge?",
+        "bn": "তোমার সবচেয়ে বড় চ্যালেঞ্জ কী ছিল?",
+        "hl": "biggest challenge"
+      },
+      {
+        "who": "b",
+        "en": "The biggest challenge was making the app fast on slow phones.",
+        "bn": "সবচেয়ে বড় চ্যালেঞ্জ ছিল ধীর ফোনেও অ্যাপটা দ্রুত চালানো।",
+        "hl": "The biggest challenge was"
+      }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "flash-people": {
+    "type": "flash",
+    "theme": [
+      "#0b6b69",
+      "#03403f"
+    ],
+    "chip": "ফ্ল্যাশকার্ড · Flashcards",
+    "title": "মানুষকে বোঝানোর ৫টি শব্দ",
+    "en": "5 words to describe people",
+    "cards": [
+      {
+        "en": "reliable",
+        "bn": "নির্ভরযোগ্য",
+        "example": "We need a more reliable server.",
+        "emoji": "shield"
+      },
+      {
+        "en": "confident",
+        "bn": "আত্মবিশ্বাসী",
+        "example": "I'm confident we can fix it today.",
+        "emoji": "flexed-biceps"
+      },
+      {
+        "en": "fluent",
+        "bn": "সাবলীল",
+        "example": "I want to be fluent in English by next year.",
+        "emoji": "sparkles"
+      },
+      {
+        "en": "curious",
+        "bn": "কৌতূহলী",
+        "example": "I'm curious how this feature works.",
+        "emoji": "owl"
+      },
+      {
+        "en": "grateful",
+        "bn": "কৃতজ্ঞ",
+        "example": "I'm grateful for your help this week.",
+        "emoji": "wrapped-gift"
+      }
+    ],
+    "outro": "প্রতিদিন ৫০টি নতুন শব্দ"
+  },
+  "quiz-doesnt": {
+    "type": "quiz",
+    "theme": [
+      "#0b7a55",
+      "#05452f"
+    ],
+    "chip": "কুইজ · Quiz",
+    "title": "৫ সেকেন্ডে উত্তর দাও",
+    "q": "He ___ the answer.",
+    "options": [
+      "doesn't know",
+      "don't know",
+      "not know"
+    ],
+    "right": 0,
+    "why": "He, She, It-এর সাথে doesn't বসে: He doesn't know।",
+    "outro": "প্রতিদিন এমন প্র্যাকটিস"
+  },
+  "review": {
+    "type": "chat",
+    "theme": [
+      "#1d5fb8",
+      "#0e356e"
+    ],
+    "chip": "অফিসের ইংরেজি · Asking for a review",
+    "title": "কাজটা দেখে দিতে বলো",
+    "en": "Ask a teammate to review your work",
+    "people": {
+      "a": {
+        "name": "সহকর্মী",
+        "en": "Teammate",
+        "img": "man-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "woman-student"
+      }
+    },
+    "lines": [
+      {
+        "who": "b",
+        "en": "Could you take a look at my pull request when you have a moment?",
+        "bn": "সময় পেলে আমার pull request-টা একবার দেখবে?",
+        "hl": "when you have a moment"
+      },
+      {
+        "who": "a",
+        "en": "Sure! I'll check it after lunch.",
+        "bn": "অবশ্যই! দুপুরের খাবারের পর দেখে নেব।",
+        "hl": "I'll check it"
+      },
+      {
+        "who": "b",
+        "en": "Thanks! Let me know if you have any questions.",
+        "bn": "ধন্যবাদ! কোনো প্রশ্ন থাকলে জানিও।",
+        "hl": "Let me know"
+      },
+      {
+        "who": "a",
+        "en": "Looks good. Just one small change.",
+        "bn": "ভালো হয়েছে। শুধু ছোট একটা পরিবর্তন লাগবে।",
+        "hl": "Just one small change"
+      }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "quiz-postpone": {
+    "type": "quiz",
+    "theme": [
+      "#b8282e",
+      "#6e1014"
+    ],
+    "chip": "কুইজ · Quiz",
+    "title": "৫ সেকেন্ডে উত্তর দাও",
+    "q": "Can we ___ the meeting to Monday?",
+    "options": [
+      "prepone",
+      "postpone",
+      "prepare"
+    ],
+    "right": 1,
+    "why": "পিছিয়ে দেওয়া মানে postpone। prepone শব্দটা ইংরেজিতে সাধারণত চলে না।",
+    "outro": "প্রতিদিন এমন প্র্যাকটিস"
+  },
+  "milestone": {
+    "type": "word",
+    "theme": [
+      "#0b7a55",
+      "#05452f"
+    ],
+    "word": "milestone",
+    "emoji": "flag-in-hole",
+    "bn": "গুরুত্বপূর্ণ ধাপ",
+    "example": "We hit our first milestone this week.",
+    "hl": "milestone",
+    "exampleBn": "এই সপ্তাহে আমরা প্রথম গুরুত্বপূর্ণ ধাপে পৌঁছেছি।"
+  },
+  "flash-project": {
+    "type": "flash",
+    "theme": [
+      "#a85e06",
+      "#633500"
+    ],
+    "chip": "ফ্ল্যাশকার্ড · Flashcards",
+    "title": "প্রজেক্টের ৫টি শব্দ",
+    "en": "5 project words",
+    "cards": [
+      {
+        "en": "scope",
+        "bn": "কাজের পরিধি",
+        "example": "That feature is out of scope for this sprint.",
+        "emoji": "triangular-ruler"
+      },
+      {
+        "en": "agenda",
+        "bn": "আলোচ্যসূচি",
+        "example": "I've added the agenda to the meeting invite.",
+        "emoji": "memo"
+      },
+      {
+        "en": "rollout",
+        "bn": "ধাপে ধাপে চালু করা",
+        "example": "The rollout starts with ten percent of users.",
+        "emoji": "rocket"
+      },
+      {
+        "en": "iterate",
+        "bn": "ধাপে ধাপে উন্নত করা",
+        "example": "Let's ship a simple version and iterate.",
+        "emoji": "gear"
+      },
+      {
+        "en": "handover",
+        "bn": "দায়িত্ব হস্তান্তর",
+        "example": "I'll write a handover note before my leave.",
+        "emoji": "handshake"
+      }
+    ],
+    "outro": "প্রতিদিন ৫০টি নতুন শব্দ"
+  },
+  "weekend": {
+    "type": "chat",
+    "theme": [
+      "#0b6b69",
+      "#03403f"
+    ],
+    "chip": "গল্পগুজব · Small talk",
+    "title": "ছুটির পরে আলাপ",
+    "en": "Small talk after a weekend",
+    "people": {
+      "a": {
+        "name": "সহকর্মী",
+        "en": "Colleague",
+        "img": "woman-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "man-student"
+      }
+    },
+    "lines": [
+      {
+        "who": "a",
+        "en": "Hey! How was your weekend?",
+        "bn": "হাই! তোমার সপ্তাহান্ত কেমন কাটল?",
+        "hl": "How was your weekend?"
+      },
+      {
+        "who": "b",
+        "en": "It was great! I went to Cox's Bazar with my family.",
+        "bn": "দারুণ! পরিবারের সাথে কক্সবাজার গিয়েছিলাম।",
+        "hl": "It was great!"
+      },
+      {
+        "who": "a",
+        "en": "That sounds great. Did you do anything fun?",
+        "bn": "বাহ, দারুণ তো। মজার কিছু করেছ?",
+        "hl": "That sounds great."
+      },
+      {
+        "who": "b",
+        "en": "We walked on the beach every evening.",
+        "bn": "আমরা প্রতিদিন সন্ধ্যায় সৈকতে হেঁটেছি।",
+        "hl": "every evening"
+      }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "quiz-for": {
+    "type": "quiz",
+    "theme": [
+      "#5b3fc4",
+      "#321f80"
+    ],
+    "chip": "কুইজ · Quiz",
+    "title": "৫ সেকেন্ডে উত্তর দাও",
+    "q": "I've been waiting ___ two hours.",
+    "options": [
+      "since",
+      "from",
+      "for"
+    ],
+    "right": 2,
+    "why": "কতক্ষণ ধরে বোঝাতে for (for two hours), কবে থেকে বোঝাতে since (since 9 am)।",
+    "outro": "প্রতিদিন এমন প্র্যাকটিস"
+  },
+  "nextstep": {
+    "type": "chat",
+    "theme": [
+      "#b8282e",
+      "#6e1014"
+    ],
+    "chip": "অফিসের ইংরেজি · Ending a meeting",
+    "title": "মিটিং শেষ করো গুছিয়ে",
+    "en": "Close a meeting with clear next steps",
+    "people": {
+      "a": {
+        "name": "টিম লিড",
+        "en": "Team lead",
+        "img": "man-teacher"
+      },
+      "b": {
+        "name": "তুমি",
+        "en": "You",
+        "img": "woman-student"
+      }
+    },
+    "lines": [
+      {
+        "who": "a",
+        "en": "So, what's the next step?",
+        "bn": "তাহলে পরের ধাপ কী?",
+        "hl": "what's the next step?"
+      },
+      {
+        "who": "b",
+        "en": "I'll write the plan and share it today.",
+        "bn": "আমি পরিকল্পনাটা লিখে আজই শেয়ার করব।",
+        "hl": "I'll write"
+      },
+      {
+        "who": "a",
+        "en": "Great. Who is going to own the testing?",
+        "bn": "দারুণ। টেস্টিংয়ের দায়িত্ব কে নেবে?",
+        "hl": "Who is going to own"
+      },
+      {
+        "who": "b",
+        "en": "I can take it. Let's wrap up. Thanks, everyone.",
+        "bn": "আমি নিতে পারি। চলো শেষ করি। সবাইকে ধন্যবাদ।",
+        "hl": "Let's wrap up."
+      }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "flash-daily": {
+    "type": "flash",
+    "theme": [
+      "#1d5fb8",
+      "#0e356e"
+    ],
+    "chip": "ফ্ল্যাশকার্ড · Flashcards",
+    "title": "রোজকার জীবনের ৫টি শব্দ",
+    "en": "5 everyday words",
+    "cards": [
+      {
+        "en": "routine",
+        "bn": "রোজকার নিয়ম",
+        "example": "Exercise is part of my morning routine.",
+        "emoji": "alarm-clock"
+      },
+      {
+        "en": "improve",
+        "bn": "উন্নতি করা",
+        "example": "My English is improving every day.",
+        "emoji": "chart-increasing"
+      },
+      {
+        "en": "struggle",
+        "bn": "হিমশিম খাওয়া",
+        "example": "I struggled with this task at first.",
+        "emoji": "mountain"
+      },
+      {
+        "en": "errand",
+        "bn": "টুকিটাকি কাজ",
+        "example": "I have a few errands to run after work.",
+        "emoji": "shopping-bags"
+      },
+      {
+        "en": "affordable",
+        "bn": "সাধ্যের মধ্যে দাম",
+        "example": "This phone is good and affordable.",
+        "emoji": "money-bag"
+      }
+    ],
+    "outro": "প্রতিদিন ৫০টি নতুন শব্দ"
+  },
+  "quiz-friends": {
+    "type": "quiz",
+    "theme": [
+      "#0b6b69",
+      "#03403f"
+    ],
+    "chip": "কুইজ · Quiz",
+    "title": "৫ সেকেন্ডে উত্তর দাও",
+    "q": "One of my ___ works at Google.",
+    "options": [
+      "friends",
+      "friend",
+      "friend's"
+    ],
+    "right": 0,
+    "why": "one of my-এর পরে বহুবচন বসে: one of my friends।",
+    "outro": "প্রতিদিন এমন প্র্যাকটিস"
+  },
+  "habit": {
+    "type": "word",
+    "theme": [
+      "#a85e06",
+      "#633500"
+    ],
+    "word": "habit",
+    "emoji": "spiral-calendar",
+    "bn": "অভ্যাস",
+    "example": "Reading every morning is a good habit.",
+    "hl": "habit",
+    "exampleBn": "প্রতিদিন সকালে পড়া একটা ভালো অভ্যাস।"
   }
 }

@@ -7,8 +7,11 @@ like the app, in Bangla, with its fonts and 3D pictures. Nothing here is part of
 ## The plan
 
 - **Two posts a day, 9:00 and 20:00 Dhaka time,** 14 a week.
-- **A week mixes:** about 9 picture cards (idioms, words, common mistakes, irregular verbs, work phrases,
-  tenses), 2 two-person chat reels and 2 or 3 word-of-the-day reels.
+- **A week mixes** (Ripon, 2 Dec 2026: photo cards, reels, text, quizzes and polls): a picture card
+  every morning (idioms, words, common mistakes, irregular verbs, work phrases, tenses), and in the
+  evenings two-person chat reels, quiz reels, flashcard reels, word-of-the-day reels and about one
+  text post a week (a challenge, or a poll people answer with reactions; the Planner has no poll).
+- **Facebook schedules at most 29 days ahead,** so plan a month at a time at most.
 - **Captions are in Bangla.** Each has a hook line, the lesson, a question that invites a comment,
   `fluvoc.vercel.app` and three hashtags (#Fluvoc plus two of #LearnEnglish, #ইংরেজিশিখি,
   #SpokenEnglish, #OfficeEnglish, #WordOfTheDay, #EnglishIdioms, #CommonMistakes,
@@ -33,6 +36,12 @@ like the app, in Bangla, with its fonts and 3D pictures. Nothing here is part of
      - A chat reel is `type: "chat"` with `people` and four `lines` (who, en, bn, hl). Prefer
        lines from `phrases.json`, and write the rest in the same plain, natural office English
        with natural Bangla.
+     - A quiz reel is `type: "quiz"` with `q` (the sentence with `___` for the blank), three
+       `options`, `right` (the index of the answer) and `why` (one Bangla sentence). It counts down
+       five seconds with ticks, then shows the answer with a chime.
+     - A flashcard reel is `type: "flash"` with a `title`, an `en` line and five `cards`
+       (en, bn, example, emoji) from `days.json`. Each card turns over to its meaning.
+   - A text post has `type: "Text"` and only a caption.
      - The `theme` colours match the share cards: green `#0b7a55/#05452f`, blue
        `#1d5fb8/#0e356e`, violet `#5b3fc4/#321f80`, amber `#a85e06/#633500`, teal
        `#0b6b69/#043f3e`.
@@ -40,8 +49,9 @@ like the app, in Bangla, with its fonts and 3D pictures. Nothing here is part of
    its slot. Files go to `ops/social/out/<first-day>/`.
 4. **Reels:** `node ops/social/clip/render.mjs <id> <id> ...`. Check a layout first with
    `PREVIEW=3,8 node ops/social/clip/render.mjs <id>`. Each reel comes with its own soft music,
-   typing clicks, message sounds and the closing bell, and stays under 3.8 MB so it can be uploaded
-   through the browser.
+   typing clicks, message sounds and the closing bell. Every reel has sound; check with
+   `ffmpeg -i <file> -af volumedetect -f null -` (about -16 dB mean). A reel over 3.7 MB is
+   encoded again in two passes so it stays under the 3.8 MB a browser upload allows.
 5. **Look at every file before showing it.** Then send Ripon a contact sheet of the 14 posts and
    the captions, and wait for his yes.
 

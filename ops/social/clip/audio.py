@@ -205,7 +205,36 @@ def drop():
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9) * 0.5
 
 
+def tick():
+    """A countdown tick: a short wooden knock."""
+    tt = t_(0.09)
+    return (np.sin(2 * np.pi * 1250 * tt) * 0.7 + np.sin(2 * np.pi * 2480 * tt) * 0.25) * np.exp(-tt * 70) * 0.6
+
+
+def correct():
+    """The right answer: a bright rising pair of notes."""
+    out = np.zeros(int(SR * 1.3))
+    for i, m in enumerate((84, 91)):
+        b = bell(mf(m), 1.1, 0.7)
+        j = int(i * 0.11 * SR)
+        out[j : j + len(b)] += b * (1.0 - i * 0.15)
+    return out
+
+
+def flip():
+    """A card turning over: a quick paper swish with a soft snap at the end."""
+    sw = whoosh(0.2, 900, 6000) * 0.6
+    snap = np.zeros_like(sw)
+    tt = t_(0.03)
+    s = filt(rng.standard_normal(len(tt)), "band", [1500, 5000]) * np.exp(-tt * 200) * 0.5
+    snap[-len(s):] += s
+    return sw + snap
+
+
 SFX = {
+    "tick": lambda: (tick(), 0.5),
+    "correct": lambda: (correct(), 0.75),
+    "flip": lambda: (flip(), 0.45),
     "pop": lambda: (pop(), 0.6),
     "key": lambda: (key(), 0.55),
     "send": lambda: (send(), 0.7),

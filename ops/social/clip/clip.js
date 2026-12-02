@@ -1,4 +1,5 @@
-// Short Fluvoc clips for the page: a two-person chat or a word of the day, drawn frame by frame.
+// Short Fluvoc clips for the page: a two-person chat, a word of the day, a quiz or five flashcards,
+// drawn frame by frame.
 // window.renderAt(t) draws time t; window.clip has the length and the sound cues for the soundtrack.
 const spec = (await fetch("clips.json").then((r) => r.json()))[new URLSearchParams(location.search).get("id")];
 // Fonts first: the chat is laid out by measuring each message.
@@ -17,6 +18,7 @@ const spring = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos
 const rand = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const bnNum = (n) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
 const mark = (text, hl) => { const i = text.indexOf(hl); return i < 0 ? esc(text) : `${esc(text.slice(0, i))}<span class="hl">${esc(hl)}</span>${esc(text.slice(i + hl.length))}`; };
 function split(node) {
   const words = node.textContent.trim().split(/\s+/);
@@ -201,7 +203,7 @@ if (spec.type === "chat") {
       if (r.hl) sweep(r.hl, l, r.s + 1.55);
     });
   };
-} else {
+} else if (spec.type === "word") {
   const w = el("div", "abs", "");
   w.style.cssText = "inset:0";
   const letters = [...spec.word];
@@ -242,7 +244,107 @@ if (spec.type === "chat") {
     $(".b", ex).style.opacity = String(easeOut(prog(l, 4.9, 0.4)));
     pop($("#w-ask", w), l, 6.9, { dy: 40 });
   };
-}
+} else if (spec.type === "quiz") {
+  // A fill-in-the-blank question, three answers, a five-second countdown, then the answer and why.
+  const LET = ["A", "B", "C"];
+  const q = el("div", "abs", "");
+  q.style.cssText = "inset:0";
+  const [pre, post] = spec.q.split("___");
+  q.innerHTML = `<div class="abs cx" style="top:200px"><span class="chip" id="q-chip">${esc(spec.chip)}</span></div>
+    <div class="abs cx title" id="q-title" style="top:290px">${esc(spec.title)}</div>
+    <div class="qcard" id="q-card"><div class="q">${esc(pre)}<span class="blank" id="q-blank">&nbsp;</span>${esc(post)}</div></div>
+    ${spec.options.map((o, i) => `<div class="opt" id="q-o${i}" style="top:${900 + i * 160}px"><span class="k">${LET[i]}</span><span>${esc(o)}</span></div>`).join("")}
+    <svg class="qring" id="q-ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.25)" stroke-width="14"/><circle id="q-arc" cx="110" cy="110" r="96" fill="none" stroke="#ffd27a" stroke-width="14" stroke-linecap="round" transform="rotate(-90 110 110)" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg>
+    <div class="qring" id="q-num"><div class="n" id="q-n">৫</div></div>
+    <div class="why" id="q-why"><b>ঠিক উত্তর: ${LET[spec.right]}) ${esc(spec.options[spec.right])}</b>${esc(spec.why)}</div>`;
+  root.appendChild(q);
+  const titleW = split($("#q-title", q));
+  const opts = spec.options.map((_, i) => $(`#q-o${i}`, q));
+  const blank = $("#q-blank", q);
+  const C0 = 2.3, SEC = 1.0, REVEAL = C0 + 5 * SEC;
+  OUTRO = REVEAL + 4.6;
+  DURATION = OUTRO + 4.4;
+  cues.push({ t: 0.1, type: "pop" }, { t: 0.5, type: "whoosh" });
+  opts.forEach((_, i) => cues.push({ t: 1.25 + i * 0.18, type: "pop" }));
+  for (let k = 0; k < 5; k++) cues.push({ t: C0 + k * SEC, type: "tick" });
+  cues.push({ t: REVEAL, type: "correct" }, { t: REVEAL + 0.7, type: "swish" });
+  cues.push({ t: OUTRO, type: "whoosh" }, { t: OUTRO + 0.1, type: "sparkle" }, { t: OUTRO + 0.75, type: "impact" }, { t: OUTRO + 1.3, type: "pop" }, { t: OUTRO + 2.0, type: "bell" });
+  BURSTS.push({ t: REVEAL, x: 540, y: 966 + spec.right * 160, kind: "sparkles", n: 18 }, { t: OUTRO + 0.1, x: 540, y: 505, kind: "sparkles", n: 16 }, { t: OUTRO + 1.3, x: 540, y: 960, kind: "confetti", n: 70 });
+  drawMain = (l) => {
+    const leaving = prog(l, OUTRO - 0.1, 0.5);
+    q.style.opacity = String(1 - leaving);
+    q.style.transform = `translateY(${-easeInOut(leaving) * 120}px) scale(${1 - leaving * 0.08})`;
+    pop($("#q-chip", q), l, 0.1, { dy: 20 });
+    reveal(titleW, l, 0.25);
+    const card = $("#q-card", q), ck = back(prog(l, 0.6, 0.8));
+    card.style.opacity = String(clamp(prog(l, 0.6, 0.2)));
+    card.style.transform = `translateY(${(1 - ck) * 600}px)`;
+    const after = l >= REVEAL;
+    opts.forEach((o, i) => {
+      const s = spring(prog(l, 1.25 + i * 0.18, 0.7));
+      const right = i === spec.right;
+      o.classList.toggle("right", right && after);
+      const dim = !right && after ? easeOut(prog(l, REVEAL, 0.3)) : 0;
+      const grow = right && after ? lerp(1.1, 1, spring(prog(l, REVEAL, 0.6))) : 1;
+      o.style.opacity = String(clamp(s * 3) * (1 - dim * 0.55));
+      o.style.transform = `translateX(${(1 - s) * (i % 2 ? 900 : -900)}px) scale(${grow * (1 - dim * 0.05)})`;
+    });
+    // The countdown ring empties over five seconds; each second the number pulses.
+    const ringA = clamp(prog(l, C0 - 0.4, 0.3)) * (1 - clamp(prog(l, REVEAL, 0.3)));
+    $("#q-ring", q).style.opacity = String(ringA);
+    $("#q-num", q).style.opacity = String(ringA);
+    $("#q-arc", q).setAttribute("stroke-dashoffset", String(603.2 * prog(l, C0, 5 * SEC)));
+    $("#q-n", q).textContent = bnNum(l < C0 ? 5 : Math.max(1, 5 - Math.floor((l - C0) / SEC)));
+    const beat = l >= C0 ? (l - C0) % SEC : 1;
+    $("#q-num", q).style.transform = `scale(${1 + 0.18 * Math.exp(-beat * 9)})`;
+    blank.textContent = after ? spec.options[spec.right] : " ";
+    blank.style.borderBottomColor = after ? "#1fbf75" : "#c9d3cd";
+    blank.style.transform = after ? `scale(${lerp(1.25, 1, spring(prog(l, REVEAL, 0.6)))})` : "none";
+    const why = $("#q-why", q), wk = back(prog(l, REVEAL + 0.7, 0.8));
+    why.style.opacity = String(clamp(prog(l, REVEAL + 0.7, 0.2)));
+    why.style.transform = `translateY(${(1 - wk) * 300}px)`;
+  };
+} else if (spec.type === "flash") {
+  // Five flashcards: each slides in showing the word, turns over to the meaning, then slides away.
+  const f = el("div", "abs", "");
+  f.style.cssText = "inset:0";
+  f.innerHTML = `<div class="abs cx" style="top:200px"><span class="chip" id="f-chip">${esc(spec.chip)}</span></div>
+    <div class="abs cx title" id="f-title" style="top:290px;font-size:76px">${esc(spec.title)}</div>
+    <div class="abs cx en" id="f-en" style="top:395px">${esc(spec.en)}</div>
+    <div class="fstage">${spec.cards.map((c, i) => `<div class="fcard" id="f-c${i}"><div class="face"><img src="/3d/${c.emoji}.webp" width="300" height="300"/><div class="fw">${esc(c.en)}</div><div class="tap">মানেটা মনে আছে?</div></div><div class="face back"><div class="small">${esc(c.en)}</div><div class="fm">${esc(c.bn)}</div><div class="fe">“${mark(c.example, c.en)}”</div></div></div>`).join("")}</div>
+    <div class="count" id="f-count"></div>`;
+  root.appendChild(f);
+  const titleW = split($("#f-title", f));
+  const T0 = 1.5, STEP = 3.7;
+  const cards = spec.cards.map((_, i) => ({ node: $(`#f-c${i}`, f), s: T0 + i * STEP }));
+  OUTRO = T0 + cards.length * STEP + 0.2;
+  DURATION = OUTRO + 4.4;
+  cues.push({ t: 0.1, type: "pop" }, { t: 0.5, type: "whoosh" });
+  cards.forEach((c) => cues.push({ t: c.s, type: "swish" }, { t: c.s + 1.45, type: "flip" }, { t: c.s + 1.95, type: "pop" }));
+  cues.push({ t: OUTRO, type: "whoosh" }, { t: OUTRO + 0.1, type: "sparkle" }, { t: OUTRO + 0.75, type: "impact" }, { t: OUTRO + 1.3, type: "pop" }, { t: OUTRO + 2.0, type: "bell" });
+  BURSTS.push({ t: OUTRO + 0.1, x: 540, y: 505, kind: "sparkles", n: 16 }, { t: OUTRO + 1.3, x: 540, y: 960, kind: "confetti", n: 70 });
+  drawMain = (l) => {
+    const leaving = prog(l, OUTRO - 0.1, 0.5);
+    f.style.opacity = String(1 - leaving);
+    f.style.transform = `translateY(${-easeInOut(leaving) * 120}px) scale(${1 - leaving * 0.08})`;
+    pop($("#f-chip", f), l, 0.1, { dy: 20 });
+    reveal(titleW, l, 0.25);
+    pop($("#f-en", f), l, 0.8, { dy: 16 });
+    cards.forEach((c, i) => {
+      const last = i === cards.length - 1;
+      const enter = easeOut(prog(l, c.s - 0.1, 0.55));
+      const exit = last ? 0 : easeInOut(prog(l, c.s + STEP - 0.45, 0.45));
+      c.node.style.display = l >= c.s - 0.15 && (last || l < c.s + STEP) ? "block" : "none";
+      const turn = easeInOut(prog(l, c.s + 1.4, 0.55));
+      c.node.style.transform = `translateX(${(1 - enter) * 1100 - exit * 1100}px) rotate(${(1 - enter) * 10 - exit * 10}deg) rotateY(${turn * 180}deg) scale(${1 - Math.sin(turn * Math.PI) * 0.06})`;
+      const hl = $(".hl", c.node);
+      if (hl) sweep(hl, l, c.s + 2.1);
+    });
+    const cur = Math.min(cards.length, Math.max(1, Math.floor((l - T0) / STEP) + 1));
+    $("#f-count", f).textContent = `${bnNum(cur)}/${bnNum(cards.length)}`;
+    pop($("#f-count", f), l, T0, { base: "translateX(-50%)" });
+  };
+} else throw new Error(`Unknown clip type ${spec.type}`);
 
 window.renderAt = async (t) => {
   ground(spec.theme, t);
