@@ -17,6 +17,9 @@ import { StatusPill, useLevelLabel, useWordLevel } from "./word-row";
 import type { ItemStatus } from "./stats";
 import { LevelBars } from "./level-bars";
 import { ShareButton } from "@/features/vocab/share/share-button";
+import { Button } from "@/components/ui/button";
+import { useVocab } from "@/stores/vocab-store";
+import { useMarkLearned } from "./mark-learned";
 
 /**
  * One sentence to learn: its picture (tap to hear it), the English line, the Bangla meaning
@@ -31,6 +34,8 @@ export function SentenceCard({ sentence, showDay, status }: { sentence: Sentence
   const [shown, setShown] = useState(false);
   const { level, hard } = useWordLevel(sentence.id);
   const levelLabel = useLevelLabel(level, hard);
+  const learned = useVocab((s) => Boolean(s.cards[sentence.id]));
+  const markLearned = useMarkLearned();
 
   return (
     <li className="rounded-2xl bg-card p-4 ring-1 ring-border">
@@ -76,7 +81,13 @@ export function SentenceCard({ sentence, showDay, status }: { sentence: Sentence
           </AnimatePresence>
           {shown && <span className="sr-only">{c.hideBn}</span>}
         </button>
-        <LevelBars level={level} hard={hard} label={levelLabel} />
+        {learned ? (
+          <LevelBars level={level} hard={hard} label={levelLabel} />
+        ) : (
+          <Button size="sm" variant="soft" className="h-11 shrink-0 rounded-xl" aria-label={fill(c.markLearnedOf, { w: sentence.en })} onClick={() => markLearned(sentence.id, sentence.dayId)}>
+            {c.markLearned}
+          </Button>
+        )}
       </div>
     </li>
   );
