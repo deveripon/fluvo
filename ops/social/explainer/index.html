@@ -1,0 +1,182 @@
+<!doctype html>
+<html class="__FONTCLASSES__">
+<head>
+<meta charset="utf-8" />
+__CSSLINKS__
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b7a55; }
+  * { box-sizing: border-box; }
+  body { font-family: var(--font-anek), system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  canvas.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #scenes { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .center-x { left: 0; right: 0; text-align: center; }
+  .h1 { font-weight: 600; font-size: 96px; line-height: 1.16; letter-spacing: -0.01em; }
+  .h-xl { font-weight: 600; font-size: 128px; line-height: 1.12; }
+  .sub-bn { font-weight: 500; font-size: 44px; line-height: 1.3; color: rgba(255,255,255,0.92); }
+  .sub-en { font-weight: 500; font-size: 34px; line-height: 1.3; color: rgba(255,255,255,0.72); }
+  /* Word reveal: each word slides up inside its own mask. Padding keeps Bangla vowel signs whole. */
+  .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.14em 0.04em 0.2em; margin: -0.14em -0.04em -0.2em; }
+  .w > .i { display: inline-block; will-change: transform; }
+  .hl { background-image: linear-gradient(transparent 64%, rgba(242,167,27,0.92) 64%, rgba(242,167,27,0.92) 94%, transparent 94%); background-repeat: no-repeat; background-size: 0% 100%; padding: 0 0.08em; margin: 0 -0.08em; }
+  .gold { color: #ffd27a; }
+  /* Phone */
+  .stage3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2200px; }
+  .phone { position: absolute; width: 532px; height: 1114px; left: 274px; top: 660px; border-radius: 74px; background: #0e1c17; padding: 16px; box-shadow: 0 60px 120px rgba(0,0,0,0.35), 0 18px 40px rgba(0,0,0,0.25), inset 0 0 0 2px rgba(255,255,255,0.08); transform-style: preserve-3d; }
+  .phone .screen-wrap { position: relative; width: 500px; height: 1082px; border-radius: 58px; overflow: hidden; background: #f4f7f3; transform-style: preserve-3d; }
+  .phone canvas.screen { width: 500px; height: 1082px; display: block; backface-visibility: hidden; }
+  .phone .notch { position: absolute; top: 26px; left: 50%; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #0e1c17; z-index: 3; }
+  .finger { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(255,255,255,0.88); box-shadow: 0 10px 24px rgba(0,0,0,0.28), inset 0 0 0 3px rgba(11,122,85,0.25); z-index: 5; opacity: 0; }
+  .ripple { position: absolute; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 6px solid rgba(255,255,255,0.95); z-index: 4; opacity: 0; }
+  .ripple.dark { border-color: rgba(11,122,85,0.7); }
+  /* Callout chips */
+  .chip { position: absolute; display: flex; align-items: center; gap: 18px; padding: 18px 30px 18px 18px; border-radius: 999px; background: #fff; color: #0e1c17; box-shadow: 0 24px 50px rgba(0,0,0,0.22), 0 6px 14px rgba(0,0,0,0.12); white-space: nowrap; transform-origin: center; opacity: 0; }
+  .chip img { width: 72px; height: 72px; }
+  .chip .t { font-weight: 600; font-size: 40px; line-height: 1.1; }
+  .chip .s { font-weight: 500; font-size: 26px; color: #56685f; line-height: 1.2; }
+  .chip.serif .t { font-family: var(--font-paper-serif), Georgia, serif; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 30px 14px 18px; border-radius: 999px; background: #fff; color: #4a31a6; font-weight: 600; font-size: 52px; box-shadow: 0 16px 36px rgba(0,0,0,0.2); margin: 10px 8px; opacity: 0; }
+  .pill img { width: 70px; height: 70px; }
+  .mini { display: inline-block; padding: 12px 26px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; font-weight: 600; font-size: 34px; margin: 6px 6px; opacity: 0; }
+  .card-img { position: absolute; width: 430px; height: 537px; left: 325px; top: 0; border-radius: 34px; box-shadow: 0 40px 80px rgba(0,0,0,0.35); opacity: 0; }
+  .emoji { position: absolute; will-change: transform; }
+  .bubble { position: absolute; width: 230px; height: 128px; border-radius: 64px; background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.2); opacity: 0; }
+  .bubble::after { content: ""; position: absolute; left: 34px; bottom: -22px; border: 22px solid transparent; border-top-color: #fff; border-bottom: 0; transform: skewX(18deg); }
+  .bubble .d { position: absolute; top: 50px; width: 30px; height: 30px; border-radius: 50%; background: #0b7a55; }
+  .curve { position: absolute; left: 556px; top: 1300px; width: 476px; height: 300px; border-radius: 34px; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,0.28); padding: 26px 28px; color: #0e1c17; opacity: 0; }
+  .curve .t { font-weight: 600; font-size: 34px; }
+  .curve .s { font-weight: 500; font-size: 24px; color: #56685f; margin-top: 2px; }
+  .url { position: absolute; left: 50%; top: 1130px; transform: translateX(-50%); padding: 26px 54px; border-radius: 999px; background: #fff; color: #075a3f; font-weight: 600; font-size: 62px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); white-space: nowrap; opacity: 0; }
+  .check-row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px; font-weight: 600; font-size: 54px; opacity: 0; }
+  .check-row svg { width: 64px; height: 64px; }
+  .wm { position: absolute; left: 44px; top: 70px; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 44px; opacity: 0; }
+  .wm svg { width: 62px; height: 62px; }
+</style>
+</head>
+<body>
+<canvas id="bg" class="layer" width="1080" height="1920"></canvas>
+<div id="scenes">
+
+  <!-- 1. Hook: you know English, but you freeze when you speak -->
+  <section class="scene" id="s-hook">
+    <div class="abs center-x h1" style="top:250px" data-split="l1">ইংরেজি জানো,</div>
+    <div class="abs center-x h1" style="top:370px" data-split="l2">কিন্তু বলতে গেলে</div>
+    <div class="abs center-x h-xl" style="top:490px"><span class="hl" id="hook-hl"><span data-split="l3" style="display:inline">আটকে যাও?</span></span></div>
+    <img class="emoji" id="hook-emoji" src="/3d/thinking-face.webp" width="430" height="430" style="left:325px;top:820px" />
+    <div class="bubble" id="hook-bubble" style="left:690px;top:760px"><span class="d" style="left:46px"></span><span class="d" style="left:100px"></span><span class="d" style="left:154px"></span></div>
+    <div class="abs center-x sub-en" style="top:1330px" data-split="en">You know English, but freeze when you speak?</div>
+  </section>
+
+  <!-- 2. Brand -->
+  <section class="scene" id="s-brand">
+    <div class="abs" id="brand-glow" style="left:240px;top:440px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,0.35), rgba(255,255,255,0) 70%)"></div>
+    <svg id="brand-logo" class="abs" viewBox="0 0 32 32" width="300" height="300" style="left:390px;top:590px">
+      <circle cx="16" cy="16" r="15" fill="#fff" />
+      <path d="M10.5 8.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6.2l-4.3 3.6v-3.6h-.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" fill="#0b7a55" id="brand-bubble" />
+      <path id="brand-wave" d="M11 14.5c1.25-2.2 2.5-2.2 3.75 0s2.5 2.2 3.75 0 2.5-2.2 3.75 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+    </svg>
+    <img class="emoji orbit" src="/3d/books.webp" width="150" height="150" />
+    <img class="emoji orbit" src="/3d/graduation-cap.webp" width="150" height="150" />
+    <img class="emoji orbit" src="/3d/speaking-head.webp" width="150" height="150" />
+    <img class="emoji orbit" src="/3d/light-bulb.webp" width="150" height="150" />
+    <div class="abs center-x" id="brand-word" style="top:1110px;font-weight:600;font-size:170px;letter-spacing:-0.02em;line-height:1"></div>
+    <div class="abs center-x sub-bn" style="top:1320px;font-size:58px" data-split="tag">প্রতিদিন একটু করে ইংরেজি শেখো</div>
+    <div class="abs center-x" style="top:1420px"><span id="brand-free" style="display:inline-block;padding:16px 40px;border-radius:999px;background:#f2a71b;color:#3d2600;font-weight:600;font-size:52px;opacity:0">একদম ফ্রি</span></div>
+    <div class="abs center-x sub-en" style="top:1545px" data-split="en">Learn a little English every day. Free.</div>
+  </section>
+
+  <!-- 3. Daily words -->
+  <section class="scene" id="s-words">
+    <div class="abs center-x h1" style="top:190px">প্রতিদিন <span class="gold" id="words-count">০</span>টি নতুন শব্দ</div>
+    <div class="abs center-x h1" style="top:305px" data-split="l2">আর ১০টি দরকারি বাক্য</div>
+    <div class="abs center-x sub-en" style="top:440px" data-split="en">50 new words and 10 useful sentences, every day</div>
+    <div class="stage3d"><div class="phone" data-phone="words"><div class="screen-wrap"><span class="notch"></span><canvas class="screen" width="585" height="1266"></canvas></div></div></div>
+    <div class="chip" id="words-c1" style="left:40px;top:1090px"><img src="/3d/open-book.webp" /><div><div class="t">বাংলা অর্থ</div><div class="s">Bangla meanings</div></div></div>
+    <div class="chip" id="words-c2" style="right:40px;top:1290px"><img src="/3d/headphone.webp" /><div><div class="t">শুনে শেখো</div><div class="s">Hear every word</div></div></div>
+    <div class="chip" id="words-c3" style="left:60px;top:1490px"><img src="/3d/fire.webp" /><div><div class="t">টানা দিনের হিসাব</div><div class="s">Daily streak</div></div></div>
+  </section>
+
+  <!-- 4. Flashcards -->
+  <section class="scene" id="s-cards">
+    <div class="abs center-x h1" style="top:190px" data-split="l1">ফ্ল্যাশকার্ডে শব্দ</div>
+    <div class="abs center-x h1" style="top:305px"><span class="hl" id="cards-hl"><span data-split="l2" style="display:inline">মনে থাকে</span></span></div>
+    <div class="abs center-x sub-bn" style="top:438px" data-split="bn">ভুলে যাওয়ার ঠিক আগে শব্দটা আবার আসে</div>
+    <div class="abs center-x sub-en" style="top:504px" data-split="en">Each word returns right before you'd forget it</div>
+    <div class="stage3d"><div class="phone" data-phone="cards"><div class="screen-wrap"><span class="notch"></span><canvas class="screen" width="585" height="1266"></canvas><span class="finger"></span><span class="ripple dark"></span></div></div></div>
+    <div class="curve" id="cards-curve">
+      <div class="t">মনে রাখার রেখা</div>
+      <div class="s">Memory curve</div>
+      <svg width="420" height="190" viewBox="0 0 420 190" style="margin-top:6px">
+        <line x1="10" y1="170" x2="410" y2="170" stroke="#e3e8e5" stroke-width="3" />
+        <path id="curve-path" d="M10 20 C 40 60, 70 120, 110 140 L 110 26 C 150 52, 190 100, 230 112 L 230 24 C 280 44, 330 70, 390 80" fill="none" stroke="#1d5fb8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+        <circle class="rv" cx="110" cy="26" r="12" fill="#0b7a55" />
+        <circle class="rv" cx="230" cy="24" r="12" fill="#0b7a55" />
+        <circle class="rv" cx="390" cy="80" r="12" fill="#f2a71b" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- 5. Grammar -->
+  <section class="scene" id="s-grammar">
+    <div class="abs center-x" style="top:170px;padding:0 30px">
+      <span class="pill"><img src="/3d/hourglass-done.webp" />টেন্স</span><span class="pill"><img src="/3d/light-bulb.webp" />ইডিয়ম</span><span class="pill"><img src="/3d/running-shoe.webp" />অনিয়মিত ক্রিয়া</span>
+    </div>
+    <div class="abs center-x sub-bn" style="top:420px;font-size:52px" data-split="bn">আর অফিস-মিটিংয়ের দরকারি বাক্য</div>
+    <div class="abs center-x sub-en" style="top:500px" data-split="en">Tenses, idioms, irregular verbs and phrases for work</div>
+    <div class="stage3d"><div class="phone" data-phone="grammar"><div class="screen-wrap"><span class="notch"></span><canvas class="screen" width="585" height="1266"></canvas></div></div></div>
+    <div class="chip serif" id="gr-c1" style="left:36px;top:1120px"><img src="/3d/running-shoe.webp" /><div><div class="t">go → went → gone</div><div class="s">যাওয়া</div></div></div>
+    <div class="chip serif" id="gr-c2" style="right:36px;top:1330px"><img src="/3d/snowflake.webp" /><div><div class="t">break the ice</div><div class="s">অস্বস্তি কাটিয়ে কথা শুরু</div></div></div>
+    <div class="chip serif" id="gr-c3" style="left:56px;top:1530px"><img src="/3d/hourglass-done.webp" /><div><div class="t">I have been working</div><div class="s">Present perfect continuous</div></div></div>
+  </section>
+
+  <!-- 6. Practice -->
+  <section class="scene" id="s-practice">
+    <div class="abs center-x h1" style="top:190px" data-split="l1">খেলতে খেলতে</div>
+    <div class="abs center-x h1" style="top:305px"><span class="hl" id="pr-hl"><span data-split="l2" style="display:inline">প্র্যাকটিস</span></span></div>
+    <div class="abs center-x" style="top:440px"><span class="mini">কুইজ</span><span class="mini">শূন্যস্থান</span><span class="mini">শুনে বাছো</span><span class="mini">বলে দেখাও</span></div>
+    <div class="abs center-x sub-en" style="top:540px" data-split="en">Quizzes and games that make words stick</div>
+    <div class="stage3d"><div class="phone" data-phone="practice" style="top:640px"><div class="screen-wrap"><span class="notch"></span><canvas class="screen" width="585" height="1266"></canvas><span class="finger"></span><span class="ripple dark"></span></div></div></div>
+    <div class="chip" id="pr-c1" style="right:40px;top:690px"><img src="/3d/fire.webp" /><div><div class="t">৯ বার টানা ঠিক</div><div class="s">9 in a row</div></div></div>
+  </section>
+
+  <!-- 7. Share -->
+  <section class="scene" id="s-share">
+    <div class="abs center-x h1" style="top:190px" data-split="l1">রোজ শেখো,</div>
+    <div class="abs center-x h1" style="top:305px"><span class="hl" id="sh-hl"><span data-split="l2" style="display:inline">স্ট্রিক বাড়াও</span></span></div>
+    <div class="abs center-x sub-bn" style="top:440px" data-split="bn">অগ্রগতি ছবি করে শেয়ার করো</div>
+    <div class="abs center-x sub-en" style="top:506px" data-split="en">Keep your streak. Share your progress as a picture.</div>
+    <img class="card-img" id="sh-left" src="cards/bn-word.png" />
+    <img class="card-img" id="sh-right" src="cards/bn-idiom.png" />
+    <img class="card-img" id="sh-mid" src="cards/bn-progress.png" />
+    <div class="abs" id="sh-btn" style="left:472px;top:1540px;width:136px;height:136px;border-radius:50%;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,0.25);display:grid;place-items:center;opacity:0">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0b6b69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+    </div>
+    <span class="ripple" id="sh-ripple" style="left:540px;top:1608px"></span>
+  </section>
+
+  <!-- 8. Call to action -->
+  <section class="scene" id="s-cta">
+    <svg id="cta-logo" class="abs" viewBox="0 0 32 32" width="150" height="150" style="left:465px;top:220px">
+      <circle cx="16" cy="16" r="15" fill="#fff" />
+      <path d="M10.5 8.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6.2l-4.3 3.6v-3.6h-.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" fill="#0b7a55" />
+      <path d="M11 14.5c1.25-2.2 2.5-2.2 3.75 0s2.5 2.2 3.75 0 2.5-2.2 3.75 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+    <div class="abs center-x" id="cta-word" style="top:390px;font-weight:600;font-size:92px;line-height:1">Flu<span class="gold">voc</span></div>
+    <div class="abs center-x h-xl" id="cta-free" style="top:540px;font-size:168px"><span class="hl" id="cta-hl">একদম ফ্রি</span></div>
+    <div class="check-row" style="top:800px"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M9.5 16.5l4.2 4.2 8.8-9" fill="none" stroke="#0b7a55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>ফোনেই চলে</span></div>
+    <div class="check-row" style="top:895px"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M9.5 16.5l4.2 4.2 8.8-9" fill="none" stroke="#0b7a55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>নেট ছাড়াও চলে</span></div>
+    <div class="check-row" style="top:990px"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M9.5 16.5l4.2 4.2 8.8-9" fill="none" stroke="#0b7a55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>বাংলা অর্থসহ</span></div>
+    <div class="url" id="cta-url">fluvoc.vercel.app</div>
+    <span class="ripple dark" id="cta-ripple" style="left:540px;top:1192px"></span>
+    <span class="finger" id="cta-finger" style="left:700px;top:1215px"></span>
+    <img class="emoji" id="cta-bell" src="/3d/bell.webp" width="150" height="150" style="left:465px;top:1310px" />
+    <div class="abs center-x sub-bn" style="top:1470px;font-size:50px" data-split="bn">নতুন শব্দ পেতে পেজটা ফলো করো</div>
+    <div class="abs center-x sub-en" style="top:1545px" data-split="en">Follow the page for a new word every day</div>
+  </section>
+</div>
+<canvas id="fx" class="layer" width="1080" height="1920"></canvas>
+<div class="wm" id="wm"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M10.5 8.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6.2l-4.3 3.6v-3.6h-.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" fill="#0b7a55"/><path d="M11 14.5c1.25-2.2 2.5-2.2 3.75 0s2.5 2.2 3.75 0 2.5-2.2 3.75 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Fluvoc</div>
+<script type="module" src="stage.js"></script>
+</body>
+</html>

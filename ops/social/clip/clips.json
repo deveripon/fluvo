@@ -1,0 +1,52 @@
+{
+  "standup": {
+    "type": "chat",
+    "theme": ["#1d5fb8", "#0e356e"],
+    "chip": "অফিসের ইংরেজি · Daily stand-up",
+    "title": "স্ট্যান্ড-আপে কী বলবে?",
+    "en": "What to say in a daily stand-up",
+    "people": { "a": { "name": "টিম লিড", "en": "Team lead", "img": "woman-teacher" }, "b": { "name": "তুমি", "en": "You", "img": "man-student" } },
+    "lines": [
+      { "who": "a", "en": "Good morning! What did you do yesterday?", "bn": "সুপ্রভাত! গতকাল কী করেছ?", "hl": "What did you do" },
+      { "who": "b", "en": "Yesterday I finished the login page.", "bn": "গতকাল আমি লগইন পেজটা শেষ করেছি।", "hl": "I finished" },
+      { "who": "a", "en": "Nice! Any blockers?", "bn": "দারুণ! কোনো বাধা আছে?", "hl": "Any blockers?" },
+      { "who": "b", "en": "I'm blocked on the API. I'm waiting for the backend team.", "bn": "API-তে আটকে আছি। ব্যাকএন্ড টিমের জন্য অপেক্ষা করছি।", "hl": "I'm blocked on" }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "meeting": {
+    "type": "chat",
+    "theme": ["#5b3fc4", "#321f80"],
+    "chip": "অফিসের ইংরেজি · Meetings",
+    "title": "মিটিংয়ে ভদ্রভাবে দ্বিমত",
+    "en": "Disagree politely in a meeting",
+    "people": { "a": { "name": "টিম লিড", "en": "Team lead", "img": "man-teacher" }, "b": { "name": "তুমি", "en": "You", "img": "woman-student" } },
+    "lines": [
+      { "who": "a", "en": "Let's launch the new design on Monday.", "bn": "চলো সোমবার নতুন ডিজাইনটা চালু করি।", "hl": "Let's launch" },
+      { "who": "b", "en": "I see your point, but I have a different idea.", "bn": "তোমার কথা বুঝতে পারছি, তবে আমার একটা ভিন্ন ভাবনা আছে।", "hl": "I see your point, but" },
+      { "who": "a", "en": "Sure. What's your idea?", "bn": "অবশ্যই। তোমার ভাবনাটা কী?", "hl": "What's your idea?" },
+      { "who": "b", "en": "Could we test it with a few users first?", "bn": "আগে কয়েকজন ইউজারের সাথে একটু টেস্ট করে দেখতে পারি?", "hl": "Could we" }
+    ],
+    "outro": "প্রতিদিন এমন বাক্য শিখতে"
+  },
+  "blocker": {
+    "type": "word",
+    "theme": ["#0b7a55", "#05452f"],
+    "word": "blocker",
+    "emoji": "locked",
+    "bn": "কাজ আটকে দেওয়া বাধা",
+    "example": "Do you have any blockers today?",
+    "hl": "blockers",
+    "exampleBn": "আজ তোমার কাজে কোনো বাধা আছে?"
+  },
+  "tradeoff": {
+    "type": "word",
+    "theme": ["#a85e06", "#633500"],
+    "word": "trade-off",
+    "emoji": "coin",
+    "bn": "আপস (একটা পেতে আরেকটা ছাড়া)",
+    "example": "It's a trade-off between speed and quality.",
+    "hl": "trade-off",
+    "exampleBn": "এটা গতি আর মানের মধ্যে একটা আপস।"
+  }
+}

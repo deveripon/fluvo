@@ -1,0 +1,60 @@
+<!doctype html>
+<html class="__FONTCLASSES__">
+<head>
+<meta charset="utf-8" />
+__CSSLINKS__
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b7a55; }
+  * { box-sizing: border-box; }
+  body { font-family: var(--font-anek), system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  canvas.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .abs { position: absolute; }
+  .cx { left: 0; right: 0; text-align: center; }
+  .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.14em 0.04em 0.2em; margin: -0.14em -0.04em -0.2em; }
+  .w > .i { display: inline-block; }
+  .chip { display: inline-block; padding: 14px 32px; border-radius: 999px; background: rgba(255,255,255,0.18); font-weight: 600; font-size: 34px; }
+  .title { font-weight: 600; font-size: 86px; line-height: 1.15; }
+  .en { font-weight: 500; font-size: 34px; color: rgba(255,255,255,0.75); }
+  .panel { position: absolute; left: 56px; width: 968px; top: 500px; height: 1090px; border-radius: 52px; background: #f4f7f3; box-shadow: 0 50px 100px rgba(0,0,0,0.35); overflow: hidden; }
+  .panel .head { position: absolute; left: 0; right: 0; top: 0; height: 128px; background: #fff; border-bottom: 2px solid #e3e8e5; display: flex; align-items: center; gap: 20px; padding: 0 34px; color: #0e1c17; z-index: 2; }
+  .panel .head img { width: 80px; height: 80px; border-radius: 50%; background: #dcf1e7; }
+  .panel .head .n { font-weight: 600; font-size: 38px; line-height: 1.1; }
+  .panel .head .s { font-weight: 500; font-size: 26px; color: #0b7a55; display: flex; align-items: center; gap: 8px; }
+  .panel .head .s::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #1fbf75; }
+  .msgs { position: absolute; left: 0; right: 0; top: 150px; padding: 0 30px; }
+  .row { position: absolute; left: 30px; right: 30px; display: flex; gap: 16px; align-items: flex-end; }
+  .row.b { flex-direction: row-reverse; }
+  .row img.av { width: 76px; height: 76px; border-radius: 50%; background: #dcf1e7; flex: none; }
+  .col { display: flex; flex-direction: column; max-width: 690px; }
+  .row.b .col { align-items: flex-end; }
+  .bub { padding: 22px 30px; border-radius: 40px; font-weight: 600; font-size: 44px; line-height: 1.28; color: #0e1c17; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border-bottom-left-radius: 12px; }
+  .row.b .bub { background: #0b7a55; color: #fff; border-bottom-left-radius: 40px; border-bottom-right-radius: 12px; }
+  .bn { margin-top: 10px; font-weight: 500; font-size: 31px; line-height: 1.32; color: #56685f; padding: 0 12px; }
+  .hl { background-image: linear-gradient(transparent 62%, rgba(242,167,27,0.55) 62%, rgba(242,167,27,0.55) 92%, transparent 92%); background-repeat: no-repeat; background-size: 0% 100%; }
+  .row.b .hl { background-image: linear-gradient(transparent 84%, #ffd27a 84%, #ffd27a 96%, transparent 96%); }
+  .typing { display: inline-flex; gap: 12px; padding: 30px 34px; border-radius: 40px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+  .row.b .typing { background: #0b7a55; }
+  .typing i { width: 20px; height: 20px; border-radius: 50%; background: #9aa69f; display: block; }
+  .row.b .typing i { background: rgba(255,255,255,0.8); }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 24px 50px; border-radius: 999px; background: #fff; color: #075a3f; font-weight: 600; font-size: 58px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); white-space: nowrap; }
+  .gold { color: #ffd27a; }
+  .wm { position: absolute; left: 44px; top: 70px; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 44px; }
+  .wm svg { width: 62px; height: 62px; }
+  .word { font-weight: 600; font-size: 168px; line-height: 1.05; letter-spacing: -0.02em; }
+  .word .hl { background-image: linear-gradient(transparent 80%, #f2a71b 80%, #f2a71b 93%, transparent 93%); }
+  .caret { display: inline-block; width: 10px; height: 150px; background: #ffd27a; margin-left: 8px; vertical-align: -14px; border-radius: 4px; }
+  .mean { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #f2a71b; color: #3d2600; font-weight: 600; font-size: 56px; }
+  .ex { position: absolute; left: 70px; right: 70px; border-radius: 44px; background: #fff; color: #0e1c17; padding: 40px 48px; box-shadow: 0 40px 80px rgba(0,0,0,0.3); }
+  .ex .q { font-family: var(--font-paper-serif), Georgia, serif; font-weight: 600; font-size: 54px; line-height: 1.3; }
+  .ex .b { margin-top: 16px; font-weight: 500; font-size: 36px; color: #56685f; }
+  .ex .l { font-weight: 600; font-size: 28px; color: #0b7a55; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<canvas id="bg" class="layer" width="1080" height="1920"></canvas>
+<div id="root" class="abs" style="inset:0"></div>
+<canvas id="fx" class="layer" width="1080" height="1920"></canvas>
+<div class="wm" id="wm"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M10.5 8.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6.2l-4.3 3.6v-3.6h-.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" fill="#0b7a55"/><path d="M11 14.5c1.25-2.2 2.5-2.2 3.75 0s2.5 2.2 3.75 0 2.5-2.2 3.75 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Fluvoc</div>
+<script type="module" src="clip.js"></script>
+</body>
+</html>

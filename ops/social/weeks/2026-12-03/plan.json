@@ -1,0 +1,141 @@
+[
+ {
+  "slot": "2026-12-03 09:00",
+  "type": "Reel",
+  "video": "explainer",
+  "file": "fluvoc-explainer-reel.mp4",
+  "caption": "ইংরেজি জানো, কিন্তু বলতে গেলে আটকে যাও? 🤔\nFluvoc দিয়ে প্রতিদিন একটু একটু করে শেখো: ৫০টি নতুন শব্দ, ১০টি দরকারি বাক্য, টেন্স, ইডিয়ম আর খেলায় খেলায় প্র্যাকটিস। একদম ফ্রি, ফোনেই চলে।\n👉 fluvoc.vercel.app\n#Fluvoc #LearnEnglish #ইংরেজিশিখি #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-03 20:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "break the ice"
+  },
+  "file": "2026-12-03-2000-idiom.png",
+  "caption": "আজকের বাগধারা: break the ice 🧊\nমানে: অস্বস্তি কাটিয়ে কথা শুরু করা।\nনতুন কারো সাথে আলাপ শুরু করতে তুমি কী বলো? কমেন্টে লেখো 👇\nপ্রতিদিন নতুন বাগধারা: fluvoc.vercel.app\n#Fluvoc #EnglishIdioms #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-04 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "word",
+   "find": "deadline"
+  },
+  "file": "2026-12-04-0900-word.png",
+  "caption": "আজকের শব্দ: deadline ⏰\nমানে: শেষ সময়সীমা\n\"The deadline for the release is Friday.\"\ndeadline দিয়ে নিজের একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-04 20:00",
+  "type": "Reel",
+  "clip": "standup",
+  "file": "fluvoc-standup.mp4",
+  "caption": "অফিসের ডেইলি স্ট্যান্ড-আপে ইংরেজিতে কী বলবে? 💬\nগতকাল কী করেছ, আজ কী করবে, কোথায় আটকে আছ: এই তিনটা বাক্যই যথেষ্ট।\nতোমার আজকের আপডেটটা ইংরেজিতে লিখে ফেলো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-05 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "mistake",
+   "find": "I am agree with you."
+  },
+  "file": "2026-12-05-0900-mistake.png",
+  "caption": "এই ভুলটা অনেকেই করে ❌ I am agree with you.\n✅ ঠিক: I agree with you.\nagree নিজেই ক্রিয়া, তাই এর আগে am লাগে না।\nতুমিও কি এভাবে বলতে? 😅\nfluvoc.vercel.app\n#Fluvoc #CommonMistakes #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-05 20:00",
+  "type": "Reel",
+  "clip": "blocker",
+  "file": "fluvoc-blocker.mp4",
+  "caption": "আজকের শব্দ: blocker 🔒\nমানে: কাজ আটকে দেওয়া বাধা।\n\"Do you have any blockers today?\"\nblocker দিয়ে একটা বাক্য লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-06 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "verb",
+   "find": "go"
+  },
+  "file": "2026-12-06-0900-verb.png",
+  "caption": "go → went → gone 👟\nতিনটা রূপ একসাথে ছন্দে বলো: go, went, gone।\n\"I have gone\" না \"I have went\", কোনটা ঠিক? কমেন্টে বলো 👇\nfluvoc.vercel.app\n#Fluvoc #IrregularVerbs #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-06 20:00",
+  "type": "Photo",
+  "card": {
+   "kind": "phrase",
+   "find": "I see your point, but I have a different idea."
+  },
+  "file": "2026-12-06-2000-phrase.png",
+  "caption": "মিটিংয়ে ভদ্রভাবে দ্বিমত করবে কীভাবে? 🤝\n\"I see your point, but I have a different idea.\"\nমানে: তোমার কথা বুঝতে পারছি, তবে আমার একটা ভিন্ন ভাবনা আছে।\nসেভ করে রাখো, পরের মিটিংয়ে কাজে লাগবে।\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-07 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "word",
+   "find": "feedback"
+  },
+  "file": "2026-12-07-0900-word.png",
+  "caption": "আজকের শব্দ: feedback 💬\nমানে: মতামত\n\"Thanks for the feedback, I'll fix it today.\"\nশেষ যে feedback পেয়েছ, সেটা ইংরেজিতে লেখো কমেন্টে 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-07 20:00",
+  "type": "Reel",
+  "clip": "meeting",
+  "file": "fluvoc-meeting.mp4",
+  "caption": "মিটিংয়ে সরাসরি \"না\" না বলে ভদ্রভাবে দ্বিমত 💬\n\"I see your point, but…\" আর \"Could we…?\" দিয়ে শুরু করো।\nএমন আর কোন বাক্য জানো? কমেন্টে শেয়ার করো 👇\nfluvoc.vercel.app\n#Fluvoc #OfficeEnglish #SpokenEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-08 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "tense",
+   "find": "present-perfect"
+  },
+  "file": "2026-12-08-0900-tense.png",
+  "caption": "Present perfect: have/has + past participle ✅\nকাজ শেষ, কিন্তু তার ফল এখনো আছে: \"I've already pushed the fix.\"\nএই টেন্সে তোমার আজকের একটা কাজের কথা লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #EnglishGrammar #Tense",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-08 20:00",
+  "type": "Photo",
+  "card": {
+   "kind": "idiom",
+   "find": "on the same page"
+  },
+  "file": "2026-12-08-2000-idiom.png",
+  "caption": "আজকের বাগধারা: on the same page 📖\nমানে: একই ধারণায় থাকা।\n\"Let's make sure we're all on the same page before we start.\"\nfluvoc.vercel.app\n#Fluvoc #EnglishIdioms #OfficeEnglish",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-09 09:00",
+  "type": "Photo",
+  "card": {
+   "kind": "mistake",
+   "find": "Let's discuss about the plan."
+  },
+  "file": "2026-12-09-0900-mistake.png",
+  "caption": "❌ Let's discuss about the plan.\n✅ Let's discuss the plan.\ndiscuss মানেই কোনো কিছু নিয়ে আলোচনা করা, তাই about লাগে না।\nআর কোন ভুলটা তুমি প্রায়ই দেখো? কমেন্টে বলো 👇\nfluvoc.vercel.app\n#Fluvoc #CommonMistakes #ইংরেজিশিখি",
+  "status": "approved"
+ },
+ {
+  "slot": "2026-12-09 20:00",
+  "type": "Reel",
+  "clip": "tradeoff",
+  "file": "fluvoc-tradeoff.mp4",
+  "caption": "আজকের শব্দ: trade-off 🪙\nমানে: আপস (একটা পেতে আরেকটা ছাড়া)\n\"It's a trade-off between speed and quality.\"\nতোমার কাজে সবচেয়ে বড় trade-off কোনটা? কমেন্টে লেখো 👇\nfluvoc.vercel.app\n#Fluvoc #WordOfTheDay #OfficeEnglish",
+  "status": "approved"
+ }
+]
