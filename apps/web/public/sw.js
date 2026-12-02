@@ -1,12 +1,81 @@
-/* Fluvo service worker: fast repeat loads and offline study (the word bank ships inside the app bundle). */
-const VERSION = "fluvo-v1";
+/*
+ * Fluvo service worker, offline first (Ripon, 2 Dec 2026: "even the network is slow, the app runs
+ * very smoothly"; every navigation within 100 ms). Pages are prebuilt, so the worker can keep
+ * them: on install it saves every main screen and every script and style they use, and from then
+ * on pages and page data are answered from the phone at once and refreshed in the background
+ * (stale while revalidate). Only the Talk API needs the network. A new version replaces the old
+ * caches when it activates; the refreshed pages show on the next open.
+ */
+const VERSION = "fluvo-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const OFFLINE_URL = "/offline";
-const PRECACHE = [OFFLINE_URL, "/today", "/learn", "/review", "/words", "/me", "/study/new", "/study/review", "/icons/icon-192.png", "/icons/icon.svg"];
+const SHELL = [
+  "/today",
+  "/learn",
+  "/practice",
+  "/talk",
+  "/me",
+  "/words",
+  "/learn/sentences",
+  "/learn/tenses",
+  "/learn/verbs",
+  "/learn/idioms",
+  "/learn/phrases",
+  "/learn/mistakes",
+  "/study/new",
+  "/study/review",
+  "/study/day",
+  "/study/quick",
+  "/study/hard",
+  "/study/word",
+  "/welcome",
+  OFFLINE_URL,
+];
+const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon.svg"];
+const ASSET = /\/_next\/static\/[^"'\\)\s]+/g;
+const DAY_PAGE = /\/learn\/\d{4}-\d{2}-\d{2}(?=["'])/g;
+
+/** A page's cache key: its path alone, since pages read their query on the phone. */
+const pageKey = (url) => new Request(url.origin + url.pathname);
+/** Page data for client navigation (React Server Components), kept apart from the page itself. */
+const isData = (request) => request.headers.get("RSC") === "1";
+const dataKey = (url) => new Request(url.href + (url.search ? "&" : "?") + "__sw=rsc");
+
+async function savePages(urls, pages, statics) {
+  const texts = await Promise.allSettled(
+    urls.map(async (u) => {
+      const res = await fetch(u, { credentials: "same-origin" });
+      if (!res.ok || res.redirected) return "";
+      await pages.put(u, res.clone());
+      return res.text();
+    }),
+  );
+  const html = texts.map((t) => (t.status === "fulfilled" ? t.value : "")).join("\n");
+  const assets = [...new Set(html.match(ASSET) || [])];
+  await Promise.allSettled(
+    assets.map(async (a) => {
+      if (await statics.match(a)) return;
+      const res = await fetch(a);
+      if (res.ok) await statics.put(a, res);
+    }),
+  );
+  return html;
+}
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    (async () => {
+      const pages = await caches.open(PAGES);
+      const statics = await caches.open(STATIC);
+      await Promise.allSettled(FILES.map((f) => statics.add(f)));
+      const html = await savePages(SHELL, pages, statics);
+      // Every day page Learn links to, so any earlier day opens offline too.
+      const days = [...new Set(html.match(DAY_PAGE) || [])];
+      await savePages(days, pages, statics);
+      await self.skipWaiting();
+    })(),
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -23,20 +92,64 @@ const isStatic = (url) =>
   /^\/(3d|covers|schools|icons|brands|figures|avatar)\//.test(url.pathname) ||
   url.hostname === "fonts.gstatic.com";
 
+/** Saves every script and style a page uses that the phone does not have yet. */
+async function saveAssetsOf(html) {
+  const statics = await caches.open(STATIC);
+  const assets = [...new Set(html.match(ASSET) || [])];
+  await Promise.allSettled(
+    assets.map(async (a) => {
+      if (await statics.match(a)) return;
+      const res = await fetch(a);
+      if (res.ok) await statics.put(a, res);
+    }),
+  );
+}
+
+/**
+ * Answers from the phone when it can and refreshes the copy in the background. A refreshed page
+ * also brings its scripts and styles, so a page saved after a new release still opens offline.
+ */
+async function staleWhileRevalidate(event, request, key, isPage) {
+  const cache = await caches.open(PAGES);
+  const cached = await cache.match(key);
+  const network = fetch(request).then((res) => {
+    if (res.ok && res.type === "basic" && !res.redirected) {
+      const copy = res.clone();
+      event.waitUntil(cache.put(key, copy));
+      if (isPage) event.waitUntil(res.clone().text().then(saveAssetsOf).catch(() => undefined));
+    }
+    return res;
+  });
+  if (cached) {
+    event.waitUntil(network.catch(() => undefined));
+    return cached;
+  }
+  try {
+    return await network;
+  } catch (err) {
+    if (isPage) return (await caches.match(OFFLINE_URL)) || Response.error();
+    throw err;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin && url.hostname !== "fonts.gstatic.com") return;
+  if (url.pathname.startsWith("/api/") || url.pathname === "/sw.js") return;
 
-  // Immutable assets: cache first.
+  // Hashed files never change: the phone's copy first.
   if (isStatic(url)) {
     event.respondWith(
       caches.match(request).then(
         (hit) =>
           hit ||
           fetch(request).then((res) => {
-            if (res.ok) caches.open(STATIC).then((c) => c.put(request, res.clone()));
+            if (res.ok) {
+              const copy = res.clone();
+              event.waitUntil(caches.open(STATIC).then((c) => c.put(request, copy)));
+            }
             return res;
           }),
       ),
@@ -44,19 +157,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Pages: network first, fall back to the last copy, then to the offline screen.
+  if (isData(request)) {
+    event.respondWith(staleWhileRevalidate(event, request, dataKey(url), false));
+    return;
+  }
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(PAGES).then((c) => c.put(request, copy));
-          }
-          return res;
-        })
-        .catch(async () => (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true })) || (await caches.match(OFFLINE_URL))),
-    );
+    event.respondWith(staleWhileRevalidate(event, request, pageKey(url), true));
   }
 });
 
