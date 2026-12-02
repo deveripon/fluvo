@@ -1,8 +1,6 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
-import { Emoji3D } from "@/components/media/emoji-3d";
-import { ForwardLink } from "@/components/shared/nav-link";
+import { CalendarButton } from "@/features/vocab/learn/day-calendar";
 import { Section } from "@/components/shared/section";
 import { EmptyState } from "@/components/shared/empty-state";
 import { usePrefs } from "@/components/providers/prefs-provider";
@@ -34,9 +32,12 @@ export function TodayView() {
   return (
     <div className="pb-6">
       <header className="pt-3 pb-5 sm:pt-6">
-        <h1 className="display-tight text-[1.75rem] leading-tight font-semibold sm:text-[2rem]" suppressHydrationWarning>
-          {name ? `${greeting}, ${name}` : greeting}
-        </h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="display-tight text-[1.75rem] leading-tight font-semibold sm:text-[2rem]" suppressHydrationWarning>
+            {name ? `${greeting}, ${name}` : greeting}
+          </h1>
+          <CalendarButton className="mt-0.5" />
+        </div>
         <p className="num mt-1 text-[15px] text-muted-foreground" suppressHydrationWarning>
           {fill(c.subtitle, { w: fmt.num(day?.words.length ?? 0), s: fmt.num(day?.sentences.length ?? 0), m: sessionLabel(d.sessions.morning, locale), e: sessionLabel(d.sessions.evening, locale) })}
         </p>
@@ -56,11 +57,6 @@ export function TodayView() {
             <NewTodayCard latest={d.latest} today={d.today} />
           </div>
         )}
-        <ForwardLink href="/learn#days" className="pressable flex min-h-12 items-center gap-3 rounded-2xl px-4 text-[14.5px] font-medium text-muted-foreground ring-1 ring-border hover:bg-muted/50">
-          <Emoji3D name="calendar" size={28} />
-          <span className="min-w-0 flex-1 truncate">{c.earlierDays}</span>
-          <ChevronRight className="size-4 shrink-0 opacity-60" aria-hidden />
-        </ForwardLink>
         <div className="rise-in" style={{ "--i": 3 } as React.CSSProperties}>
           <ReviewCard d={d} />
         </div>

@@ -2,13 +2,15 @@
 
 /*
  * What and why: a month calendar of the learning days, so a date can be picked and practised
- * (Ripon, 2 Dec 2026: "a calendar system to pick a date to practice of that day"). Each date with
- * words shows how much of it is learned and whether anything was practised on it; picking one
- * opens a small panel with that day's numbers and its practice buttons.
+ * (Ripon, 2 Dec 2026: "a calendar system to pick a date to practice of that day"). It lives behind
+ * a calendar icon and opens in a sheet, never as a full-width block on the page (Ripon, same day).
+ * Each date with words shows how much of it is learned and whether anything was practised on it;
+ * picking one shows that day's numbers and its practice buttons.
  */
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
 import { Button } from "@/components/ui/button";
 import { ForwardLink } from "@/components/shared/nav-link";
 import { Meter } from "@/components/shared/progress-ring";
@@ -46,7 +48,8 @@ function monthGrid(month: string): (string | null)[] {
 const FIRST_MONTH = DAYS.length ? monthOf(DAYS[0].id) : "";
 const LAST_DAY = DAYS.length ? DAYS[DAYS.length - 1].id : "";
 
-export function DayCalendar() {
+/** The month grid and the picked day's panel; shown inside the calendar sheet. */
+export function DayCalendar({ className }: { className?: string }) {
   const c = useCopy(learnCopy);
   const fmt = useFormat();
   const { locale } = usePrefs();
@@ -70,7 +73,7 @@ export function DayCalendar() {
   const past = Boolean(today && day < today);
 
   return (
-    <div className="rounded-3xl bg-card p-4 ring-1 ring-border">
+    <div className={className}>
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" size="icon" aria-label={c.prevMonth} disabled={month <= FIRST_MONTH} onClick={() => setMonth((m) => shiftMonth(m, -1))}>
           <ChevronLeft className="size-5" aria-hidden />
@@ -160,5 +163,26 @@ export function DayCalendar() {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The calendar icon. A tap opens the calendar in a sheet (a bottom drawer on phones); following
+ * any of its links closes the sheet first, so it never stays open over the next page.
+ */
+export function CalendarButton({ className }: { className?: string }) {
+  const c = useCopy(learnCopy);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" size="icon-xl" className={cn("shrink-0 rounded-full", className)} aria-label={c.calendar} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <CalendarDays className="size-5" aria-hidden />
+      </Button>
+      <ResponsiveSheet open={open} onOpenChange={setOpen} title={c.calendar} description={c.calendarSub}>
+        <div onClickCapture={(e) => (e.target as Element | null)?.closest?.("a") && setOpen(false)}>
+          <DayCalendar />
+        </div>
+      </ResponsiveSheet>
+    </>
   );
 }
