@@ -37,6 +37,7 @@ const ALIASES = {
   "server-only": shim("empty.ts"),
   "@/lib/avatar": shim("avatar.ts"),
   "@/lib/save-file": shim("save-file.ts"),
+  "@/lib/analytics": shim("analytics.ts"),
 };
 // Modules swapped wherever they are imported from (relative or aliased).
 const SWAPS = [

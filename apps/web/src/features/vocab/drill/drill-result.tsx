@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, ChevronRight } from "lucide-react";
 import { FocusFrame } from "@/components/app/focus-frame";
@@ -14,6 +15,7 @@ import { ShareButton } from "@/features/vocab/share/share-button";
 import { useFormat } from "@/components/providers/prefs-provider";
 import { useCopy } from "@/i18n/use-copy";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 import type { DrillKind } from "./kinds";
 import type { Question } from "./questions";
 import type { Resolved } from "./drill-screen";
@@ -29,6 +31,14 @@ export function DrillResult({ kind, questions, results, bestCombo, seconds, clos
   const ratio = questions.length ? right / questions.length : 0;
   const art = ratio >= 0.8 ? "trophy" : ratio >= 0.5 ? "flexed-biceps" : "seedling";
   const headline = ratio >= 0.8 ? c.doneGreat : ratio >= 0.5 ? c.doneGood : c.doneKeep;
+
+  // One count per finished round; the ref keeps a re-render (or strict mode's second run) from adding another.
+  const counted = useRef(false);
+  useEffect(() => {
+    if (counted.current) return;
+    counted.current = true;
+    track({ event: "practice_done", props: { kind, questions: questions.length, right, seconds: Math.round(seconds) } });
+  }, [kind, questions.length, right, seconds]);
 
   // Anything not right on the first try, once per item.
   const review = [...new Map(questions.map((q, i) => [q, results[i]] as const).filter(([, r]) => !r || r.outcome !== "correct" || r.assisted).map(([q, r]) => [q.itemId, { q, wrong: !r || r.outcome === "wrong" }])).values()];

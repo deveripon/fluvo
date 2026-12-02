@@ -20,6 +20,7 @@ import { useCopy } from "@/i18n/use-copy";
 import { dayKey } from "@/lib/day";
 import type { Idiom, IrregularVerb, Mistake, Phrase, PhraseSet } from "@/lib/grammar";
 import { haptic } from "@/lib/haptics";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { SentenceRef, WordRef } from "@/lib/vocab";
 import { profileCopy } from "@/features/vocab/profile/copy";
@@ -134,6 +135,7 @@ export function ShareButton({ what, look = "icon", className, label }: { what: S
   };
 
   const save = (m: Made) => {
+    track({ event: "share_card", props: { kind: what.kind, size: m.size, how: "save" } });
     const a = document.createElement("a");
     a.href = m.url;
     a.download = m.name;
@@ -149,6 +151,7 @@ export function ShareButton({ what, look = "icon", className, label }: { what: S
     if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: "Fluvoc", text: made.text });
+        track({ event: "share_card", props: { kind: what.kind, size: made.size, how: "share" } });
       } catch (e) {
         // Closing the phone's share sheet is not an error; anything else falls back to saving.
         if ((e as DOMException)?.name !== "AbortError") {

@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts", "motion"],
   },
+  // Usage counts go to PostHog's US region through the app's own address (lib/analytics.ts), so
+  // the browser makes no third-party request and the service worker, which skips /api/, never
+  // caches them. The client posts without a trailing slash; PostHog's batch endpoint takes one.
+  async rewrites() {
+    return [{ source: "/api/ingest/batch", destination: "https://us.i.posthog.com/batch/" }];
+  },
   async headers() {
     return [
       {

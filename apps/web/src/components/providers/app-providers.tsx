@@ -9,6 +9,7 @@ import { ServiceWorker } from "./service-worker";
 import { NetworkBanner } from "./network-banner";
 import { StoreHydrator } from "@/stores/hydrate";
 import { WebVitals } from "./web-vitals";
+import { Analytics } from "./analytics";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -23,6 +24,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
           <ServiceWorker />
           <StoreHydrator />
           <WebVitals />
+          <Analytics />
         </TooltipProvider>
         </MotionConfig>
       </PrefsProvider>

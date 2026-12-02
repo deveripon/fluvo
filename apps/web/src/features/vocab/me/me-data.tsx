@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { Download, RotateCcw, Upload } from "lucide-react";
 import { ListGroup, ListRow } from "@/components/shared/list";
+import { Switch } from "@/components/ui/switch";
+import { ANALYTICS_AVAILABLE, isAnalyticsOff, setAnalyticsOff, subscribeAnalyticsOff } from "@/lib/analytics";
 import { usePrefs } from "@/components/providers/prefs-provider";
 import {
   AlertDialog,
@@ -34,6 +36,8 @@ export function MeData() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Restorable | null>(null);
   const [resetOpen, setResetOpen] = useState(false);
+  // The server cannot see the choice, so it renders the switch on; the browser corrects it at once.
+  const counting = !useSyncExternalStore(subscribeAnalyticsOff, isAnalyticsOff, () => false);
 
   async function backup() {
     const s = useVocab.getState();
@@ -53,6 +57,7 @@ export function MeData() {
       <ListGroup title={c.data}>
         <ListRow title={c.backup} subtitle={c.backupSub} onClick={() => void backup()} trailing={<Download className="size-4" aria-hidden />} />
         <ListRow title={c.restore} subtitle={c.restoreSub} onClick={() => fileRef.current?.click()} trailing={<Upload className="size-4" aria-hidden />} />
+        {ANALYTICS_AVAILABLE && <ListRow title={c.usage} subtitle={c.usageSub} trailing={<Switch checked={counting} onCheckedChange={(on) => setAnalyticsOff(!on)} aria-label={c.usage} />} />}
         <ListRow title={c.reset} subtitle={c.resetSub} destructive onClick={() => setResetOpen(true)} trailing={<RotateCcw className="size-4 text-destructive" aria-hidden />} />
       </ListGroup>
       <input

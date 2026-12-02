@@ -13,6 +13,7 @@ import { useFormat } from "@/components/providers/prefs-provider";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { haptic } from "@/lib/haptics";
+import { track } from "@/lib/analytics";
 import { speak } from "@/lib/vocab";
 import { previewInterval, useVocab } from "@/stores/vocab-store";
 import { cn } from "@/lib/utils";
@@ -284,13 +285,20 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   // handlers read the latest functions through a ref, so a re-render never counts as leaving.
   const leaveRef = useRef(() => {});
   const countSeenRef = useRef(countSeen);
+  // Cards already counted for usage, so leaving twice (hidden, then closed) adds only the new ones.
+  const countedCards = useRef(0);
   useEffect(() => {
     countSeenRef.current = countSeen;
     leaveRef.current = () => {
       countSeen();
       persistNow();
+      const n = Object.keys(gradedRef.current).length;
+      if (n > countedCards.current) {
+        track({ event: "study_progress", props: { mode, cards: n - countedCards.current } });
+        countedCards.current = n;
+      }
     };
-  }, [countSeen, persistNow]);
+  }, [countSeen, persistNow, mode]);
   useEffect(() => {
     if (!ready) return;
     const leave = () => leaveRef.current();

@@ -86,6 +86,8 @@ export const meCopy = defineCopy({
   resetCta: { bn: "মুছে ফেলো", en: "Reset" },
   resetDone: { bn: "অগ্রগতি মুছে ফেলা হয়েছে", en: "Progress reset" },
   cancel: { bn: "বাতিল", en: "Cancel" },
+  usage: { bn: "ব্যবহারের হিসাব পাঠাও", en: "Share usage counts" },
+  usageSub: { bn: "নাম ছাড়া গোনা হয় কোন পাতা খোলা হলো আর কোন অনুশীলন শেষ হলো, যাতে অ্যাপটা আরও ভালো করা যায়। তোমার নাম, প্রোফাইল আর শেখা শব্দের তালিকা কখনো যায় না।", en: "Counts, without your name, which pages open and which practice you finish, so the app can get better. Your name, profile and saved words are never sent." },
 
   footer: { bn: "তোমার প্রোফাইল আর অগ্রগতি শুধু এই ফোনেই সংরক্ষিত থাকে। মাঝে মাঝে ব্যাকআপ নিয়ে রাখো।", en: "Your profile and progress are saved on this device only. Back them up now and then." },
 });
