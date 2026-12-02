@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 import { haptic } from "@/lib/haptics";
 
@@ -10,11 +8,20 @@ export interface SegmentOption<T extends string> {
   label: React.ReactNode;
 }
 
-/** iOS-style segmented control; the thumb glides between options. */
+/**
+ * iOS-style segmented control; the thumb glides between options. The options share the width
+ * equally, so the thumb is one element moved by its index with a CSS transform. A layout animation
+ * measured the whole page on every render of the screen (2 Dec 2026).
+ */
 export function Segmented<T extends string>({ options, value, onChange, className, size = "md", ariaLabel }: { options: SegmentOption<T>[]; value: T; onChange: (value: T) => void; className?: string; size?: "sm" | "md"; ariaLabel?: string }) {
-  const id = useId();
+  const at = options.findIndex((o) => o.value === value);
   return (
     <div role="tablist" aria-label={ariaLabel} className={cn("relative flex rounded-xl bg-muted p-1", className)} data-chrome>
+      <span
+        aria-hidden
+        className={cn("pointer-events-none absolute inset-y-1 left-1 rounded-lg bg-background shadow-sm ring-1 ring-black/5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:bg-card", at < 0 && "hidden")}
+        style={{ width: `calc((100% - 0.5rem) / ${options.length})`, transform: `translateX(${Math.max(0, at) * 100}%)` }}
+      />
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -33,7 +40,6 @@ export function Segmented<T extends string>({ options, value, onChange, classNam
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {active && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-lg bg-background shadow-sm ring-1 ring-black/5 dark:bg-card" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
             <span className="relative">{o.label}</span>
           </button>
         );

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useBi } from "@/i18n/use-copy";
@@ -77,9 +76,19 @@ function Rail({ root, nav, surfaceLabel, railFooter, onNavigate }: Pick<AppShell
   );
 }
 
+/**
+ * The phone's bottom tabs. The pill is one element slid by the tab's index with a CSS transform; a
+ * layout animation measured the whole page on every render of every screen. A tap moves the pill
+ * straight away, before the next screen has rendered, so a tap always answers within a frame
+ * (Ripon, 2 Dec 2026: taps felt stuck on a slow phone). It is moved on the element itself, not
+ * through state, so the tap adds no render ahead of the navigation; the render that follows sets
+ * the same position.
+ */
 function TabBar({ tabs, root, renderTabIcon }: { tabs: NavItem[]; root: string; renderTabIcon?: AppShellProps["renderTabIcon"] }) {
   const pathname = usePathname();
   const bi = useBi();
+  const pill = useRef<HTMLDivElement>(null);
+  const at = tabs.findIndex((t) => active(pathname, t, root));
   return (
     <nav
       aria-label="Tabs"
@@ -87,27 +96,43 @@ function TabBar({ tabs, root, renderTabIcon }: { tabs: NavItem[]; root: string; 
       style={{ viewTransitionName: "app-tabbar" }}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background pb-safe lg:hidden"
     >
-      <ul className="mx-auto flex h-[var(--tabbar-h)] max-w-xl items-stretch">
-        {tabs.map((item) => {
-          const on = active(pathname, item, root);
-          const Icon = item.icon;
-          return (
-            <li key={item.href} className="flex-1">
-              <TabLink
-                href={item.href}
-                aria-current={on ? "page" : undefined}
-                className={cn("relative flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors", on ? "text-brand-ink" : "text-muted-foreground")}
-              >
-                <span className="relative grid h-8 w-14 place-items-center">
-                  {on && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-brand-soft" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
-                  <span className="relative">{renderTabIcon?.(item, on) ?? <Icon className={cn("size-[22px]", on && "text-primary")} strokeWidth={on ? 2.3 : 1.9} aria-hidden />}</span>
-                </span>
-                <span className={cn(on && "font-semibold")}>{bi(item.label)}</span>
-              </TabLink>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="relative mx-auto max-w-xl">
+        <div
+          ref={pill}
+          aria-hidden
+          className={cn("pointer-events-none absolute inset-y-0 left-0 flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none", at < 0 && "hidden")}
+          style={{ width: `${100 / tabs.length}%`, transform: `translateX(${Math.max(0, at) * 100}%)` }}
+        >
+          <span className="h-8 w-14 rounded-full bg-brand-soft" />
+          {/* An invisible copy of the label keeps the pill level with the icons above the labels. */}
+          <span className="invisible">{bi(tabs[Math.max(0, at)]?.label ?? tabs[0].label)}</span>
+        </div>
+        <ul className="flex h-[var(--tabbar-h)] items-stretch">
+          {tabs.map((item, i) => {
+            const on = i === at;
+            const Icon = item.icon;
+            return (
+              <li key={item.href} className="flex-1">
+                <TabLink
+                  href={item.href}
+                  aria-current={on ? "page" : undefined}
+                  onClick={() => {
+                    if (!pill.current) return;
+                    pill.current.classList.remove("hidden");
+                    pill.current.style.transform = `translateX(${i * 100}%)`;
+                  }}
+                  className={cn("relative flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors", on ? "text-brand-ink" : "text-muted-foreground")}
+                >
+                  <span className="relative grid h-8 w-14 place-items-center">
+                    <span className="relative">{renderTabIcon?.(item, on) ?? <Icon className={cn("size-[22px]", on && "text-primary")} strokeWidth={on ? 2.3 : 1.9} aria-hidden />}</span>
+                  </span>
+                  <span className={cn(on && "font-semibold")}>{bi(item.label)}</span>
+                </TabLink>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

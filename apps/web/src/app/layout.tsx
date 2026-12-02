@@ -15,11 +15,16 @@ const anek = Anek_Bangla({
   display: "swap",
 });
 
-/** Reading face for question papers and explanations: the printed-paper feel of a board question. */
+/**
+ * Reading face for idioms, phrases and examples: the printed-paper feel of a board question. Not
+ * preloaded: it is about 190 KB and only a few screens use it, so the browser fetches it when one
+ * of them shows text in it (2 Dec 2026).
+ */
 const paper = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
   variable: "--font-paper-serif",
   display: "swap",
+  preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
