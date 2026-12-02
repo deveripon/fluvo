@@ -90,6 +90,7 @@ export const grammarCopy = defineCopy({
   phrasesSub: { bn: "মিটিং, কল, ইমেইল আর ইন্টারভিউয়ে সরাসরি বলা যায় এমন বাক্য", en: "Ready-made lines for meetings, calls, emails and interviews" },
   allSituations: { bn: "সব", en: "All" },
   phrasesTalk: { bn: "এগুলো দিয়ে কথা বলো", en: "Practise these in Talk" },
+  phrasesSay: { bn: "জোরে বলে অনুশীলন করো", en: "Practise speaking aloud" },
 
   mistakesTitle: { bn: "সাধারণ ভুল", en: "Common mistakes" },
   mistakesSub: { bn: "বাংলাভাষীরা প্রায়ই যে ভুলগুলো করে, সঠিক রূপ আর কারণসহ", en: "Mistakes Bangla speakers often make, with the fix and why" },

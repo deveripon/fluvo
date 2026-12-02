@@ -65,6 +65,7 @@ export const todayCopy = defineCopy({
   speakItSub: { bn: "জোরে বলো, ফোন শুনবে", en: "Say it, the phone listens" },
   tutor: { bn: "টিউটরের সাথে কথা", en: "Talk to the tutor" },
   tutorSub: { bn: "আজকের শব্দ দিয়ে আলাপ", en: "Chat with today's words" },
+  tutorSoon: { bn: "শিগগিরই আসছে", en: "Coming soon" },
   quick: { bn: "দ্রুত অনুশীলন", en: "Quick practice" },
   quickSub: { bn: "১০টি মিশ্র শব্দ", en: "10 mixed words" },
   hard: { bn: "কঠিন শব্দ", en: "Hard words" },

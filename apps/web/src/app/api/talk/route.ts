@@ -1,3 +1,4 @@
+import { TALK_OPEN } from "@/features/vocab/talk/availability";
 import { BANGLA_PREFIX, BETTER_PREFIX, isTalkRole, TALK_LIMITS, type TalkRole, type TalkTurn } from "@/features/vocab/talk/roles";
 
 /**
@@ -191,6 +192,8 @@ function textStream(upstream: ReadableStream<Uint8Array>): ReadableStream<Uint8A
 }
 
 export async function POST(req: Request) {
+  // Not open yet (free release): refuse before reading the key, so no reply is ever paid for.
+  if (!TALK_OPEN) return json(503, "coming_soon", "Talk is coming soon.");
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return json(503, "not_configured", "The talk partner is not set up yet: add ANTHROPIC_API_KEY in Vercel → Settings → Environment Variables, then redeploy.");
 

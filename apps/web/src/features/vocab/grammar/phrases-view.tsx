@@ -1,5 +1,6 @@
 "use client";
 
+import { TALK_OPEN } from "@/features/vocab/talk/availability";
 import { useState } from "react";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { PageHeader } from "@/components/shared/page-header";
@@ -30,7 +31,7 @@ export function PhrasesView() {
         <PhraseBlock key={p.id} set={p} />
       ))}
       <div className="mt-2 pb-8">
-        <GameLink href="/talk" emoji="speaking-head" title={c.phrasesTalk} sub={c.sayItSub} />
+        {TALK_OPEN ? <GameLink href="/talk" emoji="speaking-head" title={c.phrasesTalk} sub={c.sayItSub} /> : <GameLink href="/drill/speak?from=learned" emoji="speaking-head" title={c.phrasesSay} sub={c.sayItSub} />}
       </div>
     </>
   );

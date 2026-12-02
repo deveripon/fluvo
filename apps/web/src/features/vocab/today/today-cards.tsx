@@ -17,6 +17,7 @@ import { dayById, dayLabel, speak, speakableWord, type WordRef } from "@/lib/voc
 import { hourLabel, sessionLabel } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 import { useVocab } from "@/stores/vocab-store";
+import { TALK_OPEN } from "@/features/vocab/talk/availability";
 import { buildCoach } from "./coach";
 import { todayCopy } from "./copy";
 import type { TodayData } from "./use-today";
@@ -308,7 +309,7 @@ const JUMP: { href: (day?: string) => string; art: string; title: keyof typeof t
   { href: () => "/drill/mix?from=learned", art: "high-voltage", title: "quiz", sub: "quizSub" },
   { href: (day) => `/drill/blank?from=day${day ? `&day=${day}` : ""}`, art: "puzzle-piece", title: "blank", sub: "blankSub" },
   { href: (day) => `/drill/speak?from=day${day ? `&day=${day}` : ""}`, art: "speaking-head", title: "speakIt", sub: "speakItSub" },
-  { href: () => "/talk", art: "robot", title: "tutor", sub: "tutorSub" },
+  { href: () => "/talk", art: "robot", title: "tutor", sub: TALK_OPEN ? "tutorSub" : "tutorSoon" },
 ];
 
 /** Two-column tiles into the drills, one 3D picture each. */

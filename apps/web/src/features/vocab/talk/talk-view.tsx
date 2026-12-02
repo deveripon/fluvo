@@ -7,6 +7,8 @@ import { LogoMark } from "@/components/brand/logo";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { UserAvatar } from "@/components/media/user-avatar";
 import { PageHeader } from "@/components/shared/page-header";
+import { Pill } from "@/components/shared/pill";
+import { ForwardLink } from "@/components/shared/nav-link";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { usePrefs } from "@/components/providers/prefs-provider";
@@ -22,6 +24,7 @@ import { talkCopy } from "./copy";
 import { greetingFor, parseReply, ROLE_PHRASES, TALK_LIMITS, TALK_ROLES, type TalkRequest, type TalkRole } from "./roles";
 import { talkActions, usedToday, useTalkStore, type TalkMessage } from "./talk-store";
 import { useRecognizer, useSpeaker } from "./use-speech";
+import { TALK_OPEN } from "./availability";
 
 type Copy = ResolvedCopy<typeof talkCopy>;
 
@@ -38,7 +41,15 @@ const greetingOf = (role: TalkRole, name?: string): TalkMessage => ({ id: `greet
 
 type Failure = { kind: "setup" } | { kind: "error"; message: string };
 
-/** Talk: a spoken-English partner with role-play scenarios, voice in and out, and gentle corrections. */
+/** True until Talk opens: the screen shows everything but sends nothing. */
+const readOnly = !TALK_OPEN;
+
+/**
+ * Talk: a spoken-English partner with role-play scenarios, voice in and out, and gentle corrections.
+ * While Talk is not open (availability.ts) the screen is read only: the scenarios, their opening
+ * lines and the useful phrases can be browsed and heard, and a "coming soon" note takes the place
+ * of the mic and the message box (Ripon, 2 Dec 2026).
+ */
 export function TalkView() {
   const c = useCopy(talkCopy);
   const { fmt } = usePrefs();
@@ -76,7 +87,7 @@ export function TalkView() {
   const send = useCallback(
     async (raw: string, history: TalkMessage[] = messages) => {
       const text = raw.trim().slice(0, TALK_LIMITS.chars);
-      if (!text || abort.current) return;
+      if (readOnly || !text || abort.current) return;
       speaker.stop();
       setFailure(null);
       setDraft("");
@@ -197,7 +208,9 @@ export function TalkView() {
         title={c.title}
         subtitle={c.subtitle}
         actions={
-          stored?.length ? (
+          readOnly ? (
+            <Pill tone="marigold">{c.comingSoon}</Pill>
+          ) : stored?.length ? (
             <Button variant="ghost" size="sm" onClick={newConversation}>
               <RotateCcw aria-hidden />
               {c.newChat}
@@ -206,7 +219,9 @@ export function TalkView() {
         }
       />
 
-      <section aria-label={c.pickRole}>
+      {readOnly && <ComingSoon c={c} />}
+
+      <section aria-label={c.pickRole} className={readOnly ? "mt-5" : undefined}>
         <h2 className="mb-2 text-[13px] font-medium text-muted-foreground">{c.pickRole}</h2>
         <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="radiogroup" aria-label={c.pickRole}>
           {TALK_ROLES.map((r) => {
@@ -232,6 +247,7 @@ export function TalkView() {
         </div>
       </section>
 
+      {!readOnly && (
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[13px]">
         <div className="flex items-center gap-4">
           <label className="flex items-center gap-2">
@@ -248,6 +264,7 @@ export function TalkView() {
         </div>
         <span className="num text-[12px] text-muted-foreground">{fill(c.used, { n: fmt.num(used) })}</span>
       </div>
+      )}
 
       {failure?.kind === "setup" && <SetupCard c={c} />}
 
@@ -256,9 +273,9 @@ export function TalkView() {
           <Bubble key={m.id} m={m} c={c} seed={seed} hint={saved.hint} speaking={speaker.speakingId === m.id} onSpeak={() => (speaker.speakingId === m.id ? speaker.stop() : speaker.speak(m.id, parseReply(m.text).say, rate))} onSpeakBetter={(t) => speaker.speak(`${m.id}-b`, t, rate)} canSpeak={speaker.supported} />
         ))}
 
-        {!stored?.length && phrases.length > 0 && <PhraseHelp phrases={phrases} c={c} rate={rate} onUse={(t) => setDraft(t)} />}
+        {!stored?.length && phrases.length > 0 && <PhraseHelp phrases={phrases} c={c} rate={rate} onUse={(t) => (readOnly ? speakPhrase(t, rate) : setDraft(t))} />}
 
-        {!stored?.length && today.chips.length > 0 && (
+        {!readOnly && !stored?.length && today.chips.length > 0 && (
           <div className="rounded-2xl bg-muted/60 p-3">
             <p className="mb-2 text-[13px] text-muted-foreground">{c.todayWords}</p>
             <div className="flex flex-wrap gap-1.5">
@@ -291,6 +308,7 @@ export function TalkView() {
         <div ref={endRef} />
       </div>
 
+      {!readOnly && (
       <div className="sticky bottom-[calc(var(--tabbar-h)+var(--safe-bottom)+0.5rem)] z-10 mt-4 rounded-3xl bg-background/95 pt-2 pb-1 backdrop-blur lg:bottom-4">
         <div className="flex flex-col items-center gap-2">
           {mic.supported ? (
@@ -375,7 +393,24 @@ export function TalkView() {
         </form>
         <p className="mt-2 px-1 text-[12px] text-muted-foreground">{c.privacy}</p>
       </div>
+      )}
     </>
+  );
+}
+
+/** Takes the place of the mic and the message box while Talk is not open yet. */
+function ComingSoon({ c }: { c: Copy }) {
+  return (
+    <section className="flex items-start gap-4 rounded-3xl bg-marigold-soft p-5 text-marigold-ink" aria-label={c.soonTitle}>
+      <LiveEmoji name="speaking-head" size={52} />
+      <div className="min-w-0">
+        <h2 className="font-semibold">{c.soonTitle}</h2>
+        <p className="mt-1 text-[14px] leading-relaxed">{c.soonBody}</p>
+        <Button asChild size="lg" variant="outline" className="mt-3 h-10 rounded-xl bg-card">
+          <ForwardLink href="/drill/speak?from=learned">{c.soonAction}</ForwardLink>
+        </Button>
+      </div>
+    </section>
   );
 }
 
@@ -428,7 +463,7 @@ function PhraseHelp({ phrases, c, rate, onUse }: { phrases: { en: string; bn: st
   const list = open ? phrases : phrases.slice(0, 3);
   return (
     <div className="rounded-2xl bg-lagoon-soft p-3 text-lagoon-ink">
-      <p className="mb-2 text-[13px] font-medium">{c.phrasesTitle}</p>
+      <p className="mb-2 text-[13px] font-medium">{readOnly ? c.phrasesTitleSoon : c.phrasesTitle}</p>
       <ul className="space-y-1.5">
         {list.map((p) => (
           <li key={p.en} className="flex items-center gap-1.5 rounded-xl bg-card/80 py-1 pr-1 pl-3 text-foreground ring-1 ring-lagoon/15">
