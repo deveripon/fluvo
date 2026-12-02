@@ -1,5 +1,5 @@
 /*
- * What and why: the drawing kit behind Fluvo's share cards (Ripon, 2 Dec 2026: share profile,
+ * What and why: the drawing kit behind Fluvoc's share cards (Ripon, 2 Dec 2026: share profile,
  * progress and flashcards as a high-quality PNG photo card). Cards are drawn on a canvas in the
  * browser, so they work offline, use the app's own fonts (Bangla shaped correctly by the
  * browser) and the same 3D pictures, and come out pixel-sharp at 1080 × 1350.
@@ -9,7 +9,7 @@
 export const CARD_W = 1080;
 export const CARD_H = 1350;
 
-/** Fluvo's light palette, from globals.css. */
+/** Fluvoc's light palette, from globals.css. */
 export const INK = {
   brand: "#0b7a55",
   brandInk: "#075a3f",
@@ -169,7 +169,7 @@ export function bar(ctx: CanvasRenderingContext2D, x: number, y: number, w: numb
   }
 }
 
-/** Fluvo's mark (the speech bubble with a sound wave, as in the app), `size` pixels wide. */
+/** Fluvoc's mark (the speech bubble with a sound wave, as in the app), `size` pixels wide. */
 export function logo(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
   const k = size / 32;
   ctx.save();

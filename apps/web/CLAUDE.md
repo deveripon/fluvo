@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Fluvo
+# Fluvoc
 
 Goal: one all-in-one app for Ripon to learn English and speak it fluently: daily words and sentences, idioms, irregular verbs, tenses and grammar, interactive practice, and spoken conversation.
 

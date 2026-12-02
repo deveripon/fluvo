@@ -74,7 +74,7 @@ export const meCopy = defineCopy({
   backupDone: { bn: "ব্যাকআপ ফাইল সংরক্ষিত", en: "Backup saved" },
   restore: { bn: "ব্যাকআপ থেকে ফেরাও", en: "Restore from backup" },
   restoreSub: { bn: "আগের ব্যাকআপ ফাইলটি বেছে নাও", en: "Pick a backup file you saved" },
-  restoreBad: { bn: "এটি Fluvo-র ব্যাকআপ ফাইল নয়", en: "This is not a Fluvo backup file" },
+  restoreBad: { bn: "এটি Fluvoc-র ব্যাকআপ ফাইল নয়", en: "This is not a Fluvoc backup file" },
   restoreTitle: { bn: "ব্যাকআপ থেকে ফেরাবে?", en: "Restore this backup?" },
   restoreBody: { bn: "এই ফোনের বর্তমান অগ্রগতি মুছে ব্যাকআপের {n}টি কার্ড ও {d} দিনের হিসাব বসবে।", en: "Progress on this phone is replaced with the backup: {n} cards and {d} days of practice." },
   restoreCta: { bn: "ফেরাও", en: "Restore" },

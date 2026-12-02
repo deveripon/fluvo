@@ -65,7 +65,7 @@ export function profileCard(b: BuildCtx): ProfileCard {
     kind: "profile",
     frame: frame(b, c.footer),
     avatar: avatarSrc(p?.avatarSeed ?? "fluvo"),
-    name: p?.name ?? "Fluvo",
+    name: p?.name ?? "Fluvoc",
     about: p?.about ?? "",
     since: p ? fill(c.since, { d: longDate(fmt, p.startedAt) }) : "",
     stats: [

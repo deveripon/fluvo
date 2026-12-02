@@ -38,7 +38,7 @@ export function MeData() {
   async function backup() {
     const s = useVocab.getState();
     const blob = new Blob([JSON.stringify(makeBackup(s), null, 1)], { type: "application/json" });
-    if ((await saveFile(blob, `fluvo-backup-${dayKey()}.json`)) === "saved") toast.success(c.backupDone);
+    if ((await saveFile(blob, `fluvoc-backup-${dayKey()}.json`)) === "saved") toast.success(c.backupDone);
   }
 
   async function pick(file: File | undefined) {

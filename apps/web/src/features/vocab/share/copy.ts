@@ -18,9 +18,9 @@ export const shareCopy = defineCopy({
   preview: { bn: "শেয়ার কার্ডের ছবি", en: "Picture of the share card" },
   noShare: { bn: "এই ব্রাউজারে সরাসরি শেয়ার হয় না, তাই ছবিটা সেভ হয়েছে", en: "This browser can't share pictures, so the picture was saved instead" },
 
-  footer: { bn: "Fluvo-তে প্রতিদিন ইংরেজি শিখছি", en: "Learning English every day with Fluvo" },
-  footerWord: { bn: "Fluvo-তে আজকের শব্দ", en: "A word I'm learning on Fluvo" },
-  footerSentence: { bn: "Fluvo-তে আজকের বাক্য", en: "A sentence I'm learning on Fluvo" },
+  footer: { bn: "Fluvoc-তে প্রতিদিন ইংরেজি শিখছি", en: "Learning English every day with Fluvoc" },
+  footerWord: { bn: "Fluvoc-তে আজকের শব্দ", en: "A word I'm learning on Fluvoc" },
+  footerSentence: { bn: "Fluvoc-তে আজকের বাক্য", en: "A sentence I'm learning on Fluvoc" },
 
   since: { bn: "{d} থেকে শিখছি", en: "Learning since {d}" },
   wordsLearned: { bn: "শব্দ শেখা", en: "Words learned" },

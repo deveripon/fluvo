@@ -3,8 +3,8 @@
 
 declare const messages: {
   "brand": {
-    "name": "Fluvo",
-    "title": "Fluvo — 50 English words a day",
+    "name": "Fluvoc",
+    "title": "Fluvoc — 50 English words a day",
     "description": "Learn 50 English words a day with flashcards, spaced repetition and Bangla meanings."
   },
   "common": {

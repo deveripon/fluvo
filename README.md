@@ -1,4 +1,4 @@
-# Fluvo
+# Fluvoc
 
 A daily English vocabulary app: 50 new words every morning, each with its Bangla meaning and an example sentence, learned on flashcards and kept with spaced repetition (FSRS). Built on the PLUS-MCQ web app: same Next.js setup, design system, shell, PWA and copy system.
 

@@ -2,7 +2,7 @@ import { defineCopy } from "@/i18n/copy";
 
 /** Words of the first-run setup and the profile, target and practice-time editors. */
 export const profileCopy = defineCopy({
-  welcome: { bn: "Fluvo-তে স্বাগতম", en: "Welcome to Fluvo" },
+  welcome: { bn: "Fluvoc-তে স্বাগতম", en: "Welcome to Fluvoc" },
   welcomeSub: { bn: "তিনটি ছোট ধাপ, তারপর শেখা শুরু", en: "Three short steps, then you start learning" },
   stepOf: { bn: "ধাপ {i}/{n}", en: "Step {i} of {n}" },
   back: { bn: "পেছনে", en: "Back" },
@@ -10,7 +10,7 @@ export const profileCopy = defineCopy({
   start: { bn: "শেখা শুরু করো", en: "Start learning" },
 
   aboutYou: { bn: "তোমার কথা", en: "About you" },
-  name: { bn: "Fluvo তোমাকে কী নামে ডাকবে?", en: "What should Fluvo call you?" },
+  name: { bn: "Fluvoc তোমাকে কী নামে ডাকবে?", en: "What should Fluvoc call you?" },
   namePlaceholder: { bn: "তোমার নাম", en: "Your name" },
   nameNeeded: { bn: "একটা নাম লেখো, ডাকনামও চলবে।", en: "Type a name. A nickname is fine." },
   picture: { bn: "তোমার ছবি", en: "Your picture" },

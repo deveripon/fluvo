@@ -1,5 +1,5 @@
 /*
- * Fluvo service worker, offline first (Ripon, 2 Dec 2026: "even the network is slow, the app runs
+ * Fluvoc service worker, offline first (Ripon, 2 Dec 2026: "even the network is slow, the app runs
  * very smoothly"; every navigation within 100 ms). Pages are prebuilt, so the worker can keep
  * them: on install it saves every main screen and every script and style they use, and from then
  * on pages and page data are answered from the phone at once and refreshed in the background
@@ -212,7 +212,7 @@ self.addEventListener("message", (event) => {
 
 /* Web push for reminders and live exams (NTF-04). */
 self.addEventListener("push", (event) => {
-  const data = event.data ? event.data.json() : { title: "Fluvo", body: "" };
+  const data = event.data ? event.data.json() : { title: "Fluvoc", body: "" };
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,

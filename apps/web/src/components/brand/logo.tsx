@@ -8,10 +8,10 @@ const BUBBLE = "M10.5 8.5h11a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6.2l-4.3 3.6v-3.6h-.
 const WAVE = "M11 14.5c1.25-2.2 2.5-2.2 3.75 0s2.5 2.2 3.75 0 2.5-2.2 3.75 0";
 
 /**
- * The Fluvo mark: a speech bubble carrying a sound wave, for speaking fluently.
+ * The Fluvoc mark: a speech bubble carrying a sound wave, for speaking fluently.
  * It answers a tap: the bubble springs and the wave is spoken again (redrawn).
  */
-export function LogoMark({ className, title = "Fluvo" }: { className?: string; title?: string }) {
+export function LogoMark({ className, title = "Fluvoc" }: { className?: string; title?: string }) {
   const reduce = useReducedMotion();
   const [say, setSay] = useState(0);
   return (
@@ -47,7 +47,7 @@ export function Wordmark({ className }: { className?: string }) {
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap", className)}>
       <LogoMark className="size-7" />
       <span className="display-tight text-[1.2rem] leading-none">
-        Flu<span className="text-primary">vo</span>
+        Flu<span className="text-primary">voc</span>
       </span>
     </span>
   );

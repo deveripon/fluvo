@@ -36,7 +36,7 @@ function Rail({ root, nav, surfaceLabel, railFooter, onNavigate }: Pick<AppShell
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-2 px-5">
-        <TabLink href={root} onClick={onNavigate} aria-label="Fluvo">
+        <TabLink href={root} onClick={onNavigate} aria-label="Fluvoc">
           <Wordmark />
         </TabLink>
         {surfaceLabel && <span className="mt-0.5 rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">{surfaceLabel}</span>}
@@ -143,7 +143,7 @@ export function AppShell({ root, nav, tabs, surfaceLabel, topRight, railFooter, 
                 <Menu className="size-5" />
               </button>
             )}
-            <TabLink href={root} className="lg:hidden" aria-label="Fluvo">
+            <TabLink href={root} className="lg:hidden" aria-label="Fluvoc">
               <Wordmark className="[&_span:last-child]:text-[1.05rem]" />
             </TabLink>
             <div className="ml-auto flex items-center gap-1.5">{topRight}</div>

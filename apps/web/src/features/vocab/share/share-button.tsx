@@ -34,15 +34,15 @@ function cardFor(what: ShareWhat, b: BuildCtx): { card: ShareCard; name: string 
   const date = dayKey();
   switch (what.kind) {
     case "profile":
-      return { card: profileCard(b), name: `fluvo-profile-${date}.png` };
+      return { card: profileCard(b), name: `fluvoc-profile-${date}.png` };
     case "progress":
-      return { card: progressCard(b), name: `fluvo-progress-${date}.png` };
+      return { card: progressCard(b), name: `fluvoc-progress-${date}.png` };
     case "word":
-      return { card: wordCard(b, what.word), name: `fluvo-word-${slug(what.word.en)}.png` };
+      return { card: wordCard(b, what.word), name: `fluvoc-word-${slug(what.word.en)}.png` };
     case "sentence":
-      return { card: sentenceCard(b, what.sentence), name: `fluvo-sentence-${slug(what.sentence.en)}.png` };
+      return { card: sentenceCard(b, what.sentence), name: `fluvoc-sentence-${slug(what.sentence.en)}.png` };
     case "day":
-      return { card: dayCard(b, what.dayId), name: `fluvo-day-${what.dayId}.png` };
+      return { card: dayCard(b, what.dayId), name: `fluvoc-day-${what.dayId}.png` };
   }
 }
 
@@ -100,7 +100,7 @@ export function ShareButton({ what, look = "icon", className, label }: { what: S
     const file = new File([made.blob], made.name, { type: "image/png" });
     if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: "Fluvo", text: made.text });
+        await navigator.share({ files: [file], title: "Fluvoc", text: made.text });
       } catch (e) {
         // Closing the phone's share sheet is not an error; anything else falls back to saving.
         if ((e as DOMException)?.name !== "AbortError") {

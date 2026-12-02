@@ -19,7 +19,7 @@ export interface LearningTarget {
 }
 
 export interface VocabProfile {
-  /** What Fluvo calls the person, as they typed it. */
+  /** What Fluvoc calls the person, as they typed it. */
   name: string;
   /** Seed of the Notionists portrait. */
   avatarSeed: string;

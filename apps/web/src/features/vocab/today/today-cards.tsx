@@ -346,7 +346,7 @@ export function CoachCard({ d }: { d: TodayData }) {
   return (
     <section className="rounded-3xl bg-paper p-5 ring-1 ring-paper-line" aria-label={c.coach}>
       <div className="mb-3 flex items-center gap-2.5">
-        <LogoMark className="size-8" title="Fluvo" />
+        <LogoMark className="size-8" title="Fluvoc" />
         <div className="leading-tight">
           <p className="text-sm font-semibold">{c.coach}</p>
           <p className="text-[12px] text-muted-foreground">{c.coachFrom}</p>

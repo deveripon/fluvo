@@ -4,8 +4,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/today",
-    name: "Fluvo",
-    short_name: "Fluvo",
+    name: "Fluvoc",
+    short_name: "Fluvoc",
     description: "50 English words a day with flashcards, spaced repetition and Bangla meanings.",
     start_url: "/today?source=pwa",
     scope: "/",

@@ -73,8 +73,8 @@ export function SetupView() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1rem)]">
       <header className="flex items-center gap-2.5">
-        <LogoMark className="size-8" title="Fluvo" />
-        <span className="text-[15px] font-semibold">Fluvo</span>
+        <LogoMark className="size-8" title="Fluvoc" />
+        <span className="text-[15px] font-semibold">Fluvoc</span>
         <span className="num ml-auto text-[13px] text-muted-foreground">{fill(c.stepOf, { i: fmt.num(step + 1), n: fmt.num(STEPS.length) })}</span>
       </header>
       <div className="mt-3 flex gap-1.5" aria-hidden>

@@ -49,7 +49,7 @@ export const practiceCopy = defineCopy({
   verbsNone: { bn: "আজকের শব্দে অনিয়মিত ক্রিয়া এলে এখানে জমবে", en: "Irregular verbs from each day collect here" },
 
   how: { bn: "স্পেসড রিপিটিশন কীভাবে কাজ করে", en: "How spaced repetition works" },
-  howIntro: { bn: "Fluvo চলে FSRS দিয়ে, Anki-তেও এটাই ব্যবহার হয়। সহজ ভাষায়:", en: "Fluvo runs on FSRS, the same memory model Anki uses. In plain words:" },
+  howIntro: { bn: "Fluvoc চলে FSRS দিয়ে, Anki-তেও এটাই ব্যবহার হয়। সহজ ভাষায়:", en: "Fluvoc runs on FSRS, the same memory model Anki uses. In plain words:" },
   howAgainTitle: { bn: "‘Again’ চাপলে কাল আবার আসবে", en: "Again brings it back tomorrow" },
   howAgain: { bn: "মনে না পড়লে লজ্জার কিছু নেই। শব্দটি কালই ফিরবে, আর কঠিন শব্দের তালিকায় থাকবে যতক্ষণ না পোক্ত হয়।", en: "Forgetting is normal. The word returns tomorrow and stays in Hard words until it sticks." },
   howGoodTitle: { bn: "‘Good’ চাপলে প্রতিবার আরও দেরিতে", en: "Good waits longer each time" },

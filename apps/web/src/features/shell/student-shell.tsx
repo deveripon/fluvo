@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * What and why: Fluvo's shell, the tab bar and rail every learner screen sits in. It lives apart
+ * What and why: Fluvoc's shell, the tab bar and rail every learner screen sits in. It lives apart
  * from PLUS-MCQ's shells so the app downloads none of their code or demo data (Ripon, 2 Dec 2026:
  * make it super fast).
  */
@@ -23,7 +23,7 @@ import { StreakChip } from "./streak-chip";
 import { shellCopy } from "./copy";
 
 /**
- * Fluvo's shell: the learner's own profile in the tab bar and the rail (no PLUS-MCQ surfaces,
+ * Fluvoc's shell: the learner's own profile in the tab bar and the rail (no PLUS-MCQ surfaces,
  * no outside website link; Ripon, 1 Dec 2026), and the first-run setup gate.
  */
 export function StudentShell({ children }: { children: React.ReactNode }) {
@@ -53,7 +53,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Fluvo's rail footer: language, theme and the learner's own card, which opens Me. */
+/** Fluvoc's rail footer: language, theme and the learner's own card, which opens Me. */
 export function LearnerRailFooter() {
   const c = useCopy(shellCopy);
   const { fmt } = usePrefs();

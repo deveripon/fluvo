@@ -1,6 +1,6 @@
 /*
  * What and why: the five share cards (profile, progress, word, sentence, day), each drawn on a
- * 1080 × 1350 canvas inside one Fluvo frame: brand green, the logo, the date, a white panel and a
+ * 1080 × 1350 canvas inside one Fluvoc frame: brand green, the logo, the date, a white panel and a
  * one-line footer (Ripon, 2 Dec 2026: an amazing photo card, shared as a high-quality PNG). Every
  * picture is a Fluent 3D emoji or the learner's own avatar, as everywhere in the app. Callers pass
  * text already in the learner's language and number style; this file only draws.
@@ -121,7 +121,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, f: Fonts, t: FrameText) {
   }
 
   logo(ctx, 64, 52, 72);
-  text(ctx, "Fluvo", 152, 106, { font: font(600, 52, f.sans), color: INK.white });
+  text(ctx, "Fluvoc", 152, 106, { font: font(600, 52, f.sans), color: INK.white });
   text(ctx, t.date, CARD_W - 64, 102, { font: font(500, 30, f.sans), color: "rgba(255,255,255,0.82)", align: "right" });
 
   ctx.save();
