@@ -20,9 +20,11 @@ import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { DAYS, dayById, dayLabel, sentencesOfDay } from "@/lib/vocab";
 import { cn } from "@/lib/utils";
+import { Pill } from "@/components/shared/pill";
 import { isActiveDay, newIdsOfDay, newSentenceIdsOfDay, useVocab } from "@/stores/vocab-store";
 import { learnCopy } from "./copy";
-import { dayStats } from "./stats";
+import { dayProgress, dayStats } from "./stats";
+import { DayTrophyBadge } from "./day-trophy";
 
 /** "YYYY-MM" of a "YYYY-MM-DD" date. */
 const monthOf = (date: string) => date.slice(0, 7);
@@ -68,7 +70,9 @@ export function DayCalendar({ className }: { className?: string }) {
   const st = dayStats(day, cards);
   const state = { cards, log: {} };
   const fresh = newIdsOfDay(state, day).length + newSentenceIdsOfDay(state, day).length;
-  const sentences = sentencesOfDay(day).length;
+  const daySentences = sentencesOfDay(day);
+  const sentencesLearned = daySentences.filter((x) => cards[x.id]).length;
+  const dayDone = dayProgress(day, cards).complete;
   const q = `day=${encodeURIComponent(day)}`;
   const past = Boolean(today && day < today);
 
@@ -99,6 +103,7 @@ export function DayCalendar({ className }: { className?: string }) {
           const isToday = date === today;
           const isPicked = has && date === day;
           const s = has ? dayStats(date, cards) : null;
+          const complete = has && dayProgress(date, cards).complete;
           const share = s && s.total ? s.learned / s.total : 0;
           const n = fmt.num(Number(date.slice(-2)));
           return (
@@ -107,7 +112,7 @@ export function DayCalendar({ className }: { className?: string }) {
                 type="button"
                 disabled={!has}
                 aria-pressed={isPicked}
-                aria-label={has ? fill(c.calendarDay, { d: dayLabel(date, locale), p: fmt.pct(share) }) : undefined}
+                aria-label={has ? `${fill(c.calendarDay, { d: dayLabel(date, locale), p: fmt.pct(share) })}${complete ? `, ${c.dayCompleteShort}` : ""}` : undefined}
                 onClick={() => setPicked(date)}
                 className={cn(
                   "pressable flex h-12 w-full flex-col items-center justify-center gap-1 rounded-xl text-[14px] font-medium transition-colors",
@@ -118,9 +123,13 @@ export function DayCalendar({ className }: { className?: string }) {
                 )}
               >
                 <span className="num leading-none">{n}</span>
-                {has && <span className={cn("h-1 w-5 overflow-hidden rounded-full", isPicked ? "bg-primary-foreground/30" : "bg-muted-foreground/20")}>
-                  <span className={cn("block h-full rounded-full", isPicked ? "bg-primary-foreground" : "bg-primary")} style={{ width: `${Math.round(share * 100)}%` }} />
-                </span>}
+                {complete ? (
+                  <DayTrophyBadge size={14} className="-my-0.5" />
+                ) : (
+                  has && <span className={cn("h-1 w-5 overflow-hidden rounded-full", isPicked ? "bg-primary-foreground/30" : "bg-muted-foreground/20")}>
+                    <span className={cn("block h-full rounded-full", isPicked ? "bg-primary-foreground" : "bg-primary")} style={{ width: `${Math.round(share * 100)}%` }} />
+                  </span>
+                )}
               </button>
             </li>
           );
@@ -135,12 +144,19 @@ export function DayCalendar({ className }: { className?: string }) {
           <span className="h-1 w-4 rounded-full bg-primary" aria-hidden />
           {c.legendLearned}
         </span>
+        <span className="flex items-center gap-1.5">
+          <DayTrophyBadge size={14} />
+          {c.dayCompleteShort}
+        </span>
       </p>
 
       <div className="mt-4 border-t pt-4">
-        <p className="num text-[15.5px] font-semibold">{dayLabel(day, locale)}</p>
+        <p className="num flex items-center gap-2 text-[15.5px] font-semibold">
+          {dayLabel(day, locale)}
+          {dayDone && <Pill tone="marigold">{c.dayCompleteShort}</Pill>}
+        </p>
         <p className="num mt-0.5 text-[13px] text-muted-foreground">
-          {past ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })} · {fill(c.daySentences, { n: fmt.num(sentences) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day]?.length ?? 0) })}
+          {past ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })} · {fill(c.daySentencesLearned, { l: fmt.num(sentencesLearned), n: fmt.num(daySentences.length) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day]?.length ?? 0) })}
         </p>
         <Meter value={st.total ? st.learned / st.total : 0} className="mt-2.5 h-1.5" label={fill(c.dayProgress, { p: fmt.pct(st.total ? st.learned / st.total : 0) })} />
         <div className="mt-3 grid grid-cols-2 gap-2">

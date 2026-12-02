@@ -19,7 +19,10 @@ import { previewInterval, useVocab } from "@/stores/vocab-store";
 import { cn } from "@/lib/utils";
 import { studyCopy } from "./copy";
 import { TITLE, type StudyMode } from "./modes";
-import { buildIds, buildQueue, CHUNK, endlessIds, RECENT, REQUEUE_GAP, toItem, type StudyItem } from "./queue";
+import { buildIds, buildQueue, CHUNK, endlessIds, RECENT, REQUEUE_GAP, sessionDay, toItem, type StudyItem } from "./queue";
+import { Emoji3D } from "@/components/media/emoji-3d";
+import { learnCopy } from "@/features/vocab/learn/copy";
+import { dayProgress } from "@/features/vocab/learn/stats";
 import { CardFace, speakableOf } from "./study-card";
 import { loadSession, saveSession, sessionKey } from "./saved-session";
 import { dayKey } from "@/lib/day";
@@ -62,7 +65,10 @@ function lockedIn(list: StudyItem[], g: Record<string, Graded>, uid: string) {
  */
 export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: string; wordId?: string }) {
   const c = useCopy(studyCopy);
+  const lc = useCopy(learnCopy);
   const fmt = useFormat();
+  // The day a new-words or whole-day feed is about; learning its last item earns the day's trophy.
+  const trophyDay = sessionDay(mode, dayId);
   const reduce = useReducedMotion();
   const grade = useVocab((s) => s.grade);
   const regrade = useVocab((s) => s.regrade);
@@ -224,8 +230,13 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
       if (prev && lockedIn(itemsRef.current, g0, item.uid)) return;
       if (!auto) haptic(rating === 1 ? "tap" : "success");
       const before = prev ? prev.before : useVocab.getState().cards[item.id];
+      const wasDone = trophyDay ? dayProgress(trophyDay, useVocab.getState().cards).complete : true;
       if (prev) regrade(item.id, before, rating);
       else grade(item.id, rating);
+      if (!wasDone && trophyDay && dayProgress(trophyDay, useVocab.getState().cards).complete) {
+        haptic("success");
+        toast.success(lc.dayCompleteToast, { icon: <Emoji3D name="trophy" size={22} /> });
+      }
       const g = { ...g0, [item.uid]: auto ? { rating, before, auto: true } : { rating, before } };
       gradedRef.current = g;
       setGraded(g);
@@ -265,7 +276,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
         toast.success(fill(c.newRecord, { n: fmt.num(count) }));
       }
     },
-    [regrade, grade, recordSession, c.newRecord, fmt, nextUid, withMore],
+    [regrade, grade, recordSession, c.newRecord, fmt, nextUid, withMore, trophyDay, lc.dayCompleteToast],
   );
 
   /** Counts as Good every card in `uids` (all of them when left out) that was flipped and not graded. */

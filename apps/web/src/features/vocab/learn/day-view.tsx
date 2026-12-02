@@ -15,13 +15,14 @@ import { Button } from "@/components/ui/button";
 import { useBi, useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { GROUPS, GROUP_EMOJI, GROUP_LABEL, dayLabel, sentencesOfDay, wordsOfDay, type WordRef } from "@/lib/vocab";
-import { newIdsOfDay, useVocab } from "@/stores/vocab-store";
+import { newIdsOfDay, newSentenceIdsOfDay, useVocab } from "@/stores/vocab-store";
 import { useDhakaDay } from "@/hooks/use-clock";
 import { DayLessons } from "@/features/vocab/today/lesson-cards";
 import { cn } from "@/lib/utils";
 import { learnCopy } from "./copy";
 import { SentenceCard } from "./sentence-card";
-import { dayStats, itemStatus, statusCounts, STATUS_ORDER, type ItemStatus } from "./stats";
+import { dayProgress, dayStats, itemStatus, statusCounts, STATUS_ORDER, type ItemStatus } from "./stats";
+import { DayCompleteBanner } from "./day-trophy";
 import { RowList, WordRow } from "./word-row";
 import { WordSheet } from "./word-sheet";
 
@@ -50,7 +51,9 @@ export function DayView({ dayId }: { dayId: string }) {
   const words = wordsOfDay(dayId);
   const sentences = sentencesOfDay(dayId);
   const st = dayStats(dayId, cards);
-  const fresh = newIdsOfDay({ cards, log: {} }, dayId).length;
+  // Sentences count too, as on the calendar: a skipped sentence can be learned from here later.
+  const fresh = newIdsOfDay({ cards, log: {} }, dayId).length + newSentenceIdsOfDay({ cards, log: {} }, dayId).length;
+  const done = dayProgress(dayId, cards);
   const q = `day=${encodeURIComponent(dayId)}`;
   // Statuses need the phone's date (new on the day itself, skipped after it), so they wait for it.
   const statusOf = (id: string) => (today ? itemStatus(cards[id], dayId, today) : undefined);
@@ -81,6 +84,8 @@ export function DayView({ dayId }: { dayId: string }) {
           </Button>
         </div>
       </PageHeader>
+
+      {done.complete && <DayCompleteBanner dayId={dayId} items={done.total} />}
 
       {today && dayId <= today && <ThatDay dayId={dayId} isToday={dayId === today} />}
       <Deferred minHeight={1600}>

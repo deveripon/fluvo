@@ -1,5 +1,5 @@
 import type { Card } from "@/lib/fsrs";
-import { WORDS, wordsOfDay } from "@/lib/vocab";
+import { sentencesOfDay, WORDS, wordsOfDay } from "@/lib/vocab";
 
 /** Counts behind a day card or the summary strip. A word with a card has been learned. */
 export interface WordStats {
@@ -26,6 +26,20 @@ export function statsOf(words: { id: string }[], cards: Record<string, Card>): W
 
 export const dayStats = (dayId: string, cards: Record<string, Card>) => statsOf(wordsOfDay(dayId), cards);
 export const allStats = (cards: Record<string, Card>) => statsOf(WORDS, cards);
+
+/** Every word and sentence of a day, the unit a day is finished in. */
+export const dayItemIds = (dayId: string) => [...wordsOfDay(dayId).map((w) => w.id), ...sentencesOfDay(dayId).map((x) => x.id)];
+
+/**
+ * How much of a day is learned, words and sentences together. A day is complete once every one
+ * of them has been learned, whenever that happened (Ripon, 2 Dec 2026: a finished day earns a
+ * trophy, so a learner wants to finish each day).
+ */
+export function dayProgress(dayId: string, cards: Record<string, Card>) {
+  const ids = dayItemIds(dayId);
+  const learned = ids.filter((id) => cards[id]).length;
+  return { total: ids.length, learned, complete: ids.length > 0 && learned === ids.length };
+}
 
 /**
  * Where one word or sentence of a day stands, for the day page and its filters (Ripon, 2 Dec 2026:

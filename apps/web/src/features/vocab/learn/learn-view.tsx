@@ -21,7 +21,8 @@ import { learnCopy } from "./copy";
 import { DayBook } from "./day-book";
 import { CalendarButton } from "./day-calendar";
 import { SentenceCard } from "./sentence-card";
-import { allStats, dayStats } from "./stats";
+import { allStats, dayProgress, dayStats } from "./stats";
+import { DayTrophyBadge } from "./day-trophy";
 
 const PHRASE_COUNT = PHRASE_SETS.reduce((n, p) => n + p.phrases.length, 0);
 /** Today's sentences shown on Learn before the link to all of them. */
@@ -100,7 +101,9 @@ export function LearnView() {
           <ul className="space-y-2.5">
             {NEWEST_FIRST.map(({ day, no }, i) => {
               const st = dayStats(day.id, cards);
-              const sentences = sentencesOfDay(day.id).length;
+              const daySentences = sentencesOfDay(day.id);
+              const sentencesLearned = daySentences.filter((x) => cards[x.id]).length;
+              const done = dayProgress(day.id, cards).complete;
               return (
                 <li key={day.id}>
                   <ForwardLink href={`/learn/${day.id}`} className="pressable group flex items-center gap-4 rounded-2xl bg-card p-3 pr-2 ring-1 ring-border hover:ring-foreground/20">
@@ -109,18 +112,20 @@ export function LearnView() {
                       <span className="flex items-center gap-2">
                         <span className="num truncate text-[15.5px] font-semibold">{dayLabel(day.id, locale)}</span>
                         {i === 0 && <Pill tone="brand">{c.newest}</Pill>}
+                        {done && <Pill tone="marigold">{c.dayCompleteShort}</Pill>}
                       </span>
                       <span className="num mt-0.5 block truncate text-[13px] text-muted-foreground">
                         {today && day.id < today ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })}
                       </span>
                       <span className="num block truncate text-[13px] text-muted-foreground">
-                        {fill(c.daySentences, { n: fmt.num(sentences) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day.id]?.length ?? 0) })}
+                        {fill(c.daySentencesLearned, { l: fmt.num(sentencesLearned), n: fmt.num(daySentences.length) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day.id]?.length ?? 0) })}
                       </span>
                       <span className="mt-2 flex items-center gap-2">
                         <Meter value={st.total ? st.learned / st.total : 0} className="h-1 flex-1" label={fill(c.dayProgress, { p: fmt.pct(st.total ? st.learned / st.total : 0) })} />
                         <span className="num text-[11px] text-muted-foreground">{fmt.pct(st.total ? st.learned / st.total : 0)}</span>
                       </span>
                     </span>
+                    {done && <DayTrophyBadge size={30} />}
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden />
                   </ForwardLink>
                 </li>
