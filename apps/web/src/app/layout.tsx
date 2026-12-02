@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Noto_Serif_Bengali } from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { getPrefs } from "@/i18n/prefs";
+import { defaultLocale } from "@/i18n/config";
+import { PREFS_HEAD_SCRIPT } from "@/i18n/client-prefs";
 import { AppProviders } from "@/components/providers/app-providers";
 import { PWA_CAPTURE_SCRIPT } from "@/lib/pwa-capture";
-import "@/services/session.server";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 
 /** Interface face: Anek Bangla, a variable Bangla + Latin family with a width axis for compact numerals. */
@@ -56,25 +54,21 @@ export const viewport: Viewport = {
   ],
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { locale, prefs } = await getPrefs();
+/**
+ * The root reads no cookies or headers, so every page is built once and served as a file from the
+ * nearest edge, and the service worker can keep it for offline use (Ripon, 2 Dec 2026: offline
+ * first, every navigation within 100 ms). The phone's language and display settings are applied
+ * by the head script before the first paint, then by PrefsProvider.
+ */
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={`${anek.variable} ${paper.variable} h-full`}
-      style={{ ["--text-scale" as string]: prefs.textScale }}
-      data-dyslexia={prefs.dyslexia}
-      data-reduce-motion={prefs.reduceMotion}
-      data-data-saver={prefs.dataSaver}
-    >
+    <html lang={defaultLocale} suppressHydrationWarning className={`${anek.variable} ${paper.variable} h-full`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFS_HEAD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: PWA_CAPTURE_SCRIPT }} />
       </head>
       <body className="min-h-full">
-        <NextIntlClientProvider>
-          <AppProviders prefs={prefs}>{children}</AppProviders>
-        </NextIntlClientProvider>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

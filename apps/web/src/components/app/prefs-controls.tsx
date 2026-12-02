@@ -7,7 +7,7 @@ import { Segmented } from "@/components/shared/segmented";
 import { cn } from "@/lib/utils";
 import { useHydrated } from "@/hooks/use-hydrated";
 
-/** বাং / EN switch. Changing language re-renders on the server so dates and digits follow. */
+/** বাং / EN switch. The change applies on the phone at once; dates and digits follow it. */
 export function LanguageToggle({ className, compact }: { className?: string; compact?: boolean }) {
   const { locale, setLocale, pending } = usePrefs();
   if (compact) {

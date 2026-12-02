@@ -1,4 +1,17 @@
-@import "tailwindcss";
+/*
+ * Tailwind reads only the folders the app is built from, so the stylesheet carries no classes
+ * from PLUS-MCQ's unused screens; a smaller stylesheet makes every new screen cheaper to style
+ * (Ripon, 2 Dec 2026: every navigation within 100 ms). Add a folder here when Fluvo starts using it.
+ */
+@import "tailwindcss" source(none);
+@source ".";
+@source "../components";
+@source "../features/vocab";
+@source "../features/shell";
+@source "../features/site";
+@source "../hooks";
+@source "../lib";
+@source "../stores";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
