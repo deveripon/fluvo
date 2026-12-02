@@ -535,5 +535,542 @@
     "emoji": "thumbs-up"
    }
   ]
+ },
+ {
+  "id": "2026-12-02",
+  "words": [
+   {
+    "id": "2026-12-02-01",
+    "group": "work",
+    "en": "requirement",
+    "bn": "প্রয়োজনীয় শর্ত",
+    "example": "Let's list every requirement before we start coding.",
+    "exampleBn": "কোড লেখা শুরুর আগে চলো প্রতিটি প্রয়োজনীয় শর্ত লিখে ফেলি।",
+    "emoji": "clipboard"
+   },
+   {
+    "id": "2026-12-02-02",
+    "group": "work",
+    "en": "milestone",
+    "bn": "গুরুত্বপূর্ণ ধাপ",
+    "example": "We hit our first milestone this week.",
+    "exampleBn": "এই সপ্তাহে আমরা প্রথম গুরুত্বপূর্ণ ধাপে পৌঁছেছি।",
+    "emoji": "flag-in-hole"
+   },
+   {
+    "id": "2026-12-02-03",
+    "group": "work",
+    "en": "stakeholder",
+    "bn": "সংশ্লিষ্ট পক্ষ",
+    "example": "Please keep every stakeholder in the loop.",
+    "exampleBn": "প্রত্যেক সংশ্লিষ্ট পক্ষকে খবর জানিয়ে রেখো।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-02-04",
+    "group": "work",
+    "en": "scope",
+    "bn": "কাজের পরিধি",
+    "example": "That feature is out of scope for this sprint.",
+    "exampleBn": "ওই ফিচারটা এই স্প্রিন্টের কাজের পরিধির বাইরে।",
+    "emoji": "triangular-ruler"
+   },
+   {
+    "id": "2026-12-02-05",
+    "group": "work",
+    "en": "workaround",
+    "bn": "সাময়িক বিকল্প সমাধান",
+    "example": "We found a workaround until the real fix ships.",
+    "exampleBn": "আসল সমাধান আসা পর্যন্ত আমরা একটা সাময়িক বিকল্প পেয়েছি।",
+    "emoji": "puzzle-piece"
+   },
+   {
+    "id": "2026-12-02-06",
+    "group": "work",
+    "en": "blocker",
+    "bn": "কাজ আটকে দেওয়া বাধা",
+    "example": "Do you have any blockers today?",
+    "exampleBn": "আজ তোমার কাজে কোনো বাধা আছে?",
+    "emoji": "locked"
+   },
+   {
+    "id": "2026-12-02-07",
+    "group": "work",
+    "en": "feedback",
+    "bn": "মতামত",
+    "example": "Thanks for the feedback, I'll fix it today.",
+    "exampleBn": "মতামতের জন্য ধন্যবাদ, আজই ঠিক করে দেব।",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-02-08",
+    "group": "work",
+    "en": "trade-off",
+    "bn": "আপস (একটা পেতে আরেকটা ছাড়া)",
+    "example": "It's a trade-off between speed and quality.",
+    "exampleBn": "এটা গতি আর মানের মধ্যে একটা আপস।",
+    "emoji": "coin"
+   },
+   {
+    "id": "2026-12-02-09",
+    "group": "work",
+    "en": "handover",
+    "bn": "দায়িত্ব হস্তান্তর",
+    "example": "I'll write a handover note before my leave.",
+    "exampleBn": "ছুটিতে যাওয়ার আগে আমি দায়িত্ব হস্তান্তরের একটা নোট লিখে যাব।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-02-10",
+    "group": "work",
+    "en": "ownership",
+    "bn": "দায়িত্ব নিজের করে নেওয়া",
+    "example": "She took ownership of the bug and fixed it.",
+    "exampleBn": "সে বাগটার দায়িত্ব নিজে নিয়ে ঠিক করে দিল।",
+    "emoji": "key"
+   },
+   {
+    "id": "2026-12-02-11",
+    "group": "work",
+    "en": "iterate",
+    "bn": "ধাপে ধাপে উন্নত করা",
+    "example": "Let's ship a simple version and iterate.",
+    "exampleBn": "চলো একটা সহজ সংস্করণ ছাড়ি, তারপর ধাপে ধাপে উন্নত করি।",
+    "emoji": "gear"
+   },
+   {
+    "id": "2026-12-02-12",
+    "group": "work",
+    "en": "scalable",
+    "bn": "বড় হলেও চলতে পারে এমন",
+    "example": "We need a scalable way to send emails.",
+    "exampleBn": "ইমেইল পাঠানোর এমন একটা উপায় দরকার যা বড় হলেও চলবে।",
+    "emoji": "chart-increasing"
+   },
+   {
+    "id": "2026-12-02-13",
+    "group": "work",
+    "en": "rollout",
+    "bn": "ধাপে ধাপে চালু করা",
+    "example": "The rollout starts with ten percent of users.",
+    "exampleBn": "প্রথমে দশ শতাংশ ব্যবহারকারীর জন্য চালু করা শুরু হবে।",
+    "emoji": "rocket"
+   },
+   {
+    "id": "2026-12-02-14",
+    "group": "work",
+    "en": "agenda",
+    "bn": "আলোচ্যসূচি",
+    "example": "I've added the agenda to the meeting invite.",
+    "exampleBn": "মিটিংয়ের আমন্ত্রণে আলোচ্যসূচি যোগ করে দিয়েছি।",
+    "emoji": "memo"
+   },
+   {
+    "id": "2026-12-02-15",
+    "group": "work",
+    "en": "accountable",
+    "bn": "জবাবদিহির দায় আছে এমন",
+    "example": "Who is accountable for this release?",
+    "exampleBn": "এই রিলিজের জবাবদিহি কার?",
+    "emoji": "check-mark-button"
+   },
+   {
+    "id": "2026-12-02-16",
+    "group": "speaking",
+    "en": "actually",
+    "bn": "আসলে",
+    "example": "Actually, I think there's a simpler way.",
+    "exampleBn": "আসলে, আমার মনে হয় আরও সহজ একটা উপায় আছে।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-02-17",
+    "group": "speaking",
+    "en": "basically",
+    "bn": "মোটকথা",
+    "example": "Basically, the server ran out of memory.",
+    "exampleBn": "মোটকথা, সার্ভারের মেমরি শেষ হয়ে গিয়েছিল।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-02-18",
+    "group": "speaking",
+    "en": "definitely",
+    "bn": "অবশ্যই",
+    "example": "I'll definitely join the call tomorrow.",
+    "exampleBn": "কালকের কলে আমি অবশ্যই যোগ দেব।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-02-19",
+    "group": "speaking",
+    "en": "instead",
+    "bn": "এর বদলে",
+    "example": "Let's meet on Thursday instead.",
+    "exampleBn": "চলো এর বদলে বৃহস্পতিবার দেখা করি।",
+    "emoji": "compass"
+   },
+   {
+    "id": "2026-12-02-20",
+    "group": "speaking",
+    "en": "otherwise",
+    "bn": "নইলে",
+    "example": "Save your work, otherwise you might lose it.",
+    "exampleBn": "কাজটা সেভ করো, নইলে হারিয়ে যেতে পারে।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-02-21",
+    "group": "speaking",
+    "en": "meanwhile",
+    "bn": "এর মধ্যে",
+    "example": "I'll check the logs. Meanwhile, can you restart the app?",
+    "exampleBn": "আমি লগগুলো দেখছি। এর মধ্যে অ্যাপটা রিস্টার্ট করতে পারবে?",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2026-12-02-22",
+    "group": "speaking",
+    "en": "apparently",
+    "bn": "শোনা যাচ্ছে, মনে হচ্ছে",
+    "example": "Apparently, the client loved the demo.",
+    "exampleBn": "শোনা যাচ্ছে, ক্লায়েন্ট ডেমোটা খুব পছন্দ করেছে।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-02-23",
+    "group": "speaking",
+    "en": "agree",
+    "bn": "একমত হওয়া",
+    "example": "I agree with you on that point.",
+    "exampleBn": "ওই বিষয়ে আমি তোমার সাথে একমত।",
+    "emoji": "raising-hands"
+   },
+   {
+    "id": "2026-12-02-24",
+    "group": "speaking",
+    "en": "disagree",
+    "bn": "দ্বিমত করা",
+    "example": "I respectfully disagree with this plan.",
+    "exampleBn": "সম্মান রেখেই বলছি, এই পরিকল্পনার সাথে আমি একমত নই।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2026-12-02-25",
+    "group": "speaking",
+    "en": "explain",
+    "bn": "ব্যাখ্যা করা",
+    "example": "Could you explain how the cache works?",
+    "exampleBn": "ক্যাশটা কীভাবে কাজ করে, ব্যাখ্যা করবে?",
+    "emoji": "man-teacher"
+   },
+   {
+    "id": "2026-12-02-26",
+    "group": "speaking",
+    "en": "describe",
+    "bn": "বর্ণনা করা",
+    "example": "Can you describe the bug in a few words?",
+    "exampleBn": "বাগটা কয়েক কথায় বর্ণনা করতে পারবে?",
+    "emoji": "writing-hand"
+   },
+   {
+    "id": "2026-12-02-27",
+    "group": "speaking",
+    "en": "interrupt",
+    "bn": "কথার মাঝে থামানো",
+    "example": "Sorry to interrupt, but we're out of time.",
+    "exampleBn": "মাঝখানে থামানোর জন্য দুঃখিত, কিন্তু আমাদের সময় শেষ।",
+    "emoji": "bell"
+   },
+   {
+    "id": "2026-12-02-28",
+    "group": "speaking",
+    "en": "respond",
+    "bn": "উত্তর দেওয়া",
+    "example": "I'll respond to the client's email after lunch.",
+    "exampleBn": "দুপুরের খাবারের পর ক্লায়েন্টের ইমেইলের উত্তর দেব।",
+    "emoji": "envelope"
+   },
+   {
+    "id": "2026-12-02-29",
+    "group": "speaking",
+    "en": "pronounce",
+    "bn": "উচ্চারণ করা",
+    "example": "How do you pronounce this word?",
+    "exampleBn": "এই শব্দটা কীভাবে উচ্চারণ করে?",
+    "emoji": "loudspeaker"
+   },
+   {
+    "id": "2026-12-02-30",
+    "group": "speaking",
+    "en": "fluent",
+    "bn": "সাবলীল",
+    "example": "I want to be fluent in English by next year.",
+    "exampleBn": "আগামী বছরের মধ্যে আমি ইংরেজিতে সাবলীল হতে চাই।",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2026-12-02-31",
+    "group": "verbs",
+    "en": "bring",
+    "bn": "আনা",
+    "example": "Please bring your laptop to the meeting.",
+    "exampleBn": "মিটিংয়ে তোমার ল্যাপটপটা নিয়ে এসো।",
+    "emoji": "package",
+    "forms": "bring – brought – brought"
+   },
+   {
+    "id": "2026-12-02-32",
+    "group": "verbs",
+    "en": "build",
+    "bn": "তৈরি করা",
+    "example": "We built the first version in two weeks.",
+    "exampleBn": "আমরা দুই সপ্তাহে প্রথম সংস্করণটা তৈরি করেছি।",
+    "emoji": "hammer-and-wrench",
+    "forms": "build – built – built"
+   },
+   {
+    "id": "2026-12-02-33",
+    "group": "verbs",
+    "en": "catch",
+    "bn": "ধরা",
+    "example": "The tests caught the bug before release.",
+    "exampleBn": "রিলিজের আগেই টেস্টগুলো বাগটা ধরে ফেলেছে।",
+    "emoji": "basketball",
+    "forms": "catch – caught – caught"
+   },
+   {
+    "id": "2026-12-02-34",
+    "group": "verbs",
+    "en": "draw",
+    "bn": "আঁকা",
+    "example": "She drew a quick diagram on the whiteboard.",
+    "exampleBn": "সে হোয়াইটবোর্ডে দ্রুত একটা ডায়াগ্রাম আঁকল।",
+    "emoji": "pencil",
+    "forms": "draw – drew – drawn"
+   },
+   {
+    "id": "2026-12-02-35",
+    "group": "verbs",
+    "en": "feel",
+    "bn": "অনুভব করা",
+    "example": "I felt nervous before my first presentation.",
+    "exampleBn": "প্রথম প্রেজেন্টেশনের আগে আমার নার্ভাস লাগছিল।",
+    "emoji": "red-heart",
+    "forms": "feel – felt – felt"
+   },
+   {
+    "id": "2026-12-02-36",
+    "group": "verbs",
+    "en": "hold",
+    "bn": "ধরে রাখা, আয়োজন করা",
+    "example": "We held a short meeting this morning.",
+    "exampleBn": "আজ সকালে আমরা একটা ছোট মিটিং করেছি।",
+    "emoji": "flexed-biceps",
+    "forms": "hold – held – held"
+   },
+   {
+    "id": "2026-12-02-37",
+    "group": "verbs",
+    "en": "keep",
+    "bn": "রাখা",
+    "example": "I kept a copy of the old file.",
+    "exampleBn": "পুরোনো ফাইলটার একটা কপি আমি রেখে দিয়েছি।",
+    "emoji": "bookmark",
+    "forms": "keep – kept – kept"
+   },
+   {
+    "id": "2026-12-02-38",
+    "group": "verbs",
+    "en": "send",
+    "bn": "পাঠানো",
+    "example": "I sent you the invoice yesterday.",
+    "exampleBn": "গতকাল তোমাকে ইনভয়েসটা পাঠিয়েছি।",
+    "emoji": "mobile-phone-with-arrow",
+    "forms": "send – sent – sent"
+   },
+   {
+    "id": "2026-12-02-39",
+    "group": "verbs",
+    "en": "speak",
+    "bn": "কথা বলা",
+    "example": "Have you spoken to the designer yet?",
+    "exampleBn": "ডিজাইনারের সাথে কি কথা বলেছ?",
+    "emoji": "speaking-head",
+    "forms": "speak – spoke – spoken"
+   },
+   {
+    "id": "2026-12-02-40",
+    "group": "verbs",
+    "en": "think",
+    "bn": "ভাবা",
+    "example": "I thought the deadline was Friday.",
+    "exampleBn": "আমি ভেবেছিলাম ডেডলাইন শুক্রবার।",
+    "emoji": "thinking-face",
+    "forms": "think – thought – thought"
+   },
+   {
+    "id": "2026-12-02-41",
+    "group": "everyday",
+    "en": "borrow",
+    "bn": "ধার নেওয়া",
+    "example": "Can I borrow your charger for a minute?",
+    "exampleBn": "এক মিনিটের জন্য তোমার চার্জারটা ধার নিতে পারি?",
+    "emoji": "books"
+   },
+   {
+    "id": "2026-12-02-42",
+    "group": "everyday",
+    "en": "errand",
+    "bn": "টুকিটাকি কাজ",
+    "example": "I have a few errands to run after work.",
+    "exampleBn": "অফিসের পর আমার কয়েকটা টুকিটাকি কাজ সারতে হবে।",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2026-12-02-43",
+    "group": "everyday",
+    "en": "grateful",
+    "bn": "কৃতজ্ঞ",
+    "example": "I'm grateful for your help this week.",
+    "exampleBn": "এই সপ্তাহে তোমার সাহায্যের জন্য আমি কৃতজ্ঞ।",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-02-44",
+    "group": "everyday",
+    "en": "habit",
+    "bn": "অভ্যাস",
+    "example": "Reading every morning is a good habit.",
+    "exampleBn": "প্রতিদিন সকালে পড়া একটা ভালো অভ্যাস।",
+    "emoji": "spiral-calendar"
+   },
+   {
+    "id": "2026-12-02-45",
+    "group": "everyday",
+    "en": "exhausted",
+    "bn": "একদম ক্লান্ত",
+    "example": "I'm exhausted after the long trip.",
+    "exampleBn": "লম্বা যাত্রার পর আমি একদম ক্লান্ত।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2026-12-02-46",
+    "group": "everyday",
+    "en": "affordable",
+    "bn": "সাধ্যের মধ্যে দাম",
+    "example": "This phone is good and affordable.",
+    "exampleBn": "এই ফোনটা ভালো, দামও সাধ্যের মধ্যে।",
+    "emoji": "money-bag"
+   },
+   {
+    "id": "2026-12-02-47",
+    "group": "everyday",
+    "en": "crowded",
+    "bn": "ভিড়ে ঠাসা",
+    "example": "The bus was too crowded this morning.",
+    "exampleBn": "আজ সকালে বাসে খুব ভিড় ছিল।",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2026-12-02-48",
+    "group": "everyday",
+    "en": "delicious",
+    "bn": "সুস্বাদু",
+    "example": "The biryani was absolutely delicious.",
+    "exampleBn": "বিরিয়ানিটা দারুণ সুস্বাদু ছিল।",
+    "emoji": "curry-rice"
+   },
+   {
+    "id": "2026-12-02-49",
+    "group": "everyday",
+    "en": "nearby",
+    "bn": "কাছাকাছি",
+    "example": "Is there a pharmacy nearby?",
+    "exampleBn": "কাছাকাছি কোনো ফার্মেসি আছে?",
+    "emoji": "round-pushpin"
+   },
+   {
+    "id": "2026-12-02-50",
+    "group": "everyday",
+    "en": "routine",
+    "bn": "রোজকার নিয়ম",
+    "example": "Exercise is part of my morning routine.",
+    "exampleBn": "ব্যায়াম আমার সকালের রোজকার নিয়মের অংশ।",
+    "emoji": "alarm-clock"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-02-s01",
+    "en": "Could you send me the details in writing?",
+    "bn": "বিস্তারিতটা কি লিখে পাঠাতে পারবে?",
+    "note": "Polite request: Could you + verb",
+    "emoji": "page-facing-up"
+   },
+   {
+    "id": "2026-12-02-s02",
+    "en": "Can we push the meeting to tomorrow?",
+    "bn": "মিটিংটা কি কাল পর্যন্ত পিছিয়ে দেওয়া যায়?",
+    "note": "Request: Can we + verb; push to = move later",
+    "emoji": "tear-off-calendar"
+   },
+   {
+    "id": "2026-12-02-s03",
+    "en": "What's blocking you right now?",
+    "bn": "এখন তোমার কাজ কী আটকে রেখেছে?",
+    "note": "Present continuous: is + verb-ing for right now",
+    "emoji": "locked"
+   },
+   {
+    "id": "2026-12-02-s04",
+    "en": "I'm not sure I follow. Could you give an example?",
+    "bn": "ঠিক বুঝতে পারছি না। একটা উদাহরণ দেবে?",
+    "note": "A polite way to say you don't understand",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2026-12-02-s05",
+    "en": "Let's keep it simple for now.",
+    "bn": "আপাতত এটা সহজ রাখি।",
+    "note": "Suggestion: Let's + verb",
+    "emoji": "seedling"
+   },
+   {
+    "id": "2026-12-02-s06",
+    "en": "Have you had a chance to look at my pull request?",
+    "bn": "আমার পুল রিকোয়েস্টটা দেখার সুযোগ পেয়েছ?",
+    "note": "Present perfect question: Have you had a chance to + verb?",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-02-s07",
+    "en": "If we had more time, we could add more tests.",
+    "bn": "আরও সময় থাকলে আমরা আরও টেস্ট যোগ করতে পারতাম।",
+    "note": "Second conditional: If + past, could + verb",
+    "emoji": "test-tube"
+   },
+   {
+    "id": "2026-12-02-s08",
+    "en": "Sorry, I was on mute.",
+    "bn": "দুঃখিত, আমার মাইক বন্ধ ছিল।",
+    "note": "Past of be: I was",
+    "emoji": "bell-with-slash"
+   },
+   {
+    "id": "2026-12-02-s09",
+    "en": "That makes sense. Thanks for explaining.",
+    "bn": "এবার বুঝেছি। বুঝিয়ে বলার জন্য ধন্যবাদ।",
+    "note": "Thanks for + verb-ing",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-02-s10",
+    "en": "Do you mind if I join a few minutes late?",
+    "bn": "আমি কয়েক মিনিট দেরিতে যোগ দিলে কি তোমার আপত্তি আছে?",
+    "note": "Permission: Do you mind if I + present",
+    "emoji": "watch"
+   }
+  ]
  }
 ]
