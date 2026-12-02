@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { useFormat } from "@/components/providers/prefs-provider";
 import { ListenButton } from "@/features/vocab/learn/listen-button";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { haptic } from "@/lib/haptics";
@@ -64,11 +65,11 @@ export function VerbsView() {
         <EmptyState art="thinking-face" title={c.noMatch} body={c.noMatchBody} />
       ) : (
         <div className="mt-2 overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-          <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)_2.5rem] gap-2 border-b bg-muted/50 px-3 py-2 text-[11.5px] font-semibold text-muted-foreground" aria-hidden>
+          <div className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-1 border-b bg-muted/50 px-2.5 py-2 text-[11.5px] font-semibold text-muted-foreground" aria-hidden>
             <span>{c.base}</span>
             <span>{c.past}</span>
             <span>{c.participle}</span>
-            <span />
+            <span className="w-[4.625rem]" />
           </div>
           <ul className="[&>li+li]:border-t" aria-label={fill(c.count, { n: fmt.num(verbs.length) })}>
             {verbs.map((v) => (
@@ -99,15 +100,15 @@ function VerbRow({ v, hide, onShow }: { v: IrregularVerb; hide: boolean; onShow:
         {c.hidden}
       </button>
     ) : (
-      <span className="font-paper text-[15.5px] leading-tight font-semibold break-words" lang="en">
+      <span className="font-paper text-[clamp(12.5px,3.5vw,15.5px)] leading-tight font-semibold break-words" lang="en">
         <span className="sr-only">{label}: </span>
         {form}
       </span>
     );
   return (
-    <li className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)_2.5rem] items-center gap-2 px-3 py-2.5 [contain-intrinsic-size:auto_3.5rem] [content-visibility:auto]">
+    <li className="grid grid-cols-[repeat(3,minmax(0,1fr))_auto] items-center gap-1 px-2.5 py-2.5 [contain-intrinsic-size:auto_3.5rem] [content-visibility:auto]">
       <span className="min-w-0">
-        <span className="block font-paper text-[15.5px] leading-tight font-semibold break-words" lang="en">
+        <span className="block font-paper text-[clamp(12.5px,3.5vw,15.5px)] leading-tight font-semibold break-words" lang="en">
           <span className="sr-only">{c.base}: </span>
           {v.base}
         </span>
@@ -118,7 +119,10 @@ function VerbRow({ v, hide, onShow }: { v: IrregularVerb; hide: boolean; onShow:
       </span>
       {cell(v.past, c.past)}
       {cell(v.participle, c.participle)}
-      <ListenButton text={verbChant(v)} label={fill(c.listenForms, { w: v.base })} className="-mr-1 size-10 w-10" />
+      <span className="-mr-1.5 flex items-center">
+        <ListenButton text={verbChant(v)} label={fill(c.listenForms, { w: v.base })} className="size-10 w-10" />
+        <ShareButton what={{ kind: "verb", verb: v }} look="quiet" label={fill(c.shareVerbOf, { w: v.base })} />
+      </span>
     </li>
   );
 }

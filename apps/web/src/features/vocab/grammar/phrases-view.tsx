@@ -8,6 +8,7 @@ import { Section } from "@/components/shared/section";
 import { ChipRow } from "@/components/shared/segmented";
 import { usePrefs } from "@/components/providers/prefs-provider";
 import { ListenButton } from "@/features/vocab/learn/listen-button";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { PHRASE_SETS, type PhraseSet } from "@/lib/grammar";
@@ -59,7 +60,10 @@ function PhraseBlock({ set }: { set: PhraseSet }) {
               </p>
               <ListenButton text={ph.en} label={fill(c.listen, { w: ph.en })} className="-mt-1.5 -mr-1.5" />
             </div>
-            <RevealBn text={ph.bn} className="mt-2.5" />
+            <div className="mt-2.5 flex items-center gap-2">
+              <RevealBn text={ph.bn} className="min-w-0 flex-1" />
+              <ShareButton what={{ kind: "phrase", phrase: ph, set }} />
+            </div>
           </li>
         ))}
       </ul>

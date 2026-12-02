@@ -9,16 +9,20 @@ import { ProgressRing } from "@/components/shared/progress-ring";
 import { Stat } from "@/components/shared/stat";
 import { BackLink, ForwardLink } from "@/components/shared/nav-link";
 import { ListenButton } from "@/features/vocab/learn/listen-button";
+import { practiceCopy } from "@/features/vocab/practice/copy";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useFormat } from "@/components/providers/prefs-provider";
 import { useCopy } from "@/i18n/use-copy";
 import { cn } from "@/lib/utils";
+import type { DrillKind } from "./kinds";
 import type { Question } from "./questions";
 import type { Resolved } from "./drill-screen";
 import { drillCopy } from "./copy";
 
 /** The end of a round, in PLUS-MCQ's result style: picture, score ring, stats, words to review. */
-export function DrillResult({ questions, results, bestCombo, seconds, closeHref, onAgain }: { questions: Question[]; results: (Resolved | undefined)[]; bestCombo: number; seconds: number; closeHref: string; onAgain: () => void }) {
+export function DrillResult({ kind, questions, results, bestCombo, seconds, closeHref, onAgain }: { kind: DrillKind; questions: Question[]; results: (Resolved | undefined)[]; bestCombo: number; seconds: number; closeHref: string; onAgain: () => void }) {
   const c = useCopy(drillCopy);
+  const pc = useCopy(practiceCopy);
   const fmt = useFormat();
   const reduce = useReducedMotion();
   const right = results.filter((r) => r && r.outcome !== "wrong").length;
@@ -62,6 +66,10 @@ export function DrillResult({ questions, results, bestCombo, seconds, closeHref,
           <Stat value={fmt.num(bestCombo)} label={c.bestCombo} tone="text-marigold-ink" />
           <Stat value={fmt.duration(seconds)} label={c.time} className="col-span-2" />
         </div>
+      </div>
+
+      <div className="mt-6 flex justify-center">
+        <ShareButton what={{ kind: "result", result: { title: pc[`${kind}Name`], headline, right, total: questions.length, bestCombo, seconds } }} look="button" />
       </div>
 
       <div className="mt-10 mb-3 flex items-center justify-between gap-3">

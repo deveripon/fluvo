@@ -77,6 +77,7 @@ export const grammarCopy = defineCopy({
   revealAll: { bn: "সব দেখাও", en: "Show all" },
   hidden: { bn: "দেখতে চাপো", en: "Tap to see" },
   sameForms: { bn: "তিন রূপ একই", en: "All three the same" },
+  shareVerbOf: { bn: "{w} শেয়ার করো", en: "Share {w}" },
   verbsGame: { bn: "ক্রিয়ার রূপ", en: "Verb forms" },
   verbsGameSub: { bn: "ঠিক অতীত বা পার্টিসিপল বেছে নাও", en: "Pick the right past form" },
   listenForms: { bn: "তিন রূপ শোনো: {w}", en: "Hear the three forms: {w}" },

@@ -7,6 +7,7 @@ import { LiveEmoji } from "@/components/media/live-emoji";
 import { ForwardLink } from "@/components/shared/nav-link";
 import { Section } from "@/components/shared/section";
 import { ListenButton, useSpeak } from "@/features/vocab/learn/listen-button";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { haptic } from "@/lib/haptics";
@@ -113,7 +114,10 @@ export function DayLessons({ date, title, description, more = true }: { date: st
                   {idiom.en}
                 </p>
               </div>
-              <ListenButton text={`${idiom.en}. ${idiom.example}`} label={fill(c.listenTo, { w: idiom.en })} className="-mt-1 -mr-1" />
+              <span className="-mt-1 -mr-1.5 flex items-center">
+                <ListenButton text={`${idiom.en}. ${idiom.example}`} label={fill(c.listenTo, { w: idiom.en })} />
+                <ShareButton what={{ kind: "idiom", idiom }} look="quiet" />
+              </span>
             </div>
             <p className="mt-3 font-paper text-[15px] leading-snug" lang="en">
               {idiom.example}
@@ -130,7 +134,10 @@ export function DayLessons({ date, title, description, more = true }: { date: st
 
         <li className="rise-in" style={{ "--i": 2 } as React.CSSProperties} onClickCapture={mark("mistake")}>
           <div className={card}>
-            <p className="text-[12.5px] text-muted-foreground">{label(c.mistakeOfDay, "mistake")}</p>
+            <div className="-mt-1 -mr-1.5 flex items-center justify-between gap-2">
+              <p className="text-[12.5px] text-muted-foreground">{label(c.mistakeOfDay, "mistake")}</p>
+              <ShareButton what={{ kind: "mistake", mistake }} look="quiet" />
+            </div>
             <p className="mt-2 flex items-start gap-2 text-[15px] leading-snug">
               <span className="mt-0.5 shrink-0 rounded-md bg-coral-soft px-1.5 py-0.5 text-[11px] font-semibold text-coral-ink">{c.wrongLabel}</span>
               <span className="text-foreground/80 line-through decoration-coral/60" lang="en">
@@ -164,7 +171,10 @@ export function DayLessons({ date, title, description, more = true }: { date: st
                   {verb.bn}
                 </p>
               </div>
-              <ListenButton text={verbChant(verb)} label={fill(c.listenTo, { w: verbChant(verb) })} className="-mt-1 -mr-1" />
+              <span className="-mt-1 -mr-1.5 flex items-center">
+                <ListenButton text={verbChant(verb)} label={fill(c.listenTo, { w: verbChant(verb) })} />
+                <ShareButton what={{ kind: "verb", verb }} look="quiet" />
+              </span>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center" lang="en">
               {[verb.base, verb.past, verb.participle].map((f, i) => (

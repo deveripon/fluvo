@@ -158,7 +158,7 @@ export function DrillPlayer({ kind, dayId, source }: { kind: DrillKind; dayId?: 
   const answered = results.filter(Boolean).length;
   if (done) {
     const upTo = Math.max(1, results.reduce((last, r, i) => (r ? i + 1 : last), 0));
-    return <DrillResult questions={questions.slice(0, upTo)} results={results.slice(0, upTo)} bestCombo={bestCombo} seconds={seconds} closeHref={CLOSE_HREF} onAgain={again} />;
+    return <DrillResult kind={kind} questions={questions.slice(0, upTo)} results={results.slice(0, upTo)} bestCombo={bestCombo} seconds={seconds} closeHref={CLOSE_HREF} onAgain={again} />;
   }
 
   // The bar shows the current set of ten; the count beside it keeps going.

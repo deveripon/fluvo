@@ -2,12 +2,22 @@
  * What and why: the drawing kit behind Fluvoc's share cards (Ripon, 2 Dec 2026: share profile,
  * progress and flashcards as a high-quality PNG photo card). Cards are drawn on a canvas in the
  * browser, so they work offline, use the app's own fonts (Bangla shaped correctly by the
- * browser) and the same 3D pictures, and come out pixel-sharp at 1080 × 1350.
+ * browser) and the same 3D pictures, and come out pixel-sharp at Facebook's own sizes.
  */
 
-/** Card size in pixels: 4:5 portrait, the size social apps show without cropping. */
+/** Card width in pixels; both sizes share it. */
 export const CARD_W = 1080;
-export const CARD_H = 1350;
+
+/**
+ * The two card sizes (Ripon, 2 Dec 2026: Facebook-sized share cards). A post is 4:5 portrait,
+ * the size Facebook recommends for feed photos because it fills the most of a phone screen
+ * without cropping. A story is 9:16, full screen in Facebook, Instagram and WhatsApp stories.
+ */
+export const SIZES = {
+  post: { w: CARD_W, h: 1350 },
+  story: { w: CARD_W, h: 1920 },
+} as const;
+export type CardSize = keyof typeof SIZES;
 
 /** Fluvoc's light palette, from globals.css. */
 export const INK = {
@@ -64,10 +74,10 @@ export function loadImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-export function newCanvas(): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
+export function newCanvas(size: CardSize): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
   const canvas = document.createElement("canvas");
-  canvas.width = CARD_W;
-  canvas.height = CARD_H;
+  canvas.width = SIZES[size].w;
+  canvas.height = SIZES[size].h;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas is not available on this phone.");
   ctx.textBaseline = "alphabetic";
@@ -138,13 +148,13 @@ export function lines(ctx: CanvasRenderingContext2D, rows: string[], x: number, 
   return y + rows.length * lineH;
 }
 
-/** A rounded label, centred on `cx` (or starting at `x` when `align` is left). Returns its width. */
-export function pill(ctx: CanvasRenderingContext2D, value: string, at: { x: number; y: number; align?: "center" | "left" }, s: { font: string; color: string; bg: string; padX?: number; h?: number }) {
+/** A rounded label centred on `x`, or starting or ending at `x` when `align` says so. Returns its width. */
+export function pill(ctx: CanvasRenderingContext2D, value: string, at: { x: number; y: number; align?: "center" | "left" | "right" }, s: { font: string; color: string; bg: string; padX?: number; h?: number }) {
   ctx.font = s.font;
   const padX = s.padX ?? 26;
   const h = s.h ?? 56;
   const w = ctx.measureText(value).width + padX * 2;
-  const x = at.align === "left" ? at.x : at.x - w / 2;
+  const x = at.align === "left" ? at.x : at.align === "right" ? at.x - w : at.x - w / 2;
   ctx.fillStyle = s.bg;
   roundRect(ctx, x, at.y, w, h, h / 2);
   ctx.fill();
@@ -203,9 +213,78 @@ export function tick(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: n
   ctx.restore();
 }
 
+/** A cross inside a circle of radius `r` centred on (cx, cy), the "wrong" mark. */
+export function cross(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: string) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = r * 0.22;
+  ctx.lineCap = "round";
+  const d = r * 0.34;
+  ctx.beginPath();
+  ctx.moveTo(cx - d, cy - d);
+  ctx.lineTo(cx + d, cy + d);
+  ctx.moveTo(cx + d, cy - d);
+  ctx.lineTo(cx - d, cy + d);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** A filled circle. */
+export function dot(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: string) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/** A four-pointed sparkle of radius `r`, the small star that marks something new or good. */
+export function sparkle(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, color: string) {
+  const k = r * 0.22;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - r);
+  ctx.quadraticCurveTo(cx + k, cy - k, cx + r, cy);
+  ctx.quadraticCurveTo(cx + k, cy + k, cx, cy + r);
+  ctx.quadraticCurveTo(cx - k, cy + k, cx - r, cy);
+  ctx.quadraticCurveTo(cx - k, cy - k, cx, cy - r);
+  ctx.fill();
+}
+
+/** A soft sine stroke across the card, the sound wave from Fluvoc's logo used as a pattern. */
+export function wave(ctx: CanvasRenderingContext2D, x1: number, x2: number, y: number, amp: number, period: number, width: number, color: string) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let x = x1; x <= x2; x += 6) {
+    const yy = y + Math.sin(((x - x1) / period) * Math.PI * 2) * amp;
+    if (x === x1) ctx.moveTo(x, yy);
+    else ctx.lineTo(x, yy);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
 /** Draws a picture centred on (cx, cy), `size` pixels square; nothing when it did not load. */
 export function picture(ctx: CanvasRenderingContext2D, img: HTMLImageElement | null, cx: number, cy: number, size: number) {
   if (img) ctx.drawImage(img, cx - size / 2, cy - size / 2, size, size);
+}
+
+/** Text drawn with a line through it, for the wrong half of a mistake. */
+export function struck(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, size: number, s: TextStyle & { strike: string }) {
+  text(ctx, value, x, y, s);
+  const w = ctx.measureText(value).width;
+  const from = s.align === "center" ? x - w / 2 : s.align === "right" ? x - w : x;
+  ctx.save();
+  ctx.strokeStyle = s.strike;
+  ctx.lineWidth = Math.max(3, size * 0.07);
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(from, y - size * 0.3);
+  ctx.lineTo(from + w, y - size * 0.3);
+  ctx.stroke();
+  ctx.restore();
 }
 
 /** The canvas as PNG bytes. */

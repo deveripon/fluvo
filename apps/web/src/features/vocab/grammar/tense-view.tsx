@@ -7,6 +7,7 @@ import { ForwardLink, BackLink } from "@/components/shared/nav-link";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
 import { ListenButton, useSpeak } from "@/features/vocab/learn/listen-button";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { TENSES, tenseById } from "@/lib/grammar";
@@ -35,7 +36,7 @@ export function TenseView({ tenseId }: { tenseId: string }) {
 
   return (
     <>
-      <PageHeader back="/learn/tenses" backLabel={c.tensesTitle} title={t.name} subtitle={<span lang="bn">{t.bn}</span>} />
+      <PageHeader back="/learn/tenses" backLabel={c.tensesTitle} title={t.name} subtitle={<span lang="bn">{t.bn}</span>} actions={<ShareButton what={{ kind: "tense", tenseId: t.id }} />} />
 
       <section className="flex items-start gap-4 rounded-3xl bg-marigold-soft p-5 text-marigold-ink">
         <LiveEmoji name={t.emoji} size={64} react={nod} reaction="nod" label={fill(c.listen, { w: t.examples[0].en })} onPress={() => say(t.examples[0].en)} priority />

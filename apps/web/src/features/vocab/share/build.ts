@@ -8,11 +8,12 @@ import { fill, type ResolvedCopy } from "@/i18n/copy";
 import { addDays, dayKey } from "@/lib/day";
 import { avatarSrc } from "@/lib/avatar";
 import type { Formatter } from "@/lib/format";
+import { TENSE_GROUPS, tenseById, verbChant, type Idiom, type IrregularVerb, type Mistake, type Phrase, type PhraseSet } from "@/lib/grammar";
 import { targetProgress } from "@/lib/profile";
 import { dayLabel, GROUP_LABEL, SENTENCES, sentencesOfDay, wordsOfDay, type SentenceRef, type WordRef } from "@/lib/vocab";
 import { isActiveDay, isMastered, learnedIds, streakOf, useVocab } from "@/stores/vocab-store";
 import { dayStats } from "@/features/vocab/learn/stats";
-import type { DayCard, FrameText, ProfileCard, ProgressCard, SentenceCard, WordCard } from "./cards";
+import type { DayCard, FrameText, IdiomCard, MistakeCard, PhraseCard, ProfileCard, ProgressCard, ResultCard, SentenceCard, TenseCard, VerbCard, WordCard } from "./cards";
 import type { shareCopy } from "./copy";
 
 type C = ResolvedCopy<typeof shareCopy>;
@@ -37,8 +38,15 @@ export interface BuildCtx {
 
 const longDate = (fmt: Formatter, date: string) => fmt.date(`${date}T06:00:00Z`, { day: "numeric", month: "long", year: "numeric" });
 
-function frame({ fmt }: BuildCtx, footer: string): FrameText {
-  return { date: longDate(fmt, dayKey()), footer, site: typeof location === "undefined" ? "" : location.host };
+/**
+ * The address every card tells people to visit (Ripon, 2 Dec 2026: the app lives at
+ * fluvoc.vercel.app). Fixed rather than read from the page, so a card made on a preview or test
+ * address still sends people to the live app. Change it here when the app gets its own domain.
+ */
+export const PUBLIC_SITE = "fluvoc.vercel.app";
+
+function frame({ fmt, c }: BuildCtx, footer: string): FrameText {
+  return { date: longDate(fmt, dayKey()), footer, cta: c.cta, site: PUBLIC_SITE };
 }
 
 function totals() {
@@ -99,6 +107,7 @@ export function progressCard(b: BuildCtx): ProgressCard {
   return {
     kind: "progress",
     frame: frame(b, c.footer),
+    streak: t.streak.current > 0 ? fmt.num(t.streak.current) : "",
     streakTitle: t.streak.current > 0 ? fill(c.streakTitle, { n: fmt.num(t.streak.current) }) : c.streakNone,
     streakSub: fill(c.streakSub, { b: fmt.num(t.streak.best), c: fmt.num(graded) }),
     week: Array.from({ length: 7 }, (_, i) => {
@@ -172,5 +181,96 @@ export function dayCard(b: BuildCtx, dayId: string): DayCard {
       { label: c.cardsThatDay, value: fmt.num(L?.c ?? 0) },
       { label: c.grammarThatDay, value: fmt.num(L?.g ?? 0) },
     ],
+  };
+}
+
+export function idiomCard(b: BuildCtx, x: Idiom): IdiomCard {
+  const { c } = b;
+  return { kind: "idiom", frame: frame(b, c.footerIdiom), tag: c.tagIdiom, emoji: x.emoji, idiom: x.en, meaningLabel: c.idiomMeaning, meaning: x.bn, example: x.example };
+}
+
+export function phraseCard(b: BuildCtx, x: Phrase, set: PhraseSet): PhraseCard {
+  const { c, locale } = b;
+  return {
+    kind: "phrase",
+    frame: frame(b, c.footerPhrase),
+    tag: locale === "bn" ? set.bn : set.name,
+    emoji: set.emoji,
+    phrase: x.en,
+    meaning: x.bn,
+    useLabel: c.useLabel,
+    use: locale === "bn" ? set.useBn : set.use,
+  };
+}
+
+export function verbCard(b: BuildCtx, v: IrregularVerb): VerbCard {
+  const { c } = b;
+  const same = v.base === v.past && v.past === v.participle;
+  return {
+    kind: "verb",
+    frame: frame(b, c.footerVerb),
+    tag: c.tagVerb,
+    meaning: v.bn,
+    forms: [
+      { label: c.verbBase, value: v.base },
+      { label: c.verbPast, value: v.past },
+      { label: c.verbParticiple, value: v.participle },
+    ],
+    note: fill(same ? c.verbSame : c.verbChant, { c: verbChant(v) }),
+  };
+}
+
+export function mistakeCard(b: BuildCtx, m: Mistake): MistakeCard {
+  const { c } = b;
+  return { kind: "mistake", frame: frame(b, c.footerMistake), tag: c.tagMistake, wrongLabel: c.wrong, wrong: m.wrong, rightLabel: c.right, right: m.right, why: m.why, whyBn: m.whyBn };
+}
+
+export function tenseCard(b: BuildCtx, tenseId: string): TenseCard {
+  const { c, locale } = b;
+  const t = tenseById(tenseId);
+  if (!t) throw new Error(`No tense ${tenseId}`);
+  const group = TENSE_GROUPS.find((g) => (g.ids as readonly string[]).includes(t.id));
+  const example = t.examples[0];
+  return {
+    kind: "tense",
+    frame: frame(b, c.footerTense),
+    tag: group ? fill(c.tagTense, { g: locale === "bn" ? group.bn : group.en }) : t.name,
+    emoji: t.emoji,
+    name: t.name,
+    nameBn: t.bn,
+    use: locale === "bn" ? t.useBn : t.use,
+    forms: [
+      { label: c.positive, value: t.positive },
+      { label: c.negative, value: t.negative },
+      { label: c.question, value: t.question },
+    ],
+    example: example?.en ?? "",
+    exampleBn: example?.bn ?? "",
+  };
+}
+
+/** What a finished practice round hands over to share: its name, its words and its numbers. */
+export interface RoundResult {
+  title: string;
+  headline: string;
+  right: number;
+  total: number;
+  bestCombo: number;
+  seconds: number;
+}
+
+export function resultCard(b: BuildCtx, r: RoundResult): ResultCard {
+  const { c, fmt } = b;
+  const ratio = r.total ? r.right / r.total : 0;
+  return {
+    kind: "result",
+    frame: frame(b, c.footerResult),
+    tag: r.title,
+    emoji: ratio >= 0.8 ? "trophy" : ratio >= 0.5 ? "flexed-biceps" : "seedling",
+    headline: r.headline,
+    pct: fmt.pct(ratio),
+    ratio,
+    scoreLine: fill(c.scoreLine, { r: fmt.num(r.right), t: fmt.num(r.total) }),
+    lines: [fill(c.comboLine, { n: fmt.num(r.bestCombo) }), fill(c.timeLine, { d: fmt.duration(r.seconds) })],
   };
 }

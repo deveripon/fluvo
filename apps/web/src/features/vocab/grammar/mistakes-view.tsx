@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { ListenButton } from "@/features/vocab/learn/listen-button";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { haptic } from "@/lib/haptics";
@@ -62,6 +63,9 @@ function MistakeCard({ m }: { m: Mistake }) {
               <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground" lang="bn">
                 {m.whyBn}
               </p>
+              <div className="mt-3 flex justify-end">
+                <ShareButton what={{ kind: "mistake", mistake: m }} look="pill" />
+              </div>
             </div>
           </motion.div>
         )}

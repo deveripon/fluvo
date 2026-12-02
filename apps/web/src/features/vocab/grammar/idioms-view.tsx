@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { PageHeader } from "@/components/shared/page-header";
 import { ListenButton, useSpeak } from "@/features/vocab/learn/listen-button";
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { IDIOMS, type Idiom } from "@/lib/grammar";
@@ -59,7 +60,10 @@ function IdiomCard({ idiom }: { idiom: Idiom }) {
         </div>
         <ListenButton text={spoken} label={fill(c.listen, { w: idiom.en })} className="-mt-1.5 -mr-2" />
       </div>
-      <RevealBn text={idiom.bn} label={c.showMeaning} className="mt-3" onShow={() => setNod((n) => n + 1)} />
+      <div className="mt-3 flex items-center gap-2">
+        <RevealBn text={idiom.bn} label={c.showMeaning} className="min-w-0 flex-1" onShow={() => setNod((n) => n + 1)} />
+        <ShareButton what={{ kind: "idiom", idiom }} />
+      </div>
     </li>
   );
 }
