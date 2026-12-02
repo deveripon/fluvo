@@ -37,6 +37,9 @@ const GRADES: { rating: Rating; label: "again" | "hard" | "good" | "easy"; varia
 
 /** Cards still waiting below the one in view; fewer than this and the next batch is appended. */
 const TOP_UP_AT = 4;
+/** Cards built when the feed opens, and how many stay built below the one in view. */
+const FIRST_CARDS = 6;
+const CARDS_AHEAD = 8;
 
 interface Graded {
   rating: Rating;
@@ -192,6 +195,10 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   }, [ready, items.length]);
 
   const pending = useMemo(() => items.filter((x) => !graded[x.uid]), [items, graded]);
+  // Only the cards near the one in view are built; the rest are added as the feed scrolls. All 60
+  // cards of a day took over a second to build on a mid-range phone (2 Dec 2026).
+  const activeAt = active ? items.findIndex((x) => x.uid === active) : 0;
+  const shown = Math.min(items.length, Math.max(FIRST_CARDS, activeAt + CARDS_AHEAD + 1));
   const doneCount = order.length;
   const knew = order.filter((uid) => (graded[uid]?.rating ?? 1) >= 2).length;
 
@@ -364,7 +371,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     );
     nodes.current.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [items.length, ready, withMore]);
+  }, [items.length, shown, ready, withMore]);
 
   // Stable handlers for the cards, so a card re-renders only when its own state changes, not on
   // every scroll step (setActive) of the feed.
@@ -453,7 +460,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
       <div className="px-4 pt-3 pb-[40dvh] sm:px-6">
         <p className="mx-auto mb-3 max-w-md text-center text-[13px] text-muted-foreground">{c.scrollHint}</p>
         <ol className="mx-auto max-w-md border-t border-dashed border-border/60">
-          {items.map((item, i) => {
+          {items.slice(0, shown).map((item, i) => {
             const g = graded[item.uid];
             const n = milestoneAfter.get(item.uid);
             return (

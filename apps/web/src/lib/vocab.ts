@@ -89,11 +89,25 @@ export const GROUP_EMOJI: Record<WordGroup, string> = {
   everyday: "sun",
 };
 
-/** Day label such as "Day 3 · 3 Dec". */
+const DAY_DATE = {
+  bn: new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "short", timeZone: "UTC" }),
+  en: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }),
+};
+const BN_NUM = new Intl.NumberFormat("bn-BD");
+const dayLabels = new Map<string, string>();
+
+/**
+ * Day label such as "Day 3 · 3 Dec". Each label is worked out once: a study feed shows it on every
+ * card, and building date formatters per card cost about 90 ms on a mid-range phone (2 Dec 2026).
+ */
 export function dayLabel(id: string, locale: "bn" | "en" = "en") {
-  const d = new Date(`${id}T00:00:00Z`);
-  const date = d.toLocaleDateString(locale === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-  return locale === "bn" ? `দিন ${dayNo(id).toLocaleString("bn-BD")} · ${date}` : `Day ${dayNo(id)} · ${date}`;
+  const key = `${locale}|${id}`;
+  const hit = dayLabels.get(key);
+  if (hit) return hit;
+  const date = DAY_DATE[locale].format(new Date(`${id}T00:00:00Z`));
+  const label = locale === "bn" ? `দিন ${BN_NUM.format(dayNo(id))} · ${date}` : `Day ${dayNo(id)} · ${date}`;
+  dayLabels.set(key, label);
+  return label;
 }
 
 /** What the speech engine reads for a word: irregular verbs read all three forms. */
