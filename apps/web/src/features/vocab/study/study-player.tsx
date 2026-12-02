@@ -38,15 +38,26 @@ interface Graded {
   rating: Rating;
   /** The card as it was before this grade, so the grade can be changed. */
   before: Card | undefined;
+  /** Counted as Good because the card was flipped and then left behind, not tapped. */
+  auto?: boolean;
+}
+
+/** A later copy of the same card has been graded, so the grade on `uid` is history now. */
+function lockedIn(list: StudyItem[], g: Record<string, Graded>, uid: string) {
+  const i = list.findIndex((x) => x.uid === uid);
+  const id = list[i]?.id;
+  return list.slice(i + 1).some((x) => x.id === id && g[x.uid]);
 }
 
 /**
  * A study session as one vertical feed of cards (Ripon, 1 Dec 2026: scroll up and down, not
  * swipe). Tapping a card flips it to the answer and tapping again flips it back (Ripon, 2 Dec
  * 2026: no Show answer button); with the answer showing it is graded Again, Hard, Good or Easy (FSRS
- * 1–4). A grade can be changed while it is the latest one for that card. The feed never ends:
- * when the session's own cards run low, the endless queue appends more, and the session only
- * tracks its count, its accuracy and the personal best.
+ * 1–4). A grade can be changed while it is the latest one for that card. A card that was flipped
+ * and then left behind, scrolled above the screen or still open when the session is left, counts
+ * as Good (Ripon, 2 Dec 2026: flip, read and move on should count). The feed never ends: when the
+ * session's own cards run low, the endless queue appends more, and the session only tracks its
+ * count, its accuracy and the personal best.
  */
 export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: string; wordId?: string }) {
   const c = useCopy(studyCopy);
@@ -94,13 +105,23 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     [nextUid],
   );
 
-  // The latest grades for the scroll observer, which runs outside React's render.
+  // The latest feed state for the scroll observer and the leave handlers, which run outside
+  // React's render. Grading writes them straight away, so several grades in one tick (a fast
+  // scroll past many flipped cards) each see the ones before.
+  const itemsRef = useRef(items);
   const gradedRef = useRef(graded);
   const orderRef = useRef(order);
+  const copiesRef = useRef(copies);
+  const activeRef = useRef(active);
   useEffect(() => {
+    itemsRef.current = items;
     gradedRef.current = graded;
     orderRef.current = order;
-  }, [graded, order]);
+    copiesRef.current = copies;
+    activeRef.current = active;
+  }, [items, graded, order, copies, active]);
+  /** Cards turned to their answer at least once in this visit: the ones that count when left behind. */
+  const seen = useRef(new Set<string>());
 
   // The store loads from the phone after first paint; build the first cards once it has.
   useEffect(() => {
@@ -116,7 +137,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
           return item ? [{ ...item, uid: x.uid }] : [];
         });
         if (restored.length) {
-          const g = Object.fromEntries(Object.entries(saved.graded).map(([uid, v]) => [uid, { rating: v.rating, before: v.before }]));
+          const g: Record<string, Graded> = Object.fromEntries(Object.entries(saved.graded).map(([uid, v]) => [uid, { rating: v.rating, before: v.before, ...(v.auto ? { auto: true } : {}) }]));
           counter.current = saved.counter;
           resumeAt.current = saved.active;
           setGraded(g);
@@ -140,6 +161,13 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     };
   }, [mode, dayId, wordId, nextUid, withMore, key, today]);
 
+  /** Writes the feed as it stands in the refs, for the leave handlers that run after React stops rendering. */
+  const persistNow = useCallback(() => {
+    const list = itemsRef.current;
+    if (!list.length) return;
+    saveSession(key, { v: 1, day: today, mode, dayId, wordId, items: list.map((x) => ({ uid: x.uid, id: x.id })), graded: gradedRef.current, order: orderRef.current, copies: copiesRef.current, counter: counter.current, active: activeRef.current });
+  }, [key, today, mode, dayId, wordId]);
+
   // Keep the session saved as it changes, so quitting at any moment loses nothing.
   useEffect(() => {
     if (!ready || !items.length) return;
@@ -158,23 +186,6 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   const doneCount = order.length;
   const knew = order.filter((uid) => (graded[uid]?.rating ?? 1) >= 2).length;
 
-  // Which card is in view, for the keyboard, and to keep the feed topped up while scrolling.
-  useEffect(() => {
-    if (!ready) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        const uid = (seen?.target as HTMLElement | undefined)?.dataset.uid;
-        if (!uid) return;
-        setActive(uid);
-        setItems((list) => withMore(list, gradedRef.current, orderRef.current, uid));
-      },
-      { threshold: [0.35, 0.6] },
-    );
-    nodes.current.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [items.length, ready, withMore]);
-
   const scrollTo = useCallback(
     (uid: string | undefined) => {
       if (!uid) return;
@@ -189,6 +200,7 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
     (item: StudyItem) => {
       haptic("tap");
       const toBack = !flipped[item.uid];
+      if (toBack) seen.current.add(item.uid);
       if (toBack && settings.autoSpeak) speak(speakableOf(item), settings.rate);
       setFlipped((f) => ({ ...f, [item.uid]: toBack }));
     },
@@ -196,59 +208,121 @@ export function StudyPlayer({ mode, dayId, wordId }: { mode: StudyMode; dayId?: 
   );
 
   /** A later copy of the same card has been graded, so this grade is history now. */
-  const isLocked = useCallback(
-    (uid: string) => {
-      const i = items.findIndex((x) => x.uid === uid);
-      const id = items[i]?.id;
-      return items.slice(i + 1).some((x) => x.id === id && graded[x.uid]);
-    },
-    [items, graded],
-  );
+  const isLocked = useCallback((uid: string) => lockedIn(items, graded, uid), [items, graded]);
 
+  /**
+   * Grades a card, or changes its grade. `auto` marks a card counted as Good because it was left
+   * behind after flipping; it gets no haptic and does not close a grade being changed elsewhere.
+   */
   const answer = useCallback(
-    (item: StudyItem, rating: Rating) => {
-      const prev = graded[item.uid];
-      if (prev && isLocked(item.uid)) return;
-      haptic(rating === 1 ? "tap" : "success");
+    (item: StudyItem, rating: Rating, auto = false) => {
+      const g0 = gradedRef.current;
+      const prev = g0[item.uid];
+      if (prev && lockedIn(itemsRef.current, g0, item.uid)) return;
+      if (!auto) haptic(rating === 1 ? "tap" : "success");
       const before = prev ? prev.before : useVocab.getState().cards[item.id];
       if (prev) regrade(item.id, before, rating);
       else grade(item.id, rating);
-      setGraded((g) => ({ ...g, [item.uid]: { rating, before } }));
-      setEditing(null);
+      const g = { ...g0, [item.uid]: auto ? { rating, before, auto: true } : { rating, before } };
+      gradedRef.current = g;
+      setGraded(g);
+      setEditing((e) => (auto && e !== item.uid ? e : null));
 
       // "Again" puts a copy a few cards later; changing it to a pass takes that copy back out.
-      const copy = copies[item.uid];
+      const copy = copiesRef.current[item.uid];
       if (rating === 1 && !copy) {
         const again = { ...item, uid: nextUid(item.id) };
-        setItems((list) => {
-          const at = list.findIndex((x) => x.uid === item.uid);
-          const next = [...list];
-          next.splice(Math.min(next.length, at + 1 + REQUEUE_GAP), 0, again);
-          return next;
-        });
-        setCopies((m) => ({ ...m, [item.uid]: again.uid }));
-      } else if (rating >= 2 && copy && !graded[copy]) {
-        setItems((list) => list.filter((x) => x.uid !== copy));
-        setCopies((m) => {
-          const next = { ...m };
-          delete next[item.uid];
-          return next;
-        });
+        const list = itemsRef.current;
+        const at = list.findIndex((x) => x.uid === item.uid);
+        const next = [...list];
+        next.splice(Math.min(next.length, at + 1 + REQUEUE_GAP), 0, again);
+        itemsRef.current = next;
+        setItems(next);
+        copiesRef.current = { ...copiesRef.current, [item.uid]: again.uid };
+        setCopies(copiesRef.current);
+      } else if (rating >= 2 && copy && !g[copy]) {
+        itemsRef.current = itemsRef.current.filter((x) => x.uid !== copy);
+        setItems(itemsRef.current);
+        const next = { ...copiesRef.current };
+        delete next[item.uid];
+        copiesRef.current = next;
+        setCopies(next);
       }
 
       if (prev) return;
-      const count = order.length + 1;
-      const nextOrder = [...order, item.uid];
+      const nextOrder = [...orderRef.current, item.uid];
+      orderRef.current = nextOrder;
       setOrder(nextOrder);
-      setItems((list) => withMore(list, { ...graded, [item.uid]: { rating, before } }, nextOrder, item.uid));
+      itemsRef.current = withMore(itemsRef.current, g, nextOrder, item.uid);
+      setItems(itemsRef.current);
+      const count = nextOrder.length;
       recordSession(count);
       if (!announcedRecord.current && bestAtStart.current > 0 && count > bestAtStart.current) {
         announcedRecord.current = true;
         toast.success(fill(c.newRecord, { n: fmt.num(count) }));
       }
     },
-    [graded, isLocked, regrade, grade, copies, order, recordSession, c.newRecord, fmt, nextUid, withMore],
+    [regrade, grade, recordSession, c.newRecord, fmt, nextUid, withMore],
   );
+
+  /** Counts as Good every card in `uids` (all of them when left out) that was flipped and not graded. */
+  const countSeen = useCallback(
+    (uids?: Iterable<string>) => {
+      for (const uid of uids ?? [...seen.current]) {
+        if (!seen.current.has(uid) || gradedRef.current[uid]) continue;
+        const item = itemsRef.current.find((x) => x.uid === uid);
+        if (item) answer(item, 3, true);
+      }
+    },
+    [answer],
+  );
+
+  // Leaving the feed (closing it, another page, or the app going to the background) is moving
+  // on, so the cards already flipped count, and the feed is saved with those grades in it. The
+  // handlers read the latest functions through a ref, so a re-render never counts as leaving.
+  const leaveRef = useRef(() => {});
+  const countSeenRef = useRef(countSeen);
+  useEffect(() => {
+    countSeenRef.current = countSeen;
+    leaveRef.current = () => {
+      countSeen();
+      persistNow();
+    };
+  }, [countSeen, persistNow]);
+  useEffect(() => {
+    if (!ready) return;
+    const leave = () => leaveRef.current();
+    const onHide = () => {
+      if (document.visibilityState === "hidden") leave();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", leave);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", leave);
+      leave();
+    };
+  }, [ready]);
+
+  // Which card is in view, for the keyboard, and to keep the feed topped up while scrolling.
+  useEffect(() => {
+    if (!ready) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        // A card wholly above the screen has been scrolled past: if it was flipped, it counts.
+        const passed = entries.filter((e) => !e.isIntersecting && e.boundingClientRect.bottom <= 0).map((e) => (e.target as HTMLElement).dataset.uid).filter((x): x is string => Boolean(x));
+        if (passed.length) countSeenRef.current(passed);
+        const inView = entries.filter((e) => e.isIntersecting && e.intersectionRatio >= 0.35).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        const uid = (inView?.target as HTMLElement | undefined)?.dataset.uid;
+        if (!uid) return;
+        setActive(uid);
+        setItems((list) => withMore(list, gradedRef.current, orderRef.current, uid));
+      },
+      { threshold: [0, 0.35, 0.6] },
+    );
+    nodes.current.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [items.length, ready, withMore]);
 
   // Space shows the answer, 1–4 grade, arrows and j/k move between cards.
   useEffect(() => {
@@ -420,7 +494,7 @@ function FeedCard({
 
   const gradedLine = graded ? (
     <div data-no-flip="" className="flex min-h-14 items-center justify-between gap-3 px-4">
-      <span className={cn("text-[14px] font-medium", graded.rating === 1 ? "text-coral-ink" : "text-brand-ink")}>{fill(c.gradedAs, { g: c[GRADES[graded.rating - 1].label] })}</span>
+      <span className={cn("text-[14px] font-medium", graded.rating === 1 ? "text-coral-ink" : "text-brand-ink")}>{fill(graded.auto ? c.countedAs : c.gradedAs, { g: c[GRADES[graded.rating - 1].label] })}</span>
       {locked ? (
         <span className="text-right text-[12px] text-muted-foreground">{c.locked}</span>
       ) : (

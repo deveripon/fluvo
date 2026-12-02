@@ -17,7 +17,8 @@ export interface SavedSession {
   dayId?: string;
   wordId?: string;
   items: { uid: string; id: string }[];
-  graded: Record<string, { rating: Rating; before?: Card }>;
+  /** `auto` marks a card counted as Good because it was flipped and left behind. */
+  graded: Record<string, { rating: Rating; before?: Card; auto?: boolean }>;
   order: string[];
   copies: Record<string, string>;
   counter: number;

@@ -32,6 +32,7 @@ export const studyCopy = defineCopy({
   knewPct: { bn: "{p} পেরেছি", en: "{p} knew" },
   best: { bn: "সেরা {n}", en: "Best {n}" },
   gradedAs: { bn: "তুমি দিয়েছ: {g}", en: "You chose {g}" },
+  countedAs: { bn: "ধরা হয়েছে: {g}", en: "Counted as {g}" },
   change: { bn: "বদলাও", en: "Change" },
   locked: { bn: "কার্ডটি পরে আবার এসেছে, সেখানে বদলাও", en: "This card came back later; change it there" },
   milestone: { bn: "এই সেশনে {n}টি কার্ড হলো। চালিয়ে যাও, যখন খুশি থামতে পারো।", en: "{n} cards this session. Keep going, and stop whenever you like." },
