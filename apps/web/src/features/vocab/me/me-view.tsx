@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { Deferred } from "@/components/shared/deferred";
 import { useMemo, useState } from "react";
 import { Pencil } from "lucide-react";
@@ -61,10 +62,13 @@ export function MeView() {
           {profile && <p className="num mt-1 text-[12.5px] text-muted-foreground">{fill(c.since, { d: fmt.date(`${profile.startedAt}T06:00:00Z`, { day: "numeric", month: "long", year: "numeric" }) })}</p>}
         </div>
         {profile && (
-          <Button variant="outline" size="lg" className="mt-3 h-10 rounded-xl sm:mt-0" onClick={() => setEditing(true)}>
-            <Pencil aria-hidden />
-            {c.editProfile}
-          </Button>
+          <div className="mt-3 flex items-center gap-2 sm:mt-0">
+            <Button variant="outline" size="lg" className="h-10 rounded-xl" onClick={() => setEditing(true)}>
+              <Pencil aria-hidden />
+              {c.editProfile}
+            </Button>
+            <ShareButton what={{ kind: "profile" }} look="button" />
+          </div>
         )}
       </section>
 

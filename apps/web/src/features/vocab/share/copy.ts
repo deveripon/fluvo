@@ -1,0 +1,58 @@
+import { defineCopy } from "@/i18n/copy";
+
+/** Words for the share sheet and the share cards, in both languages. */
+export const shareCopy = defineCopy({
+  share: { bn: "শেয়ার করো", en: "Share" },
+  shareProfile: { bn: "প্রোফাইল শেয়ার করো", en: "Share your profile" },
+  shareProgress: { bn: "আজকের অগ্রগতি শেয়ার করো", en: "Share today's progress" },
+  shareWord: { bn: "শব্দটা শেয়ার করো", en: "Share this word" },
+  shareSentence: { bn: "বাক্যটা শেয়ার করো", en: "Share this sentence" },
+  shareDay: { bn: "এই দিনটা শেয়ার করো", en: "Share this day" },
+  sheetSub: { bn: "উঁচু মানের ছবি হিসেবে শেয়ার বা সেভ করো", en: "Share or save it as a high-quality picture" },
+  making: { bn: "কার্ড তৈরি হচ্ছে…", en: "Making your card…" },
+  shareNow: { bn: "শেয়ার করো", en: "Share" },
+  save: { bn: "ছবি সেভ করো", en: "Save image" },
+  saved: { bn: "ছবি সেভ হয়েছে", en: "Picture saved" },
+  failed: { bn: "কার্ড তৈরি করা গেল না। আবার চেষ্টা করো।", en: "The card could not be made. Try again." },
+  retry: { bn: "আবার চেষ্টা করো", en: "Try again" },
+  preview: { bn: "শেয়ার কার্ডের ছবি", en: "Picture of the share card" },
+  noShare: { bn: "এই ব্রাউজারে সরাসরি শেয়ার হয় না, তাই ছবিটা সেভ হয়েছে", en: "This browser can't share pictures, so the picture was saved instead" },
+
+  footer: { bn: "Fluvo-তে প্রতিদিন ইংরেজি শিখছি", en: "Learning English every day with Fluvo" },
+  footerWord: { bn: "Fluvo-তে আজকের শব্দ", en: "A word I'm learning on Fluvo" },
+  footerSentence: { bn: "Fluvo-তে আজকের বাক্য", en: "A sentence I'm learning on Fluvo" },
+
+  since: { bn: "{d} থেকে শিখছি", en: "Learning since {d}" },
+  wordsLearned: { bn: "শব্দ শেখা", en: "Words learned" },
+  sentencesLearned: { bn: "বাক্য শেখা", en: "Sentences" },
+  mastered: { bn: "আয়ত্ত", en: "Mastered" },
+  streak: { bn: "টানা দিন", en: "Day streak" },
+  best: { bn: "সেরা টানা", en: "Best streak" },
+  reviewed: { bn: "কার্ড রিভিউ", en: "Cards reviewed" },
+  target: { bn: "লক্ষ্য: {t}টির মধ্যে {l}টি শব্দ", en: "Target: {l} of {t} words" },
+  targetSub: { bn: "{s} · {d} পর্যন্ত", en: "{s} · until {d}" },
+
+  streakTitle: { bn: "টানা {n} দিন", en: "{n}-day streak" },
+  streakNone: { bn: "আজ থেকে শুরু", en: "Starting today" },
+  streakSub: { bn: "সেরা {b} দিন · আজ {c}টি কার্ড", en: "Best {b} days · {c} cards today" },
+  today: { bn: "আজ", en: "Today" },
+  todayLine: { bn: "{g}টির মধ্যে {n}টি কার্ড", en: "{n} of {g} cards" },
+  goal: { bn: "/{g}", en: "/{g}" },
+  learnedLine: { bn: "মোট {n}টি শব্দ শেখা", en: "{n} words learned in all" },
+  targetLine: { bn: "লক্ষ্যের {p} · {s}", en: "{p} of the target · {s}" },
+  weekdays: { bn: "রবি,সোম,মঙ্গল,বুধ,বৃহঃ,শুক্র,শনি", en: "Su,Mo,Tu,We,Th,Fr,Sa" },
+
+  example: { bn: "উদাহরণ", en: "Example" },
+  sentenceTag: { bn: "বাক্য · {d}", en: "Sentence · {d}" },
+
+  dayTag: { bn: "আমার ইংরেজির একটা দিন", en: "A day of my English" },
+  daySub: { bn: "{w}টি শব্দ · {s}টি বাক্য", en: "{w} words · {s} sentences" },
+  learned: { bn: "শেখা", en: "Learned" },
+  skipped: { bn: "বাদ পড়েছে", en: "Skipped" },
+  fresh: { bn: "নতুন", en: "New" },
+  pctLearned: { bn: "{p} শেখা", en: "{p} learned" },
+  lessonsDone: { bn: "পাঠ হয়েছে", en: "Lessons done" },
+  lessonsOf: { bn: "৪টির মধ্যে {n}টি", en: "{n} of 4" },
+  cardsThatDay: { bn: "সেদিনের কার্ড", en: "Cards that day" },
+  grammarThatDay: { bn: "সেদিনের গ্রামার উত্তর", en: "Grammar answers that day" },
+});

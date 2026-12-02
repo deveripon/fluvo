@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
@@ -167,6 +168,7 @@ export function WordOfDayCard({ word }: { word: WordRef }) {
             </p>
           )}
           <p className="mt-1 text-[12.5px] text-muted-foreground">{c.wotdHear}</p>
+          <ShareButton what={{ kind: "word", word }} look="pill" className="mt-3" />
         </div>
         <LiveEmoji name={word.emoji} size={96} priority react={nod} reaction="nod" label={fill(c.wotdListen, { w: word.en })} onPress={() => speak(speakableWord(word), rate)} />
       </div>

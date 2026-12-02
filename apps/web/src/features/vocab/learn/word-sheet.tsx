@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { ResponsiveSheet } from "@/components/shared/responsive-sheet";
 import { ForwardLink } from "@/components/shared/nav-link";
@@ -48,9 +49,12 @@ function WordSheetBody({ word, open, onOpenChange }: { word: WordRef; open: bool
           <LevelBars level={level} hard={hard} label={levelLabel} />
           <span className={hard ? "text-[12.5px] font-medium text-coral" : "text-[12.5px] text-muted-foreground"}>{levelLabel}</span>
         </div>
-        <ListenButton text={spoken} label={c.listenWord} className="mt-2">
-          {c.listenWord}
-        </ListenButton>
+        <div className="mt-2 flex items-center gap-2">
+          <ListenButton text={spoken} label={c.listenWord}>
+            {c.listenWord}
+          </ListenButton>
+          <ShareButton what={{ kind: "word", word }} look="pill" />
+        </div>
       </div>
 
       {word.forms && (

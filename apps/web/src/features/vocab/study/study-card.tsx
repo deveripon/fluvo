@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/shared/pill";
@@ -110,8 +111,9 @@ export function CardFace({ item, face, react, reaction }: { item: StudyItem; fac
             {x.note}
           </Pill>
         </div>
-        <div className="mt-auto pt-5">
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
           <ListenPill text={x.en} label={c.listen} />
+          <ShareButton what={{ kind: "sentence", sentence: x }} look="pill" />
         </div>
       </div>
     );
@@ -152,6 +154,7 @@ export function CardFace({ item, face, react, reaction }: { item: StudyItem; fac
       <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <ListenPill text={speakableWord(w)} label={c.listen} />
         <ListenPill text={w.example} label={c.listenExample} />
+        <ShareButton what={{ kind: "word", word: w }} look="pill" />
       </div>
     </div>
   );

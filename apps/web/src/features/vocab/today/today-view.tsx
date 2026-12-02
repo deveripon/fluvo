@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { Deferred } from "@/components/shared/deferred";
 import { CalendarButton } from "@/features/vocab/learn/day-calendar";
 import { Section } from "@/components/shared/section";
@@ -37,7 +38,10 @@ export function TodayView() {
           <h1 className="display-tight text-[1.75rem] leading-tight font-semibold sm:text-[2rem]" suppressHydrationWarning>
             {name ? `${greeting}, ${name}` : greeting}
           </h1>
-          <CalendarButton className="mt-0.5" />
+          <div className="mt-0.5 flex shrink-0 gap-2">
+            <ShareButton what={{ kind: "progress" }} />
+            <CalendarButton />
+          </div>
         </div>
         <p className="num mt-1 text-[15px] text-muted-foreground" suppressHydrationWarning>
           {fill(c.subtitle, { w: fmt.num(day?.words.length ?? 0), s: fmt.num(day?.sentences.length ?? 0), m: sessionLabel(d.sessions.morning, locale), e: sessionLabel(d.sessions.evening, locale) })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/features/vocab/share/share-button";
 import { useState } from "react";
 import { Deferred } from "@/components/shared/deferred";
 import { Check, ChevronRight, Minus } from "lucide-react";
@@ -59,7 +60,7 @@ export function DayView({ dayId }: { dayId: string }) {
 
   return (
     <>
-      <PageHeader back="/learn" backLabel={c.title} title={dayLabel(dayId, locale)} subtitle={<span className="num">{fill(c.daySub, { t: fmt.num(st.total), l: fmt.num(st.learned), m: fmt.num(st.mastered) })}</span>}>
+      <PageHeader back="/learn" backLabel={c.title} title={dayLabel(dayId, locale)} actions={<ShareButton what={{ kind: "day", dayId }} />} subtitle={<span className="num">{fill(c.daySub, { t: fmt.num(st.total), l: fmt.num(st.learned), m: fmt.num(st.mastered) })}</span>}>
         <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {fresh > 0 ? (
             <Button asChild size="xl" className="col-span-2">
