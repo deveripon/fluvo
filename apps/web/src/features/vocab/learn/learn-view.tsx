@@ -48,6 +48,7 @@ export function LearnView() {
   const latest = latestDay();
   const todays = latest ? sentencesOfDay(latest.id) : [];
   const tiles = [
+    { href: "/learn/structure", emoji: "blue-book", title: g.structureTile, sub: g.structureTileSub, look: "bg-lagoon-soft text-lagoon-ink" },
     { href: "/learn/sentences", emoji: "speech-balloon", title: g.sentencesTile, sub: fill(g.sentencesTileSub, { n: fmt.num(SENTENCES.length) }), look: "bg-lagoon-soft text-lagoon-ink" },
     { href: "/learn/tenses", emoji: "hourglass-not-done", title: g.tensesTile, sub: fill(g.tensesTileSub, { n: fmt.num(TENSES.length) }), look: "bg-marigold-soft text-marigold-ink" },
     { href: "/learn/verbs", emoji: "running-shoe", title: g.verbsTile, sub: fill(g.verbsTileSub, { n: fmt.num(IRREGULAR_VERBS.length) }), look: "bg-brand-soft text-brand-ink" },

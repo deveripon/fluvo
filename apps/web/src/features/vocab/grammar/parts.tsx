@@ -86,6 +86,24 @@ export function MaterialTile({ href, emoji, title, sub, look, index = 0 }: { hre
   );
 }
 
+/**
+ * The way into the sentence-structure chapter, shown above the sentences and the tenses, since
+ * both read easier once Subject + Verb + Object is known (Ripon, 3 Dec 2026).
+ */
+export function StructureCard({ className }: { className?: string }) {
+  const c = useCopy(grammarCopy);
+  return (
+    <ForwardLink href="/learn/structure" className={cn("pressable flex items-center gap-3 rounded-2xl bg-lagoon-soft p-3.5 text-lagoon-ink", className)}>
+      <LiveEmoji name="blue-book" size={40} />
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{c.structureCard}</span>
+        <span className="block text-[12.5px] opacity-85">{c.structureCardSub}</span>
+      </span>
+      <ChevronRight className="size-5 shrink-0 opacity-70" aria-hidden />
+    </ForwardLink>
+  );
+}
+
 /** An entry into an endless grammar game, used at the foot of each reference screen. */
 export function GameLink({ href, emoji, title, sub }: { href: string; emoji: string; title: string; sub: string }) {
   return (

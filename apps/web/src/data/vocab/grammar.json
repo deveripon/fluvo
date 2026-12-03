@@ -31,7 +31,126 @@
      "bn": "সপ্তাহান্তে build চলে না।"
     }
    ],
-   "tip": "Add -s for he, she, it: he works, not he work."
+   "tip": "Add -s for he, she, it: he works, not he work.",
+   "book": "Present indefinite",
+   "def": "যে কাজ রোজ বা অভ্যাসে হয়, কিংবা যা সবসময় সত্য।",
+   "spot": "বাংলা ক্রিয়ার শেষে -ই, -এ, -ও, -এন: লিখি, লেখে, লেখো, লেখেন।",
+   "scene": {
+    "en": "Mitu writes code every day.",
+    "bn": "মিতু প্রতিদিন কোড লেখে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V1 + s/es",
+      "মূল ক্রিয়া + s/es",
+      "writes"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "every day"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "do/does",
+      "সাহায্যকারী ক্রিয়া",
+      "does"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "every day"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Do/Does",
+      "সাহায্যকারী ক্রিয়া",
+      "Does"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "every day"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I drink tea every morning.",
+     "bn": "আমি প্রতিদিন সকালে চা খাই।"
+    },
+    {
+     "en": "My mother cooks rice.",
+     "bn": "আমার মা ভাত রান্না করেন।"
+    },
+    {
+     "en": "We go to the office by bus.",
+     "bn": "আমরা বাসে করে অফিসে যাই।"
+    }
+   ]
   },
   {
    "id": "present-continuous",
@@ -64,7 +183,132 @@
      "bn": "সে এই সপ্তাহে API নিয়ে কাজ করছে না।"
     }
    ],
-   "tip": "Know, want, need and like usually don't take -ing: I need help, not I am needing help."
+   "tip": "Know, want, need and like usually don't take -ing: I need help, not I am needing help.",
+   "book": "Present continuous",
+   "def": "যে কাজ ঠিক এখন চলছে।",
+   "spot": "ক্রিয়ার শেষে -ছি, -ছ, -ছে, -ছেন: লিখছি, লিখছে।",
+   "scene": {
+    "en": "Mitu is writing the login page now.",
+    "bn": "মিতু এখন লগইন পেজটি লিখছে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "am/is/are",
+      "সাহায্যকারী ক্রিয়া",
+      "is"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the login page"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "now"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "am/is/are",
+      "সাহায্যকারী ক্রিয়া",
+      "is"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the login page"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "now"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Am/Is/Are",
+      "সাহায্যকারী ক্রিয়া",
+      "Is"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the login page"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "now"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I am reading a book now.",
+     "bn": "আমি এখন একটি বই পড়ছি।"
+    },
+    {
+     "en": "It is raining outside.",
+     "bn": "বাইরে বৃষ্টি হচ্ছে।"
+    },
+    {
+     "en": "They are playing cricket.",
+     "bn": "তারা ক্রিকেট খেলছে।"
+    }
+   ]
   },
   {
    "id": "present-perfect",
@@ -99,7 +343,114 @@
      "bn": "সে এখনো উত্তর দেয়নি।"
     }
    ],
-   "tip": "Don't use it with a finished time: I sent it yesterday, not I have sent it yesterday."
+   "tip": "Don't use it with a finished time: I sent it yesterday, not I have sent it yesterday.",
+   "book": "Present perfect",
+   "def": "যে কাজ এইমাত্র শেষ হয়েছে, আর তার ফল এখনও আছে।",
+   "spot": "ক্রিয়ার শেষে -েছি, -েছে, -য়েছে: লিখেছি, লিখেছে, খেয়েছে।",
+   "scene": {
+    "en": "Mitu has written the login page.",
+    "bn": "মিতু লগইন পেজটি লিখে ফেলেছে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "have/has",
+      "সাহায্যকারী ক্রিয়া",
+      "has"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the login page"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "have/has",
+      "সাহায্যকারী ক্রিয়া",
+      "has"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the login page"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Have/Has",
+      "সাহায্যকারী ক্রিয়া",
+      "Has"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the login page"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I have eaten my lunch.",
+     "bn": "আমি দুপুরের খাবার খেয়েছি।"
+    },
+    {
+     "en": "She has gone to the market.",
+     "bn": "সে বাজারে গেছে।"
+    },
+    {
+     "en": "We have seen this movie.",
+     "bn": "আমরা এই সিনেমাটা দেখেছি।"
+    }
+   ]
   },
   {
    "id": "present-perfect-continuous",
@@ -131,7 +482,144 @@
      "bn": "তুমি কত দিন ধরে ইংরেজি শিখছ?"
     }
    ],
-   "tip": "For = a length of time (for 3 days). Since = a starting point (since Monday)."
+   "tip": "For = a length of time (for 3 days). Since = a starting point (since Monday).",
+   "book": "Present perfect continuous",
+   "def": "যে কাজ আগে শুরু হয়ে এখনও চলছে।",
+   "spot": "সময়ের সাথে \"থেকে\" বা \"ধরে\" থাকে, ক্রিয়ার শেষে -ছি, -ছে: ৯টা থেকে লিখছে।",
+   "scene": {
+    "en": "Mitu has been writing code since 9 o'clock.",
+    "bn": "মিতু সকাল ৯টা থেকে কোড লিখছে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "have/has been",
+      "সাহায্যকারী ক্রিয়া",
+      "has been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "since/for + time",
+      "কখন থেকে / কতক্ষণ",
+      "since 9 o'clock"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "have/has",
+      "সাহায্যকারী ক্রিয়া",
+      "has"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "helper",
+      "been",
+      "সাহায্যকারী ক্রিয়া",
+      "been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "since/for + time",
+      "কখন থেকে / কতক্ষণ",
+      "since 9 o'clock"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Have/Has",
+      "সাহায্যকারী ক্রিয়া",
+      "Has"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "been",
+      "সাহায্যকারী ক্রিয়া",
+      "been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "since/for + time",
+      "কখন থেকে / কতক্ষণ",
+      "since 9 o'clock"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I have been waiting for an hour.",
+     "bn": "আমি এক ঘণ্টা ধরে অপেক্ষা করছি।"
+    },
+    {
+     "en": "It has been raining since morning.",
+     "bn": "সকাল থেকে বৃষ্টি হচ্ছে।"
+    },
+    {
+     "en": "They have been living in Dhaka for five years.",
+     "bn": "তারা পাঁচ বছর ধরে ঢাকায় বাস করছে।"
+    }
+   ]
   },
   {
    "id": "past-simple",
@@ -163,7 +651,126 @@
      "bn": "তুমি কি ইনভয়েস পাঠিয়েছিলে?"
     }
    ],
-   "tip": "After did, use the base verb: Did you go? not Did you went?"
+   "tip": "After did, use the base verb: Did you go? not Did you went?",
+   "book": "Past indefinite",
+   "def": "যে কাজ অতীতে কোনো এক সময়ে হয়ে শেষ হয়ে গেছে। অতীতের অভ্যাস বোঝাতেও এটি বসে।",
+   "spot": "ক্রিয়ার শেষে -লাম, -ল, -লে, -লেন: লিখলাম, লিখল। অতীতের অভ্যাসে -তাম, -ত: রোজ লিখতাম।",
+   "scene": {
+    "en": "Mitu wrote the signup page yesterday.",
+    "bn": "মিতু গতকাল সাইনআপ পেজটি লিখল।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V2",
+      "ক্রিয়ার অতীত রূপ",
+      "wrote"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the signup page"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "yesterday"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "did",
+      "সাহায্যকারী ক্রিয়া",
+      "did"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the signup page"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "yesterday"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Did",
+      "সাহায্যকারী ক্রিয়া",
+      "Did"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the signup page"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "yesterday"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I ate rice last night.",
+     "bn": "আমি গত রাতে ভাত খেলাম।"
+    },
+    {
+     "en": "She called me yesterday.",
+     "bn": "সে গতকাল আমাকে ফোন করল।"
+    },
+    {
+     "en": "We visited Cox's Bazar last year.",
+     "bn": "আমরা গত বছর কক্সবাজার ঘুরতে গেলাম।"
+    }
+   ]
   },
   {
    "id": "past-continuous",
@@ -194,7 +801,132 @@
      "bn": "দশটার সময় তুমি কী করছিলে?"
     }
    ],
-   "tip": "Long action: past continuous. The short action that interrupts it: past simple."
+   "tip": "Long action: past continuous. The short action that interrupts it: past simple.",
+   "book": "Past continuous",
+   "def": "অতীতে কোনো সময়ে যে কাজ চলছিল।",
+   "spot": "ক্রিয়ার শেষে -ছিলাম, -ছিল, -ছিলেন: লিখছিলাম, লিখছিল।",
+   "scene": {
+    "en": "Mitu was writing code when the power went out.",
+    "bn": "বিদ্যুৎ চলে যাওয়ার সময় মিতু কোড লিখছিল।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "was/were",
+      "সাহায্যকারী ক্রিয়া",
+      "was"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "when + past",
+      "কখন",
+      "when the power went out"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "was/were",
+      "সাহায্যকারী ক্রিয়া",
+      "was"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "when + past",
+      "কখন",
+      "when the power went out"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Was/Were",
+      "সাহায্যকারী ক্রিয়া",
+      "Was"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "code"
+     ],
+     [
+      "extra",
+      "when + past",
+      "কখন",
+      "when the power went out"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I was sleeping at 10 pm.",
+     "bn": "রাত ১০টায় আমি ঘুমাচ্ছিলাম।"
+    },
+    {
+     "en": "They were watching TV.",
+     "bn": "তারা টিভি দেখছিল।"
+    },
+    {
+     "en": "It was raining when I left home.",
+     "bn": "আমি যখন বাসা থেকে বের হলাম, তখন বৃষ্টি হচ্ছিল।"
+    }
+   ]
   },
   {
    "id": "past-perfect",
@@ -226,7 +958,132 @@
      "bn": "রিলিজের আগে কি তারা এটা টেস্ট করেছিল?"
     }
    ],
-   "tip": "Use it only when the order of two past events matters."
+   "tip": "Use it only when the order of two past events matters.",
+   "book": "Past perfect",
+   "def": "অতীতের দুটি কাজের মধ্যে যেটি আগে শেষ হয়েছিল।",
+   "spot": "ক্রিয়ার শেষে -েছিলাম, -েছিল, সাথে প্রায়ই \"আগেই\": যাওয়ার আগেই লিখেছিল।",
+   "scene": {
+    "en": "Mitu had written two pages before the power went out.",
+    "bn": "বিদ্যুৎ যাওয়ার আগেই মিতু দুটি পেজ লিখে ফেলেছিল।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "had",
+      "সাহায্যকারী ক্রিয়া",
+      "had"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "two pages"
+     ],
+     [
+      "extra",
+      "before + past",
+      "কোন কাজের আগে",
+      "before the power went out"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "had",
+      "সাহায্যকারী ক্রিয়া",
+      "had"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "two pages"
+     ],
+     [
+      "extra",
+      "before + past",
+      "কোন কাজের আগে",
+      "before the power went out"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Had",
+      "সাহায্যকারী ক্রিয়া",
+      "Had"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "two pages"
+     ],
+     [
+      "extra",
+      "before + past",
+      "কোন কাজের আগে",
+      "before the power went out"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "The train had left before we reached the station.",
+     "bn": "আমরা স্টেশনে পৌঁছানোর আগেই ট্রেন ছেড়ে দিয়েছিল।"
+    },
+    {
+     "en": "I had finished dinner when he came.",
+     "bn": "সে যখন এল, তার আগেই আমি রাতের খাবার শেষ করেছিলাম।"
+    },
+    {
+     "en": "She had never seen the sea before.",
+     "bn": "এর আগে সে কখনো সমুদ্র দেখেনি।"
+    }
+   ]
   },
   {
    "id": "past-perfect-continuous",
@@ -258,7 +1115,144 @@
      "bn": "তুমি কি সারা রাত ধরে কোড করছিলে?"
     }
    ],
-   "tip": "Common in stories and explanations, rare in everyday chat."
+   "tip": "Common in stories and explanations, rare in everyday chat.",
+   "book": "Past perfect continuous",
+   "def": "অতীতের কোনো কাজের আগে পর্যন্ত যে কাজ অনেকক্ষণ ধরে চলছিল।",
+   "spot": "সময়ের সাথে \"ধরে\" থাকে, ক্রিয়ার শেষে -ছিল: তিন ঘণ্টা ধরে লিখছিল।",
+   "scene": {
+    "en": "Mitu had been writing for three hours when the power went out.",
+    "bn": "বিদ্যুৎ যাওয়ার সময় মিতু তিন ঘণ্টা ধরে লিখছিল।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "had been",
+      "সাহায্যকারী ক্রিয়া",
+      "had been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "extra",
+      "for + time",
+      "কতক্ষণ ধরে",
+      "for three hours"
+     ],
+     [
+      "extra",
+      "when + past",
+      "কখন",
+      "when the power went out"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "had",
+      "সাহায্যকারী ক্রিয়া",
+      "had"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "helper",
+      "been",
+      "সাহায্যকারী ক্রিয়া",
+      "been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "extra",
+      "for + time",
+      "কতক্ষণ ধরে",
+      "for three hours"
+     ],
+     [
+      "extra",
+      "when + past",
+      "কখন",
+      "when the power went out"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Had",
+      "সাহায্যকারী ক্রিয়া",
+      "Had"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "been",
+      "সাহায্যকারী ক্রিয়া",
+      "been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "extra",
+      "for + time",
+      "কতক্ষণ ধরে",
+      "for three hours"
+     ],
+     [
+      "extra",
+      "when + past",
+      "কখন",
+      "when the power went out"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I had been waiting for an hour when the bus came.",
+     "bn": "বাস আসার সময় আমি এক ঘণ্টা ধরে অপেক্ষা করছিলাম।"
+    },
+    {
+     "en": "They had been playing for two hours before it rained.",
+     "bn": "বৃষ্টি নামার আগে তারা দুই ঘণ্টা ধরে খেলছিল।"
+    },
+    {
+     "en": "She was tired because she had been working all day.",
+     "bn": "সে ক্লান্ত ছিল, কারণ সে সারাদিন ধরে কাজ করছিল।"
+    }
+   ]
   },
   {
    "id": "future-simple",
@@ -290,7 +1284,132 @@
      "bn": "তুমি কি কলে যোগ দেবে?"
     }
    ],
-   "tip": "For plans already made, use going to: I'm going to deploy on Friday."
+   "tip": "For plans already made, use going to: I'm going to deploy on Friday.",
+   "book": "Future indefinite",
+   "def": "যে কাজ ভবিষ্যতে হবে।",
+   "spot": "ক্রিয়ার শেষে -ব, -বে, -বেন: লিখব, লিখবে, লিখবেন।",
+   "scene": {
+    "en": "Mitu will write the tests tomorrow.",
+    "bn": "মিতু আগামীকাল টেস্টগুলো লিখবে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will",
+      "সাহায্যকারী ক্রিয়া",
+      "will"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the tests"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "tomorrow"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will",
+      "সাহায্যকারী ক্রিয়া",
+      "will"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the tests"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "tomorrow"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Will",
+      "সাহায্যকারী ক্রিয়া",
+      "Will"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "verb",
+      "V1",
+      "ক্রিয়ার মূল রূপ",
+      "write"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "the tests"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "tomorrow"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I will call you tonight.",
+     "bn": "আমি আজ রাতে তোমাকে ফোন করব।"
+    },
+    {
+     "en": "It will rain tomorrow.",
+     "bn": "আগামীকাল বৃষ্টি হবে।"
+    },
+    {
+     "en": "We will meet on Friday.",
+     "bn": "আমরা শুক্রবার দেখা করব।"
+    }
+   ]
   },
   {
    "id": "future-continuous",
@@ -321,7 +1440,144 @@
      "bn": "তুমি কি মিটিং রুমটা ব্যবহার করবে?"
     }
    ],
-   "tip": "A polite way to ask about plans: Will you be coming to the party?"
+   "tip": "A polite way to ask about plans: Will you be coming to the party?",
+   "book": "Future continuous",
+   "def": "ভবিষ্যতের কোনো সময়ে যে কাজ চলতে থাকবে।",
+   "spot": "ক্রিয়ার শেষে -তে থাকব, -তে থাকবে: লিখতে থাকবে।",
+   "scene": {
+    "en": "Mitu will be writing tests at 10 am tomorrow.",
+    "bn": "আগামীকাল সকাল ১০টায় মিতু টেস্ট লিখতে থাকবে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will be",
+      "সাহায্যকারী ক্রিয়া",
+      "will be"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "tests"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "at 10 am tomorrow"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will",
+      "সাহায্যকারী ক্রিয়া",
+      "will"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "helper",
+      "be",
+      "সাহায্যকারী ক্রিয়া",
+      "be"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "tests"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "at 10 am tomorrow"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Will",
+      "সাহায্যকারী ক্রিয়া",
+      "Will"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "be",
+      "সাহায্যকারী ক্রিয়া",
+      "be"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "tests"
+     ],
+     [
+      "extra",
+      "Time",
+      "সময়",
+      "at 10 am tomorrow"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I will be sleeping at midnight.",
+     "bn": "মাঝরাতে আমি ঘুমিয়ে থাকব।"
+    },
+    {
+     "en": "This time tomorrow, we will be travelling to Sylhet.",
+     "bn": "আগামীকাল এই সময়ে আমরা সিলেটের পথে থাকব।"
+    },
+    {
+     "en": "She will be cooking when you arrive.",
+     "bn": "তুমি যখন পৌঁছাবে, সে তখন রান্না করতে থাকবে।"
+    }
+   ]
   },
   {
    "id": "future-perfect",
@@ -352,7 +1608,144 @@
      "bn": "কালকের মধ্যে কি তুমি এটা ঠিক করে ফেলবে?"
     }
    ],
-   "tip": "Look for by + a time."
+   "tip": "Look for by + a time.",
+   "book": "Future perfect",
+   "def": "ভবিষ্যতের কোনো সময়ের আগেই যে কাজ শেষ হয়ে যাবে।",
+   "spot": "ক্রিয়ার শেষে -য়ে ফেলব, -য়ে ফেলবে, সাথে \"…এর মধ্যে\": শুক্রবারের মধ্যে লিখে ফেলবে।",
+   "scene": {
+    "en": "Mitu will have written all the tests by Friday.",
+    "bn": "শুক্রবারের মধ্যে মিতু সব টেস্ট লিখে ফেলবে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will have",
+      "সাহায্যকারী ক্রিয়া",
+      "will have"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "all the tests"
+     ],
+     [
+      "extra",
+      "by + time",
+      "কোন সময়ের মধ্যে",
+      "by Friday"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will",
+      "সাহায্যকারী ক্রিয়া",
+      "will"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "helper",
+      "have",
+      "সাহায্যকারী ক্রিয়া",
+      "have"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "all the tests"
+     ],
+     [
+      "extra",
+      "by + time",
+      "কোন সময়ের মধ্যে",
+      "by Friday"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Will",
+      "সাহায্যকারী ক্রিয়া",
+      "Will"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "have",
+      "সাহায্যকারী ক্রিয়া",
+      "have"
+     ],
+     [
+      "verb",
+      "V3",
+      "ক্রিয়ার তৃতীয় রূপ",
+      "written"
+     ],
+     [
+      "object",
+      "Object",
+      "কর্ম",
+      "all the tests"
+     ],
+     [
+      "extra",
+      "by + time",
+      "কোন সময়ের মধ্যে",
+      "by Friday"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "I will have finished my work by 6 pm.",
+     "bn": "সন্ধ্যা ৬টার মধ্যে আমি কাজ শেষ করে ফেলব।"
+    },
+    {
+     "en": "The train will have left by the time we arrive.",
+     "bn": "আমরা পৌঁছানোর আগেই ট্রেন ছেড়ে যাবে।"
+    },
+    {
+     "en": "She will have cooked dinner before you come.",
+     "bn": "তুমি আসার আগেই সে রাতের খাবার রান্না করে ফেলবে।"
+    }
+   ]
   },
   {
    "id": "future-perfect-continuous",
@@ -383,7 +1776,144 @@
      "bn": "ততদিনে তুমি কত দিন ধরে পড়াশোনা করছ হবে?"
     }
    ],
-   "tip": "The rarest tense: recognising it is enough."
+   "tip": "The rarest tense: recognising it is enough.",
+   "book": "Future perfect continuous",
+   "def": "ভবিষ্যতের কোনো সময় পর্যন্ত যে কাজ অনেকক্ষণ ধরে চলতে থাকবে।",
+   "spot": "সময়ের সাথে \"ধরে\" থাকে, ক্রিয়ার শেষে -তে থাকবে: ছয় ঘণ্টা ধরে লিখতে থাকবে।",
+   "scene": {
+    "en": "Mitu will have been writing for six hours by 5 pm.",
+    "bn": "বিকেল ৫টা নাগাদ মিতু ছয় ঘণ্টা ধরে লিখতে থাকবে।"
+   },
+   "forms": {
+    "positive": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will have been",
+      "সাহায্যকারী ক্রিয়া",
+      "will have been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "extra",
+      "for + time",
+      "কতক্ষণ ধরে",
+      "for six hours"
+     ],
+     [
+      "extra",
+      "by + time",
+      "কোন সময়ের মধ্যে",
+      "by 5 pm"
+     ]
+    ],
+    "negative": [
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "will",
+      "সাহায্যকারী ক্রিয়া",
+      "will"
+     ],
+     [
+      "not",
+      "not",
+      "না",
+      "not"
+     ],
+     [
+      "helper",
+      "have been",
+      "সাহায্যকারী ক্রিয়া",
+      "have been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "extra",
+      "for + time",
+      "কতক্ষণ ধরে",
+      "for six hours"
+     ],
+     [
+      "extra",
+      "by + time",
+      "কোন সময়ের মধ্যে",
+      "by 5 pm"
+     ]
+    ],
+    "question": [
+     [
+      "helper",
+      "Will",
+      "সাহায্যকারী ক্রিয়া",
+      "Will"
+     ],
+     [
+      "subject",
+      "Subject",
+      "কর্তা",
+      "Mitu"
+     ],
+     [
+      "helper",
+      "have been",
+      "সাহায্যকারী ক্রিয়া",
+      "have been"
+     ],
+     [
+      "verb",
+      "V1 + ing",
+      "ক্রিয়া + ing",
+      "writing"
+     ],
+     [
+      "extra",
+      "for + time",
+      "কতক্ষণ ধরে",
+      "for six hours"
+     ],
+     [
+      "extra",
+      "by + time",
+      "কোন সময়ের মধ্যে",
+      "by 5 pm"
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "en": "By next year, I will have been learning English for two years.",
+     "bn": "আগামী বছর নাগাদ আমি দুই বছর ধরে ইংরেজি শিখতে থাকব।"
+    },
+    {
+     "en": "By 8 pm, they will have been playing for three hours.",
+     "bn": "রাত ৮টা নাগাদ তারা তিন ঘণ্টা ধরে খেলতে থাকবে।"
+    },
+    {
+     "en": "In June, we will have been living here for ten years.",
+     "bn": "জুনে আমাদের এখানে থাকার দশ বছর পূর্ণ হবে।"
+    }
+   ]
   }
  ],
  "irregularVerbs": [

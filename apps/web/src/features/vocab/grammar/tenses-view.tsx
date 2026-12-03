@@ -7,12 +7,13 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
 import { usePrefs } from "@/components/providers/prefs-provider";
 import { RowList } from "@/features/vocab/learn/word-row";
-import { useCopy } from "@/i18n/use-copy";
+import { useBi, useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
-import { TENSE_GROUPS, tenseById } from "@/lib/grammar";
+import { ASPECTS as KINDS, TENSE_GROUPS, TENSES, tenseById } from "@/lib/grammar";
 import { cn } from "@/lib/utils";
 import { grammarCopy } from "./copy";
-import { GameLink } from "./parts";
+import { Formula } from "./blocks";
+import { GameLink, StructureCard } from "./parts";
 import { ShareButton } from "@/features/vocab/share/share-button";
 
 const ASPECTS = ["simple", "continuous", "perfect", "perfectContinuous"] as const;
@@ -43,10 +44,24 @@ const COLS = [TENSE_GROUPS[1], TENSE_GROUPS[0], TENSE_GROUPS[2]];
 export function TensesView() {
   const c = useCopy(grammarCopy);
   const { locale } = usePrefs();
+  const bi = useBi();
 
   return (
     <>
       <PageHeader back="/learn" backLabel={c.learn} title={c.tensesTitle} subtitle={c.tensesSub} />
+
+      <StructureCard />
+      <ForwardLink href={`/learn/tenses/${TENSES[0].id}`} className="pressable mt-2.5 mb-4 flex items-start gap-3 rounded-3xl bg-marigold-soft p-4 text-marigold-ink">
+        <LiveEmoji name="laptop" size={48} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1.05rem] font-semibold">{c.storyTitle}</span>
+          <span className="mt-0.5 block text-[14.5px] leading-relaxed opacity-90">{c.storyIntro}</span>
+          <span className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold">
+            {c.storyStart}
+            <ChevronRight className="size-4" aria-hidden />
+          </span>
+        </span>
+      </ForwardLink>
 
       <section className="rounded-3xl bg-card p-4 ring-1 ring-border" aria-label={c.timelineLabel}>
         <div className="relative grid grid-cols-[auto_repeat(3,minmax(0,1fr))] gap-x-2 gap-y-1.5 text-[12.5px]">
@@ -85,7 +100,39 @@ export function TensesView() {
         </div>
       </section>
 
-      <div className="mt-3">
+      <Section title={c.kindsTitle} description={c.kindsSub}>
+        <ul className="space-y-2.5">
+          {KINDS.map((k, row) => (
+            <li key={k.id} className="rounded-2xl bg-card p-4 ring-1 ring-border">
+              <h3 className="text-[1.05rem] leading-snug font-semibold">
+                <span lang="bn">{k.bn}</span>
+                <span className="font-medium text-muted-foreground" lang="en">
+                  {" "}
+                  · {k.en}
+                </span>
+              </h3>
+              <p className="mt-1 text-[15.5px] leading-relaxed">{bi(k.def)}</p>
+              <Formula blocks={k.rule} className="mt-3" />
+              <div className="mt-3 grid grid-cols-3 gap-1.5">
+                {COLS.map((g) => {
+                  const t = tenseById(g.ids[row]);
+                  return t ? (
+                    <ForwardLink key={g.id} href={`/learn/tenses/${t.id}`} className="pressable rounded-xl bg-muted/70 px-2 py-2 text-center">
+                      <span className="sr-only">{t.name}: </span>
+                      <span className="block text-[11.5px] text-muted-foreground">{locale === "bn" ? g.bn : g.en}</span>
+                      <span className="mt-0.5 block font-paper text-[13.5px] leading-tight font-medium" lang="en">
+                        {k.lines[g.id]}
+                      </span>
+                    </ForwardLink>
+                  ) : null;
+                })}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <div className="mt-1">
         <GameLink href="/quiz/tense" emoji="game-die" title={c.whichTense} sub={c.whichTenseSub} />
       </div>
 

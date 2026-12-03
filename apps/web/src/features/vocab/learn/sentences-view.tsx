@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
 import { useFormat, usePrefs } from "@/components/providers/prefs-provider";
 import { grammarCopy } from "@/features/vocab/grammar/copy";
-import { norm, SearchField } from "@/features/vocab/grammar/parts";
+import { norm, SearchField, StructureCard } from "@/features/vocab/grammar/parts";
 import { useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { DAYS, dayLabel, sentencesOfDay } from "@/lib/vocab";
@@ -32,6 +32,7 @@ export function SentencesView() {
     <>
       <PageHeader back="/learn" backLabel={c.learn} title={c.sentencesTitle} subtitle={c.sentencesSub} />
 
+      <StructureCard className="mb-2.5" />
       <div className="grid grid-cols-2 gap-2.5">
         <DrillTile href="/drill/build?from=sentences" emoji="puzzle-piece" title={c.buildIt} sub={c.buildItSub} />
         <DrillTile href="/drill/speak?from=sentences" emoji="speaking-head" title={c.sayIt} sub={c.sayItSub} />
