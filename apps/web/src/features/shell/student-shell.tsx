@@ -18,6 +18,7 @@ import { fill } from "@/i18n/copy";
 import { cn } from "@/lib/utils";
 import { ProfileGate } from "@/features/vocab/profile/profile-gate";
 import { useVocab } from "@/stores/vocab-store";
+import { RefreshButton } from "./refresh-button";
 import { RouteWarmup } from "./route-warmup";
 import { StreakChip } from "./streak-chip";
 import { shellCopy } from "./copy";
@@ -39,6 +40,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         <>
           <LanguageToggle compact className="lg:hidden" />
           <StreakChip />
+          <RefreshButton />
         </>
       }
       railFooter={<LearnerRailFooter />}

@@ -5,6 +5,11 @@
  * on pages and page data are answered from the phone at once and refreshed in the background
  * (stale while revalidate). Only the Talk API needs the network. A new version replaces the old
  * caches when it activates; the refreshed pages show on the next open.
+ *
+ * A new release (each morning's words, or a fix) is found on the open it appears, not the one
+ * after (Ripon, 3 Dec 2026): the app asks the worker to fetch the page in view and compare the
+ * release tag in its head. A newer release replaces every saved page, then the app reloads into
+ * it, or offers it if the learner is already busy (lib/release.ts, providers/service-worker.tsx).
  */
 // Raise this when a release must reach installed phones at once: a new value makes every phone
 // install the worker again and fetch fresh pages (v3, 2 Dec 2026: the usage counter).
@@ -37,6 +42,10 @@ const SHELL = [
 const FILES = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon.svg"];
 const ASSET = /\/_next\/static\/[^"'\\)\s]+/g;
 const DAY_PAGE = /\/learn\/\d{4}-\d{2}-\d{2}(?=["'])/g;
+const DAY_PATH = /^\/learn\/\d{4}-\d{2}-\d{2}$/;
+/** The release a page belongs to, from the fluvoc-release tag in its head (app/layout.tsx). */
+const RELEASE = /<meta name="fluvoc-release" content="([^"]+)"/;
+const releaseOf = (html) => (html.match(RELEASE) || [])[1] || null;
 
 /** A page's cache key: its path alone, since pages read their query on the phone. */
 const pageKey = (url) => new Request(url.origin + url.pathname);
@@ -168,6 +177,27 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+/**
+ * Moves the saved pages to a new release. Everything saved belongs to the old one, so it is
+ * dropped; the page in view is kept from the network copy with its scripts and styles, so a reload
+ * shows the new release at once. The main screens and the day pages that were saved are fetched
+ * again in the background, so the app still opens offline.
+ */
+async function adoptRelease(event, key, res, html) {
+  const pages = await caches.open(PAGES);
+  const statics = await caches.open(STATIC);
+  const saved = await pages.keys();
+  const days = [...new Set(saved.map((r) => new URL(r.url).pathname).filter((p) => DAY_PATH.test(p)))];
+  await Promise.all(saved.map((r) => pages.delete(r)));
+  await pages.put(key, res);
+  await saveAssetsOf(html);
+  event.waitUntil(
+    savePages(SHELL, pages, statics)
+      .then(() => savePages(days, pages, statics))
+      .catch(() => undefined),
+  );
+}
+
 /*
  * OFF-03: a downloaded chapter caches its practice page and every script and style that page
  * needs, so the set opens with no connection. Replies with the bytes saved.
@@ -175,6 +205,36 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("message", (event) => {
   const msg = event.data || {};
   const reply = (data) => event.ports && event.ports[0] && event.ports[0].postMessage(data);
+  /*
+   * Is a newer release on the network? Fetches the page in view, past every cache, and compares
+   * its release with the one the app runs. Answers "newer" only once the saved pages have moved,
+   * "same" when nothing changed (with keepFresh the network copy is saved anyway, for the refresh
+   * button), and "offline" when the network could not be reached.
+   */
+  if (msg.type === "check-release") {
+    event.waitUntil(
+      (async () => {
+        try {
+          const url = new URL(msg.url || "/", self.location.origin);
+          const res = await fetch(url.pathname + url.search, { cache: "no-cache", credentials: "same-origin" });
+          if (!res.ok || res.redirected) return reply({ status: "same" });
+          const html = await res.clone().text();
+          const fresh = releaseOf(html);
+          if (fresh && msg.mine && fresh !== msg.mine) {
+            await adoptRelease(event, pageKey(url), res, html);
+            return reply({ status: "newer" });
+          }
+          if (msg.keepFresh) {
+            await (await caches.open(PAGES)).put(pageKey(url), res);
+            await saveAssetsOf(html);
+          }
+          reply({ status: "same" });
+        } catch (e) {
+          reply({ status: "offline" });
+        }
+      })(),
+    );
+  }
   if (msg.type === "cache-pages") {
     event.waitUntil(
       (async () => {

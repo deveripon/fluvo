@@ -1,5 +1,13 @@
+import { execSync } from "node:child_process";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+
+/**
+ * The release this build is: the commit Vercel builds, or the local commit for a local build. Every
+ * page carries it in a meta tag, and the service worker compares it with the network copy, so a
+ * phone moves to a new release (a new day's words) on the open it appears (Ripon, 3 Dec 2026).
+ */
+const release = (process.env.VERCEL_GIT_COMMIT_SHA || execSync("git rev-parse HEAD").toString().trim()).slice(0, 12);
 
 const withNextIntl = createNextIntlPlugin({
   requestConfig: "./src/i18n/request.ts",
@@ -15,6 +23,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   poweredByHeader: false,
+  env: { FLUVOC_RELEASE: release },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],

@@ -2,6 +2,8 @@ import { defineCopy } from "@/i18n/copy";
 
 export const shellCopy = defineCopy({
   streakDays: { bn: "দিনের ধারা", en: "day streak" },
+  refresh: { bn: "রিফ্রেশ করো", en: "Refresh" },
+  refreshOffline: { bn: "ইন্টারনেট নেই, তাই সেভ করা কপিই দেখাচ্ছে।", en: "No connection, so this is the saved copy." },
   notifications: { bn: "নোটিফিকেশন", en: "Notifications" },
   markAllRead: { bn: "সব পড়া হয়েছে", en: "Mark all read" },
   noNotifications: { bn: "নতুন কিছু নেই", en: "Nothing new" },

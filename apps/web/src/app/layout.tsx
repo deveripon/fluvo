@@ -69,6 +69,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={defaultLocale} suppressHydrationWarning className={`${anek.variable} ${paper.variable} h-full`}>
       <head>
+        {/* Which release this page belongs to; public/sw.js and lib/release.ts compare it with the network copy. */}
+        <meta name="fluvoc-release" content={process.env.FLUVOC_RELEASE} />
         <script dangerouslySetInnerHTML={{ __html: PREFS_HEAD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: PWA_CAPTURE_SCRIPT }} />
       </head>
