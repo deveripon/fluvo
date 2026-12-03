@@ -19,7 +19,7 @@ export interface TenseExample {
  * learner sees the same shape in the rule and in the sentence (Ripon, 3 Dec 2026: rules in Bangla,
  * like a grammar book, but easy).
  */
-export type BlockKind = "subject" | "helper" | "not" | "verb" | "object" | "extra";
+export type BlockKind = "subject" | "helper" | "not" | "verb" | "object" | "extra" | "key";
 
 /** One block: its kind, its name in English and in Bangla, and the words that fill it in the example. */
 export type Block = [kind: BlockKind, en: string, bn: string, words: string];

@@ -93,7 +93,7 @@ export function MaterialTile({ href, emoji, title, sub, look, index = 0 }: { hre
 export function StructureCard({ className }: { className?: string }) {
   const c = useCopy(grammarCopy);
   return (
-    <ForwardLink href="/learn/structure" className={cn("pressable flex items-center gap-3 rounded-2xl bg-lagoon-soft p-3.5 text-lagoon-ink", className)}>
+    <ForwardLink href="/learn/grammar/structure" className={cn("pressable flex items-center gap-3 rounded-2xl bg-lagoon-soft p-3.5 text-lagoon-ink", className)}>
       <LiveEmoji name="blue-book" size={40} />
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{c.structureCard}</span>

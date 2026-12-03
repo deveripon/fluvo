@@ -26,6 +26,8 @@ export const BLOCK_LOOK: Record<BlockKind, string> = {
   verb: "bg-marigold-soft text-marigold-ink",
   object: "bg-rose-soft text-rose-ink",
   extra: "bg-muted text-foreground",
+  // The word a chapter is about (an article, a preposition), outlined so it stands out.
+  key: "bg-card text-foreground ring-2 ring-primary/60",
 };
 
 const endOf = (form: SentenceForm | "none") => (form === "question" ? "?" : form === "none" ? "" : ".");
@@ -172,6 +174,86 @@ export function SentenceBuilder({ blocks, form, onDone }: { blocks: readonly Blo
                   </motion.button>
                 ),
               )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/**
+ * Fill the blank: the sentence with a gap, its Bangla, and a few words to pick from. A wrong word
+ * shakes and nothing is lost; the right one drops into the gap and the reason shows, in Bangla,
+ * so every answer teaches the rule once more.
+ */
+export function ChoiceQuestion({ before, after, options, answer, bn, why, onDone }: { before: string; after: string; options: string[]; answer: string; bn: string; why: string; onDone?: () => void }) {
+  const c = useCopy(grammarCopy);
+  const say = useSpeak();
+  const reduce = useReducedMotion();
+  const [picked, setPicked] = useState(false);
+  const [shake, setShake] = useState<{ at: string; n: number } | null>(null);
+  const none = answer === "—";
+  const sentence = [before, none ? "" : answer, after].filter(Boolean).join(" ");
+
+  const pick = (o: string) => {
+    if (picked) return;
+    if (o !== answer) {
+      haptic("error");
+      setShake({ at: o, n: (shake?.n ?? 0) + 1 });
+      return;
+    }
+    haptic("success");
+    setPicked(true);
+    say(sentence);
+    onDone?.();
+  };
+
+  return (
+    <div className="rounded-2xl bg-card p-4 ring-1 ring-border">
+      <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-2 font-paper text-[19px] leading-snug font-medium" lang="en" aria-live="polite">
+        {before && <span>{before}</span>}
+        {picked ? (
+          <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("rounded-lg px-2 py-0.5", none ? "bg-muted text-muted-foreground" : BLOCK_LOOK.key)}>
+            {none ? c.nothingHere : answer}
+          </motion.span>
+        ) : (
+          <span className="inline-block min-w-14 rounded-lg border-b-2 border-dashed border-primary/60 px-2 text-center text-muted-foreground" aria-label={c.blank}>
+            ?
+          </span>
+        )}
+        {after && <span>{after}</span>}
+      </p>
+      <p className="mt-2 text-[15px] text-muted-foreground" lang="bn">
+        {bn}
+      </p>
+      <AnimatePresence mode="wait" initial={false}>
+        {picked ? (
+          <motion.div key="why" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex items-start gap-3 rounded-xl bg-brand-soft px-3 py-2.5 text-brand-ink">
+            <LiveEmoji name="party-popper" size={34} react={1} reaction="pop" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold">{c.rightAnswer}</span>
+              <span className="mt-0.5 block text-[14.5px] leading-relaxed">{why}</span>
+            </span>
+          </motion.div>
+        ) : (
+          <motion.div key="pick" className="mt-4 border-t pt-4">
+            <p className="mb-2.5 text-[13px] text-muted-foreground">{c.chooseTap}</p>
+            <div className="flex flex-wrap gap-2">
+              {options.map((o) => (
+                <motion.button
+                  key={`${o}-${shake?.at === o ? shake.n : 0}`}
+                  type="button"
+                  onClick={() => pick(o)}
+                  animate={shake?.at === o && !reduce ? { x: [0, -7, 7, -4, 4, 0] } : undefined}
+                  transition={{ duration: 0.35 }}
+                  className="pressable min-h-11 min-w-16 rounded-xl bg-muted px-4 py-2 font-paper text-[17px] font-semibold ring-1 ring-black/5"
+                  lang="en"
+                  aria-label={o === "—" ? c.nothingHere : o}
+                >
+                  {o === "—" ? c.nothingHere : o}
+                </motion.button>
+              ))}
             </div>
           </motion.div>
         )}

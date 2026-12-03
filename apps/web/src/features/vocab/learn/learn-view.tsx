@@ -1,7 +1,8 @@
 "use client";
 
 import { Deferred } from "@/components/shared/deferred";
-import { ChevronRight, Search } from "lucide-react";
+import { Check, ChevronRight, Search } from "lucide-react";
+import { LiveEmoji } from "@/components/media/live-emoji";
 import { PageHeader } from "@/components/shared/page-header";
 import { ForwardLink } from "@/components/shared/nav-link";
 import { Section } from "@/components/shared/section";
@@ -9,14 +10,15 @@ import { Stat } from "@/components/shared/stat";
 import { Meter } from "@/components/shared/progress-ring";
 import { Pill } from "@/components/shared/pill";
 import { useFormat, usePrefs } from "@/components/providers/prefs-provider";
-import { useCopy } from "@/i18n/use-copy";
+import { useBi, useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
 import { DAYS, SENTENCES, WORDS, dayLabel, latestDay, sentencesOfDay } from "@/lib/vocab";
-import { IDIOMS, IRREGULAR_VERBS, MISTAKES, PHRASE_SETS, TENSES } from "@/lib/grammar";
+import { useChaptersDone } from "@/lib/chapters-done";
+import { cn } from "@/lib/utils";
 import { useVocab } from "@/stores/vocab-store";
 import { useDhakaDay } from "@/hooks/use-clock";
 import { grammarCopy } from "@/features/vocab/grammar/copy";
-import { MaterialTile } from "@/features/vocab/grammar/parts";
+import { LEARN_PATH } from "@/features/vocab/grammar/chapters";
 import { learnCopy } from "./copy";
 import { DayBook } from "./day-book";
 import { CalendarButton } from "./day-calendar";
@@ -24,7 +26,6 @@ import { SentenceCard } from "./sentence-card";
 import { allStats, dayProgress, dayStats } from "./stats";
 import { DayTrophyBadge } from "./day-trophy";
 
-const PHRASE_COUNT = PHRASE_SETS.reduce((n, p) => n + p.phrases.length, 0);
 /** Today's sentences shown on Learn before the link to all of them. */
 const TODAY_SENTENCES = 3;
 
@@ -42,20 +43,13 @@ export function LearnView() {
   const fmt = useFormat();
   const { locale } = usePrefs();
   const cards = useVocab((s) => s.cards);
+  const bi = useBi();
+  const finished = useChaptersDone();
   const lessons = useVocab((s) => s.lessons);
   const today = useDhakaDay();
   const all = allStats(cards);
   const latest = latestDay();
   const todays = latest ? sentencesOfDay(latest.id) : [];
-  const tiles = [
-    { href: "/learn/structure", emoji: "blue-book", title: g.structureTile, sub: g.structureTileSub, look: "bg-lagoon-soft text-lagoon-ink" },
-    { href: "/learn/sentences", emoji: "speech-balloon", title: g.sentencesTile, sub: fill(g.sentencesTileSub, { n: fmt.num(SENTENCES.length) }), look: "bg-lagoon-soft text-lagoon-ink" },
-    { href: "/learn/tenses", emoji: "hourglass-not-done", title: g.tensesTile, sub: fill(g.tensesTileSub, { n: fmt.num(TENSES.length) }), look: "bg-marigold-soft text-marigold-ink" },
-    { href: "/learn/verbs", emoji: "running-shoe", title: g.verbsTile, sub: fill(g.verbsTileSub, { n: fmt.num(IRREGULAR_VERBS.length) }), look: "bg-brand-soft text-brand-ink" },
-    { href: "/learn/idioms", emoji: "light-bulb", title: g.idiomsTile, sub: fill(g.idiomsTileSub, { n: fmt.num(IDIOMS.length) }), look: "bg-rose-soft text-rose-ink" },
-    { href: "/learn/phrases", emoji: "handshake", title: g.phrasesTile, sub: fill(g.phrasesTileSub, { n: fmt.num(PHRASE_SETS.length), m: fmt.num(PHRASE_COUNT) }), look: "bg-coral-soft text-coral-ink" },
-    { href: "/learn/mistakes", emoji: "magnifying-glass-tilted-left", title: g.mistakesTile, sub: fill(g.mistakesTileSub, { n: fmt.num(MISTAKES.length) }), look: "bg-muted text-foreground" },
-  ];
 
   return (
     <>
@@ -77,14 +71,34 @@ export function LearnView() {
         </ForwardLink>
       </div>
 
-      <Section title={g.hubTitle} description={g.hubSub} className="pt-5">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {tiles.map((t, i) => (
-            <li key={t.href}>
-              <MaterialTile {...t} index={i} />
-            </li>
-          ))}
-        </ul>
+      <Section title={g.chaptersTitle} description={g.chaptersSub} className="pt-5">
+        <ol className="overflow-hidden rounded-3xl bg-card ring-1 ring-border [&>li+li]:border-t">
+          {LEARN_PATH.map((p, i) => {
+            const done = Boolean(p.chapterId && finished.includes(p.chapterId));
+            return (
+              <li key={p.href}>
+                <ForwardLink href={p.href} className="pressable flex min-h-[72px] items-center gap-3 px-4 py-3 hover:bg-muted/40">
+                  <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl", p.look)}>
+                    <LiveEmoji name={p.emoji} size={32} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="num block text-[12px] font-semibold text-muted-foreground">{fill(g.chapterN, { n: fmt.num(i + 1) })}</span>
+                    <span className="block truncate text-[15.5px] leading-snug font-semibold">{bi(p.title)}</span>
+                    <span className="block truncate text-[13px] text-muted-foreground">{bi(p.sub)}</span>
+                  </span>
+                  {done ? (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[12px] font-semibold text-brand-ink">
+                      <Check className="size-3.5" aria-hidden />
+                      {g.chapterDone}
+                    </span>
+                  ) : (
+                    <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+                  )}
+                </ForwardLink>
+              </li>
+            );
+          })}
+        </ol>
       </Section>
 
       <Deferred minHeight={900}>

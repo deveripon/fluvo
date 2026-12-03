@@ -1,44 +1,12 @@
 /*
- * What and why: the sentence-structure chapter as seven small steps with Mitu, one rule per step,
- * then three sentences to build. Ripon (3 Dec 2026) asked for the rules a basic grammar book
- * teaches (Subject + Verb + Object), in Bangla, told as a story and never overwhelming.
+ * What and why: chapter 1, how an English sentence is built, in seven rules with Mitu, then three
+ * sentences to build (Ripon, 3 Dec 2026: grammar-book rules in Bangla, told as a story).
  */
 
-import type { Bilingual } from "@plusmcq/contracts";
-import type { Block, SentenceForm } from "@/lib/grammar";
+import { C, H, NOT, O, PLACE, S, TIME, V, WH } from "./blocks";
+import type { Chapter, ChapterStep, PracticeItem } from "./types";
 
-/** An example under a rule: the sentence as blocks, its Bangla, and an optional label above it. */
-export interface StepExample {
-  blocks: Block[];
-  form: SentenceForm | "none";
-  lang?: "en" | "bn";
-  bn?: string;
-  label?: "banglaOrder" | "englishOrder";
-}
-
-export interface StructureStep {
-  emoji: string;
-  title: Bilingual;
-  text: Bilingual;
-  /** The rule as named blocks, with no words in them. */
-  rule?: Block[];
-  examples?: StepExample[];
-  /** A short two-column table, such as I → am. */
-  table?: [string, string][];
-  tableNote?: Bilingual;
-}
-
-const S = (w = ""): Block => ["subject", "Subject", "কর্তা", w];
-const V = (w = "", en = "Verb", bn = "ক্রিয়া"): Block => ["verb", en, bn, w];
-const O = (w = ""): Block => ["object", "Object", "কর্ম", w];
-const H = (w = "", en = "Helper", bn = "সাহায্যকারী ক্রিয়া"): Block => ["helper", en, bn, w];
-const NOT: Block = ["not", "not", "না", "not"];
-const C = (w = ""): Block => ["extra", "Complement", "কেমন বা কী", w];
-const PLACE = (w = ""): Block => ["extra", "Place", "স্থান", w];
-const TIME = (w = ""): Block => ["extra", "Time", "সময়", w];
-const WH = (w = ""): Block => ["extra", "Wh-word", "প্রশ্নশব্দ", w];
-
-export const STRUCTURE_STEPS: StructureStep[] = [
+const steps: ChapterStep[] = [
   {
     emoji: "puzzle-piece",
     title: { bn: "প্রতিটি বাক্যে দুটি জিনিস লাগবেই", en: "Every sentence needs two things" },
@@ -56,8 +24,8 @@ export const STRUCTURE_STEPS: StructureStep[] = [
     text: { bn: "বাংলায় ক্রিয়া বসে একদম শেষে। ইংরেজিতে ক্রিয়া বসে কর্তার ঠিক পরে, তারপর কর্ম।", en: "In Bangla the verb comes last. In English it comes right after the subject, then the object." },
     rule: [S(), V(), O()],
     examples: [
-      { label: "banglaOrder", lang: "bn", form: "positive", blocks: [["subject", "কর্তা", "", "মিতু"], ["object", "কর্ম", "", "কোড"], ["verb", "ক্রিয়া", "", "লেখে"]] },
-      { label: "englishOrder", form: "positive", blocks: [S("Mitu"), V("writes"), O("code")] },
+      { label: { bn: "বাংলায়", en: "In Bangla" }, lang: "bn", form: "positive", blocks: [["subject", "কর্তা", "", "মিতু"], ["object", "কর্ম", "", "কোড"], ["verb", "ক্রিয়া", "", "লেখে"]] },
+      { label: { bn: "ইংরেজিতে", en: "In English" }, form: "positive", blocks: [S("Mitu"), V("writes"), O("code")] },
     ],
   },
   {
@@ -127,9 +95,20 @@ export const STRUCTURE_STEPS: StructureStep[] = [
   },
 ];
 
-/** The last step: three sentences to build, one rule each from the steps before. */
-export const STRUCTURE_PRACTICE: { blocks: Block[]; form: SentenceForm; bn: string }[] = [
-  { blocks: [S("Mitu"), V("drinks", "Verb + s"), O("tea"), TIME("every morning")], form: "positive", bn: "মিতু প্রতিদিন সকালে চা খায়।" },
-  { blocks: [S("Mitu"), H("is", "am / is / are", "be verb"), NOT, C("tired")], form: "negative", bn: "মিতু ক্লান্ত নয়।" },
-  { blocks: [WH("Where"), H("does"), S("Mitu"), V("work")], form: "question", bn: "মিতু কোথায় কাজ করে?" },
+const practice: PracticeItem[] = [
+  { kind: "build", blocks: [S("Mitu"), V("drinks", "Verb + s"), O("tea"), TIME("every morning")], form: "positive", bn: "মিতু প্রতিদিন সকালে চা খায়।" },
+  { kind: "build", blocks: [S("Mitu"), H("is", "am / is / are", "be verb"), NOT, C("tired")], form: "negative", bn: "মিতু ক্লান্ত নয়।" },
+  { kind: "build", blocks: [WH("Where"), H("does"), S("Mitu"), V("work")], form: "question", bn: "মিতু কোথায় কাজ করে?" },
 ];
+
+export const structure: Chapter = {
+  id: "structure",
+  emoji: "blue-book",
+  look: "bg-lagoon-soft text-lagoon-ink",
+  title: { bn: "বাক্যের গঠন", en: "Sentence structure" },
+  sub: { bn: "৭টি সহজ ধাপে Subject + Verb + Object", en: "Subject + Verb + Object in 7 easy steps" },
+  story: { bn: "মিতু ঢাকার একজন ডেভেলপার। তার সাথে ৭টি ধাপে দেখো ইংরেজি বাক্য কীভাবে বানায়।", en: "Mitu is a developer in Dhaka. Follow her through seven steps of how an English sentence is built." },
+  steps,
+  practice,
+  done: { bn: "দারুণ! ইংরেজি বাক্যের গঠন তুমি জেনে গেছ।", en: "Well done! You know how an English sentence is built." },
+};

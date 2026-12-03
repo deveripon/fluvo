@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
   // Usage counts go to PostHog's US region through the app's own address (lib/analytics.ts), so
   // the browser makes no third-party request and the service worker, which skips /api/, never
   // caches them. The client posts without a trailing slash; PostHog's batch endpoint takes one.
+  // The sentence-structure chapter moved into the grammar chapters on 4 Dec 2026, a day after it shipped.
+  async redirects() {
+    return [{ source: "/learn/structure", destination: "/learn/grammar/structure", permanent: false }];
+  },
   async rewrites() {
     return [{ source: "/api/ingest/batch", destination: "https://us.i.posthog.com/batch/" }];
   },
