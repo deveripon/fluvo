@@ -194,7 +194,9 @@ export function ChoiceQuestion({ before, after, options, answer, bn, why, onDone
   const [picked, setPicked] = useState(false);
   const [shake, setShake] = useState<{ at: string; n: number } | null>(null);
   const none = answer === "—";
-  const sentence = [before, none ? "" : answer, after].filter(Boolean).join(" ");
+  // A full stop or question mark right after the blank sits against it, not a space away.
+  const [, glued = "", rest = ""] = after.match(/^([.,!?;:]*)\s*(.*)$/) ?? [];
+  const sentence = `${[before, none ? "" : answer].filter(Boolean).join(" ")}${glued} ${rest}`.trim();
 
   const pick = (o: string) => {
     if (picked) return;
@@ -213,16 +215,19 @@ export function ChoiceQuestion({ before, after, options, answer, bn, why, onDone
     <div className="rounded-2xl bg-card p-4 ring-1 ring-border">
       <p className="flex flex-wrap items-baseline gap-x-1.5 gap-y-2 font-paper text-[19px] leading-snug font-medium" lang="en" aria-live="polite">
         {before && <span>{before}</span>}
-        {picked ? (
-          <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("rounded-lg px-2 py-0.5", none ? "bg-muted text-muted-foreground" : BLOCK_LOOK.key)}>
-            {none ? c.nothingHere : answer}
-          </motion.span>
-        ) : (
-          <span className="inline-block min-w-14 rounded-lg border-b-2 border-dashed border-primary/60 px-2 text-center text-muted-foreground" aria-label={c.blank}>
-            ?
-          </span>
-        )}
-        {after && <span>{after}</span>}
+        <span className="inline-flex items-baseline">
+          {picked ? (
+            <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("rounded-lg px-2 py-0.5", none ? "bg-muted text-muted-foreground" : BLOCK_LOOK.key)}>
+              {none ? c.nothingHere : answer}
+            </motion.span>
+          ) : (
+            <span className="inline-block min-w-14 rounded-lg border-b-2 border-dashed border-primary/60 px-2 text-center text-muted-foreground" aria-label={c.blank}>
+              ?
+            </span>
+          )}
+          {glued}
+        </span>
+        {rest && <span>{rest}</span>}
       </p>
       <p className="mt-2 text-[15px] text-muted-foreground" lang="bn">
         {bn}

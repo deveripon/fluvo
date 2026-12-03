@@ -77,7 +77,7 @@ function StepCard({ step }: { step: ChapterStep }) {
         <LiveEmoji name={step.emoji} size={56} priority />
         <div className="min-w-0">
           <h2 className="text-[1.2rem] leading-snug font-semibold">{bi(step.title)}</h2>
-          <p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">{bi(step.text)}</p>
+          <p className="mt-1.5 text-[16px] leading-relaxed whitespace-pre-line text-muted-foreground">{bi(step.text)}</p>
         </div>
       </div>
       {step.rule && (
