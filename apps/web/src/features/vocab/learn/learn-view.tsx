@@ -71,37 +71,75 @@ export function LearnView() {
         </ForwardLink>
       </div>
 
-      <Section title={g.chaptersTitle} description={g.chaptersSub} className="pt-5">
-        <ol className="overflow-hidden rounded-3xl bg-card ring-1 ring-border [&>li+li]:border-t">
-          {LEARN_PATH.map((p, i) => {
-            const done = Boolean(p.chapterId && finished.includes(p.chapterId));
+      {/* Your days come first: the day's words are the daily habit (Ripon, 4 Dec 2026). */}
+      <Section id="days" title={c.days} description={c.daysPick} className="scroll-mt-20 pt-5" action={<CalendarButton />}>
+        <ul className="space-y-2.5">
+          {NEWEST_FIRST.map(({ day, no }, i) => {
+            const st = dayStats(day.id, cards);
+            const daySentences = sentencesOfDay(day.id);
+            const sentencesLearned = daySentences.filter((x) => cards[x.id]).length;
+            const done = dayProgress(day.id, cards).complete;
             return (
-              <li key={p.href}>
-                <ForwardLink href={p.href} className="pressable flex min-h-[72px] items-center gap-3 px-4 py-3 hover:bg-muted/40">
-                  <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl", p.look)}>
-                    <LiveEmoji name={p.emoji} size={32} />
-                  </span>
+              <li key={day.id}>
+                <ForwardLink href={`/learn/${day.id}`} className="pressable group flex items-center gap-4 rounded-2xl bg-card p-3 pr-2 ring-1 ring-border hover:ring-foreground/20">
+                  <DayBook no={no} emoji={day.words[0]?.emoji ?? "open-book"} number={fmt.num(no)} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
                   <span className="min-w-0 flex-1">
-                    <span className="num block text-[12px] font-semibold text-muted-foreground">{fill(g.chapterN, { n: fmt.num(i + 1) })}</span>
-                    <span className="block truncate text-[15.5px] leading-snug font-semibold">{bi(p.title)}</span>
-                    <span className="block truncate text-[13px] text-muted-foreground">{bi(p.sub)}</span>
-                  </span>
-                  {done ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[12px] font-semibold text-brand-ink">
-                      <Check className="size-3.5" aria-hidden />
-                      {g.chapterDone}
+                    <span className="flex items-center gap-2">
+                      <span className="num truncate text-[15.5px] font-semibold">{dayLabel(day.id, locale)}</span>
+                      {i === 0 && <Pill tone="brand">{c.newest}</Pill>}
+                      {done && <Pill tone="marigold">{c.dayCompleteShort}</Pill>}
                     </span>
-                  ) : (
-                    <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-                  )}
+                    <span className="num mt-0.5 block truncate text-[13px] text-muted-foreground">
+                      {today && day.id < today ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })}
+                    </span>
+                    <span className="num block truncate text-[13px] text-muted-foreground">
+                      {fill(c.daySentencesLearned, { l: fmt.num(sentencesLearned), n: fmt.num(daySentences.length) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day.id]?.length ?? 0) })}
+                    </span>
+                    <span className="mt-2 flex items-center gap-2">
+                      <Meter value={st.total ? st.learned / st.total : 0} className="h-1 flex-1" label={fill(c.dayProgress, { p: fmt.pct(st.total ? st.learned / st.total : 0) })} />
+                      <span className="num text-[11px] text-muted-foreground">{fmt.pct(st.total ? st.learned / st.total : 0)}</span>
+                    </span>
+                  </span>
+                  {done && <DayTrophyBadge size={30} />}
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden />
                 </ForwardLink>
               </li>
             );
           })}
-        </ol>
+        </ul>
       </Section>
 
       <Deferred minHeight={900}>
+        <Section title={g.chaptersTitle} description={g.chaptersSub} className="pt-5">
+          <ol className="overflow-hidden rounded-3xl bg-card ring-1 ring-border [&>li+li]:border-t">
+            {LEARN_PATH.map((p, i) => {
+              const done = Boolean(p.chapterId && finished.includes(p.chapterId));
+              return (
+                <li key={p.href}>
+                  <ForwardLink href={p.href} className="pressable flex min-h-[72px] items-center gap-3 px-4 py-3 hover:bg-muted/40">
+                    <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl", p.look)}>
+                      <LiveEmoji name={p.emoji} size={32} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="num block text-[12px] font-semibold text-muted-foreground">{fill(g.chapterN, { n: fmt.num(i + 1) })}</span>
+                      <span className="block truncate text-[15.5px] leading-snug font-semibold">{bi(p.title)}</span>
+                      <span className="block truncate text-[13px] text-muted-foreground">{bi(p.sub)}</span>
+                    </span>
+                    {done ? (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[12px] font-semibold text-brand-ink">
+                        <Check className="size-3.5" aria-hidden />
+                        {g.chapterDone}
+                      </span>
+                    ) : (
+                      <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+                    )}
+                  </ForwardLink>
+                </li>
+              );
+            })}
+          </ol>
+        </Section>
+
         {todays.length > 0 && (
           <Section title={g.todaySentences} href="/learn/sentences" linkLabel={g.allSentences}>
             <ul className="space-y-2.5">
@@ -112,42 +150,6 @@ export function LearnView() {
           </Section>
         )}
 
-        <Section id="days" title={c.days} description={c.daysPick} className="scroll-mt-20" action={<CalendarButton />}>
-          <ul className="space-y-2.5">
-            {NEWEST_FIRST.map(({ day, no }, i) => {
-              const st = dayStats(day.id, cards);
-              const daySentences = sentencesOfDay(day.id);
-              const sentencesLearned = daySentences.filter((x) => cards[x.id]).length;
-              const done = dayProgress(day.id, cards).complete;
-              return (
-                <li key={day.id}>
-                  <ForwardLink href={`/learn/${day.id}`} className="pressable group flex items-center gap-4 rounded-2xl bg-card p-3 pr-2 ring-1 ring-border hover:ring-foreground/20">
-                    <DayBook no={no} emoji={day.words[0]?.emoji ?? "open-book"} number={fmt.num(no)} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2">
-                        <span className="num truncate text-[15.5px] font-semibold">{dayLabel(day.id, locale)}</span>
-                        {i === 0 && <Pill tone="brand">{c.newest}</Pill>}
-                        {done && <Pill tone="marigold">{c.dayCompleteShort}</Pill>}
-                      </span>
-                      <span className="num mt-0.5 block truncate text-[13px] text-muted-foreground">
-                        {today && day.id < today ? fill(c.dayCountsPast, { l: fmt.num(st.learned), s: fmt.num(st.fresh) }) : fill(c.dayCounts, { n: fmt.num(st.fresh), l: fmt.num(st.learned) })}
-                      </span>
-                      <span className="num block truncate text-[13px] text-muted-foreground">
-                        {fill(c.daySentencesLearned, { l: fmt.num(sentencesLearned), n: fmt.num(daySentences.length) })} · {fill(c.dayLessons, { n: fmt.num(lessons[day.id]?.length ?? 0) })}
-                      </span>
-                      <span className="mt-2 flex items-center gap-2">
-                        <Meter value={st.total ? st.learned / st.total : 0} className="h-1 flex-1" label={fill(c.dayProgress, { p: fmt.pct(st.total ? st.learned / st.total : 0) })} />
-                        <span className="num text-[11px] text-muted-foreground">{fmt.pct(st.total ? st.learned / st.total : 0)}</span>
-                      </span>
-                    </span>
-                    {done && <DayTrophyBadge size={30} />}
-                    <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" aria-hidden />
-                  </ForwardLink>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
       </Deferred>
     </>
   );
