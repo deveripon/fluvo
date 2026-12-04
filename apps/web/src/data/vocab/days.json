@@ -2146,5 +2146,542 @@
     "emoji": "puzzle-piece"
    }
   ]
+ },
+ {
+  "id": "2026-12-05",
+  "words": [
+   {
+    "id": "2026-12-05-01",
+    "group": "work",
+    "en": "sync up",
+    "bn": "একসাথে বসে আপডেট মিলিয়ে নেওয়া",
+    "example": "Let's sync up after lunch to go over the API changes.",
+    "exampleBn": "চলো লাঞ্চের পর একসাথে বসে API-এর পরিবর্তনগুলো দেখে নিই।",
+    "emoji": "satellite-antenna"
+   },
+   {
+    "id": "2026-12-05-02",
+    "group": "work",
+    "en": "walkthrough",
+    "bn": "ধাপে ধাপে দেখিয়ে বোঝানো",
+    "example": "I'll give the client a quick walkthrough of the new checkout flow.",
+    "exampleBn": "আমি ক্লায়েন্টকে নতুন চেকআউট ফ্লো-টা ধাপে ধাপে দ্রুত দেখিয়ে দেব।",
+    "emoji": "world-map"
+   },
+   {
+    "id": "2026-12-05-03",
+    "group": "work",
+    "en": "scope creep",
+    "bn": "কাজের পরিধি ধীরে ধীরে বেড়ে যাওয়া",
+    "example": "We need to watch out for scope creep; the client keeps adding small features.",
+    "exampleBn": "কাজের পরিধি যেন অজান্তে বেড়ে না যায়, সেদিকে খেয়াল রাখতে হবে; ক্লায়েন্ট একের পর এক ছোট ফিচার যোগ করেই যাচ্ছে।",
+    "emoji": "chart-increasing"
+   },
+   {
+    "id": "2026-12-05-04",
+    "group": "work",
+    "en": "ballpark figure",
+    "bn": "মোটামুটি একটা আন্দাজ (সংখ্যা)",
+    "example": "Can you give me a ballpark figure for how long the integration will take?",
+    "exampleBn": "ইন্টিগ্রেশনটা করতে কত সময় লাগবে, মোটামুটি একটা আন্দাজ দিতে পারবে?",
+    "emoji": "abacus"
+   },
+   {
+    "id": "2026-12-05-05",
+    "group": "work",
+    "en": "compromise",
+    "bn": "আপস; মাঝামাঝি সমাধান",
+    "example": "We made a compromise: the client gets the report now, and the charts come next sprint.",
+    "exampleBn": "আমরা একটা মাঝামাঝি সমাধানে এলাম: ক্লায়েন্ট রিপোর্টটা এখনই পাবে, আর চার্টগুলো আসবে পরের স্প্রিন্টে।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-05-06",
+    "group": "work",
+    "en": "postmortem",
+    "bn": "কোনো সমস্যার পরে কারণ খুঁজে বিশ্লেষণ",
+    "example": "We'll write a postmortem so the same outage doesn't happen again.",
+    "exampleBn": "আমরা একটা পোস্টমর্টেম লিখব, যাতে একই আউটেজ আবার না ঘটে।",
+    "emoji": "scroll"
+   },
+   {
+    "id": "2026-12-05-07",
+    "group": "work",
+    "en": "prototype",
+    "bn": "পরীক্ষামূলক প্রাথমিক নমুনা",
+    "example": "I built a quick prototype over the weekend to test the idea.",
+    "exampleBn": "আইডিয়াটা যাচাই করতে আমি সপ্তাহান্তে একটা দ্রুত প্রোটোটাইপ বানিয়েছি।",
+    "emoji": "test-tube"
+   },
+   {
+    "id": "2026-12-05-08",
+    "group": "work",
+    "en": "pain point",
+    "bn": "মূল সমস্যা বা ভোগান্তির জায়গা",
+    "example": "The client's biggest pain point is that the reports take ages to load.",
+    "exampleBn": "ক্লায়েন্টের সবচেয়ে বড় সমস্যা হলো রিপোর্টগুলো লোড হতে অনেক সময় লাগে।",
+    "emoji": "broken-heart"
+   },
+   {
+    "id": "2026-12-05-09",
+    "group": "work",
+    "en": "user story",
+    "bn": "ইউজারের দৃষ্টিতে লেখা একটা ফিচারের ছোট বর্ণনা",
+    "example": "Each user story should say who the user is and what they want to do.",
+    "exampleBn": "প্রতিটি ইউজার স্টোরিতে লেখা থাকা উচিত ইউজার কে এবং সে কী করতে চায়।",
+    "emoji": "open-book"
+   },
+   {
+    "id": "2026-12-05-10",
+    "group": "work",
+    "en": "code freeze",
+    "bn": "রিলিজের আগে কোডে পরিবর্তন বন্ধ রাখার সময়",
+    "example": "There's a code freeze from Wednesday, so only critical fixes can go in after that.",
+    "exampleBn": "বুধবার থেকে কোড ফ্রিজ, তাই এরপর শুধু জরুরি ফিক্সই ঢোকানো যাবে।",
+    "emoji": "ice"
+   },
+   {
+    "id": "2026-12-05-11",
+    "group": "work",
+    "en": "unblock",
+    "bn": "আটকে থাকা কাজের বাধা সরিয়ে দেওয়া",
+    "example": "If you review my PR today, it will unblock the mobile team.",
+    "exampleBn": "তুমি আজ আমার PR-টা রিভিউ করলে মোবাইল টিমের আটকে থাকা কাজটা এগোতে পারবে।",
+    "emoji": "unlocked"
+   },
+   {
+    "id": "2026-12-05-12",
+    "group": "work",
+    "en": "breaking change",
+    "bn": "যে পরিবর্তনে পুরোনো কোড বা অ্যাপ আর কাজ করে না",
+    "example": "This is a breaking change, so we have to warn the frontend team before we merge it.",
+    "exampleBn": "এটা একটা ব্রেকিং চেঞ্জ, তাই মার্জ করার আগে ফ্রন্টএন্ড টিমকে সতর্ক করে দিতে হবে।",
+    "emoji": "collision"
+   },
+   {
+    "id": "2026-12-05-13",
+    "group": "work",
+    "en": "set expectations",
+    "bn": "কী পাওয়া যাবে তা আগে থেকেই পরিষ্কার করে জানানো",
+    "example": "We should set clear expectations with the client about what's in version one.",
+    "exampleBn": "ভার্সন ওয়ানে কী কী থাকবে, সেটা নিয়ে ক্লায়েন্টকে আগে থেকেই পরিষ্কার ধারণা দিয়ে রাখা উচিত।",
+    "emoji": "bullseye"
+   },
+   {
+    "id": "2026-12-05-14",
+    "group": "work",
+    "en": "go live",
+    "bn": "চালু হওয়া; সবার জন্য উন্মুক্ত হওয়া",
+    "example": "The new website will go live on the first of January.",
+    "exampleBn": "নতুন ওয়েবসাইটটা জানুয়ারির এক তারিখে চালু হবে।",
+    "emoji": "fireworks"
+   },
+   {
+    "id": "2026-12-05-15",
+    "group": "work",
+    "en": "status update",
+    "bn": "কাজের অগ্রগতির হালনাগাদ খবর",
+    "example": "Please post a short status update in the channel before you log off.",
+    "exampleBn": "লগ অফ করার আগে চ্যানেলে কাজের অগ্রগতি নিয়ে একটা ছোট আপডেট দিয়ে যেও।",
+    "emoji": "bar-chart"
+   },
+   {
+    "id": "2026-12-05-16",
+    "group": "speaking",
+    "en": "at the end of the day",
+    "bn": "শেষমেশ; আসল কথা হলো",
+    "example": "At the end of the day, the client cares about results, not about which framework we use.",
+    "exampleBn": "শেষমেশ ক্লায়েন্টের কাছে ফলাফলটাই আসল, আমরা কোন ফ্রেমওয়ার্ক ব্যবহার করছি সেটা নয়।",
+    "emoji": "flag-in-hole"
+   },
+   {
+    "id": "2026-12-05-17",
+    "group": "speaking",
+    "en": "to be fair",
+    "bn": "ন্যায্যভাবে বলতে গেলে",
+    "example": "The release was late, but to be fair, the client changed the requirements twice last week.",
+    "exampleBn": "রিলিজটা দেরিতে হয়েছে, তবে ন্যায্যভাবে বললে, গত সপ্তাহে ক্লায়েন্ট দুইবার রিকোয়ারমেন্ট বদলেছে।",
+    "emoji": "dove"
+   },
+   {
+    "id": "2026-12-05-18",
+    "group": "speaking",
+    "en": "let alone",
+    "bn": "...তো দূরের কথা",
+    "example": "We barely have time to fix the bugs, let alone add new features.",
+    "exampleBn": "বাগগুলো ঠিক করারই সময় পাচ্ছি না, নতুন ফিচার যোগ করা তো দূরের কথা।",
+    "emoji": "hourglass-done"
+   },
+   {
+    "id": "2026-12-05-19",
+    "group": "speaking",
+    "en": "speaking of which",
+    "bn": "এই প্রসঙ্গে বলি",
+    "example": "The demo went well. Speaking of which, did anyone send the client the meeting notes?",
+    "exampleBn": "ডেমোটা ভালো হয়েছে। এই প্রসঙ্গে বলি, কেউ কি ক্লায়েন্টকে মিটিং নোটগুলো পাঠিয়েছে?",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-05-20",
+    "group": "speaking",
+    "en": "it depends",
+    "bn": "নির্ভর করে",
+    "example": "It depends on how quickly the backend team finishes the API.",
+    "exampleBn": "এটা নির্ভর করছে ব্যাকএন্ড টিম কত তাড়াতাড়ি API-টা শেষ করে তার ওপর।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-05-21",
+    "group": "speaking",
+    "en": "figure out",
+    "bn": "ভেবে বা খুঁজে বের করা",
+    "example": "I'm still trying to figure out why the build fails only on the CI server.",
+    "exampleBn": "বিল্ডটা কেন শুধু CI সার্ভারেই ফেল করছে, আমি এখনো সেটা বের করার চেষ্টা করছি।",
+    "emoji": "brain"
+   },
+   {
+    "id": "2026-12-05-22",
+    "group": "speaking",
+    "en": "what if",
+    "bn": "যদি ... করি, তাহলে কেমন হয়?",
+    "example": "What if we send the report by email instead of making users download it?",
+    "exampleBn": "ইউজারদের ডাউনলোড করতে না বলে যদি আমরা রিপোর্টটা ইমেইলে পাঠিয়ে দিই, তাহলে কেমন হয়?",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-05-23",
+    "group": "speaking",
+    "en": "come up with",
+    "bn": "(আইডিয়া বা সমাধান) মাথা খাটিয়ে বের করা",
+    "example": "We need to come up with a better name for this function.",
+    "exampleBn": "এই ফাংশনের জন্য আমাদের একটা ভালো নাম বের করতে হবে।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-05-24",
+    "group": "speaking",
+    "en": "from my point of view",
+    "bn": "আমার দৃষ্টিতে; আমার মতে",
+    "example": "From my point of view, the simpler design is easier for older users.",
+    "exampleBn": "আমার দৃষ্টিতে, সহজ ডিজাইনটা বয়স্ক ইউজারদের জন্য বেশি সুবিধাজনক।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-05-25",
+    "group": "speaking",
+    "en": "regarding",
+    "bn": "...এর ব্যাপারে; ...সম্পর্কে",
+    "example": "Regarding the deadline, I think we need one more week.",
+    "exampleBn": "ডেডলাইনের ব্যাপারে বলি, আমার মনে হয় আমাদের আরও এক সপ্তাহ লাগবে।",
+    "emoji": "label"
+   },
+   {
+    "id": "2026-12-05-26",
+    "group": "speaking",
+    "en": "in general",
+    "bn": "সাধারণভাবে; সাধারণত",
+    "example": "In general, our clients prefer a short call to a long email.",
+    "exampleBn": "সাধারণভাবে, আমাদের ক্লায়েন্টরা লম্বা ইমেইলের চেয়ে ছোট একটা কল বেশি পছন্দ করেন।",
+    "emoji": "globe-showing-asia-australia"
+   },
+   {
+    "id": "2026-12-05-27",
+    "group": "speaking",
+    "en": "fair enough",
+    "bn": "ঠিক আছে, কথাটা যুক্তিসঙ্গত",
+    "example": "Fair enough, let's try your approach first and compare the results.",
+    "exampleBn": "ঠিক আছে, যুক্তি আছে; আগে তোমার পদ্ধতিটা চেষ্টা করি, তারপর ফলাফল মিলিয়ে দেখি।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-05-28",
+    "group": "speaking",
+    "en": "at least",
+    "bn": "অন্তত",
+    "example": "We lost the logs, but at least the user data is safe.",
+    "exampleBn": "আমরা লগগুলো হারিয়েছি, তবে অন্তত ইউজারদের ডেটা নিরাপদ আছে।",
+    "emoji": "shield"
+   },
+   {
+    "id": "2026-12-05-29",
+    "group": "speaking",
+    "en": "I was wondering if",
+    "bn": "ভাবছিলাম, যদি... (বিনয়ী অনুরোধ)",
+    "example": "I was wondering if you could take a look at my query when you're free.",
+    "exampleBn": "ভাবছিলাম, তুমি ফ্রি হলে আমার কোয়েরিটা একটু দেখে দিতে পারবে কি না।",
+    "emoji": "owl"
+   },
+   {
+    "id": "2026-12-05-30",
+    "group": "speaking",
+    "en": "hang on",
+    "bn": "একটু দাঁড়াও; এক মিনিট অপেক্ষা করো",
+    "example": "Hang on, someone's at the door. I'll be back in a minute.",
+    "exampleBn": "একটু দাঁড়াও, দরজায় কেউ এসেছে। আমি এক মিনিটের মধ্যে ফিরছি।",
+    "emoji": "stopwatch"
+   },
+   {
+    "id": "2026-12-05-31",
+    "group": "verbs",
+    "en": "hear",
+    "bn": "শোনা",
+    "example": "Have you heard back from the client about the new design?",
+    "exampleBn": "নতুন ডিজাইন নিয়ে ক্লায়েন্টের কাছ থেকে কোনো উত্তর পেয়েছ?",
+    "emoji": "headphone",
+    "forms": "hear – heard – heard"
+   },
+   {
+    "id": "2026-12-05-32",
+    "group": "verbs",
+    "en": "misunderstand",
+    "bn": "ভুল বোঝা",
+    "example": "Sorry, I misunderstood the requirement and built the wrong filter.",
+    "exampleBn": "দুঃখিত, আমি রিকোয়ারমেন্টটা ভুল বুঝেছিলাম, তাই ভুল ফিল্টার বানিয়ে ফেলেছি।",
+    "emoji": "cross-mark",
+    "forms": "misunderstand – misunderstood – misunderstood"
+   },
+   {
+    "id": "2026-12-05-33",
+    "group": "verbs",
+    "en": "mislead",
+    "bn": "বিভ্রান্ত করা; ভুল পথে নিয়ে যাওয়া",
+    "example": "The error message misled me; the real problem was in the config file.",
+    "exampleBn": "এরর মেসেজটা আমাকে বিভ্রান্ত করেছিল; আসল সমস্যাটা ছিল কনফিগ ফাইলে।",
+    "emoji": "dizzy",
+    "forms": "mislead – misled – misled"
+   },
+   {
+    "id": "2026-12-05-34",
+    "group": "verbs",
+    "en": "override",
+    "bn": "আগেরটা বাতিল করে নিজেরটা বসানো",
+    "example": "I've overridden the default timeout because the report takes longer to generate.",
+    "exampleBn": "রিপোর্ট তৈরি হতে বেশি সময় লাগে বলে আমি ডিফল্ট টাইমআউটটা বদলে নিজের মান বসিয়েছি।",
+    "emoji": "gear",
+    "forms": "override – overrode – overridden"
+   },
+   {
+    "id": "2026-12-05-35",
+    "group": "verbs",
+    "en": "rewrite",
+    "bn": "নতুন করে লেখা",
+    "example": "We rewrote the whole payment module last month, and it's much cleaner now.",
+    "exampleBn": "গত মাসে আমরা পুরো পেমেন্ট মডিউলটা নতুন করে লিখেছি, এখন এটা অনেক পরিষ্কার।",
+    "emoji": "writing-hand",
+    "forms": "rewrite – rewrote – rewritten"
+   },
+   {
+    "id": "2026-12-05-36",
+    "group": "verbs",
+    "en": "spread",
+    "bn": "ছড়িয়ে পড়া; ছড়ানো",
+    "example": "The news about the new office spread quickly across the company.",
+    "exampleBn": "নতুন অফিসের খবরটা খুব দ্রুত পুরো কোম্পানিতে ছড়িয়ে পড়ল।",
+    "emoji": "loudspeaker",
+    "forms": "spread – spread – spread"
+   },
+   {
+    "id": "2026-12-05-37",
+    "group": "verbs",
+    "en": "foresee",
+    "bn": "আগে থেকে আঁচ করা",
+    "example": "Nobody foresaw that traffic would double during the Eid sale.",
+    "exampleBn": "ঈদের সেলে ট্রাফিক যে দ্বিগুণ হয়ে যাবে, সেটা কেউ আগে থেকে আঁচ করতে পারেনি।",
+    "emoji": "crystal-ball",
+    "forms": "foresee – foresaw – foreseen"
+   },
+   {
+    "id": "2026-12-05-38",
+    "group": "verbs",
+    "en": "grow",
+    "bn": "বেড়ে ওঠা; বড় হওয়া",
+    "example": "Our team has grown from five to twelve people this year.",
+    "exampleBn": "এ বছর আমাদের টিম পাঁচজন থেকে বেড়ে বারোজন হয়েছে।",
+    "emoji": "seedling",
+    "forms": "grow – grew – grown"
+   },
+   {
+    "id": "2026-12-05-39",
+    "group": "verbs",
+    "en": "win",
+    "bn": "জেতা",
+    "example": "We won the contract for the hospital's appointment app.",
+    "exampleBn": "আমরা হাসপাতালের অ্যাপয়েন্টমেন্ট অ্যাপের কন্ট্রাক্টটা জিতেছি।",
+    "emoji": "1st-place-medal",
+    "forms": "win – won – won"
+   },
+   {
+    "id": "2026-12-05-40",
+    "group": "verbs",
+    "en": "split",
+    "bn": "ভাগ করা",
+    "example": "We split the bill at the restaurant after the team dinner.",
+    "exampleBn": "টিম ডিনারের পর আমরা রেস্টুরেন্টের বিলটা ভাগ করে দিয়েছিলাম।",
+    "emoji": "receipt",
+    "forms": "split – split – split"
+   },
+   {
+    "id": "2026-12-05-41",
+    "group": "everyday",
+    "en": "rush hour",
+    "bn": "অফিস যাওয়া-আসার ভিড়ের সময়",
+    "example": "I try to leave home before rush hour, or the bus takes forever.",
+    "exampleBn": "আমি রাশ আওয়ারের আগেই বাসা থেকে বের হওয়ার চেষ্টা করি, নইলে বাসে অনেক সময় লেগে যায়।",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2026-12-05-42",
+    "group": "everyday",
+    "en": "metro",
+    "bn": "মেট্রোরেল",
+    "example": "I take the metro from Agargaon to Motijheel, and it only takes about twenty minutes.",
+    "exampleBn": "আমি আগারগাঁও থেকে মতিঝিল মেট্রোতে যাই, মাত্র বিশ মিনিটের মতো লাগে।",
+    "emoji": "ticket"
+   },
+   {
+    "id": "2026-12-05-43",
+    "group": "everyday",
+    "en": "flyover",
+    "bn": "ফ্লাইওভার; উড়ালসড়ক",
+    "example": "If you take the flyover, you'll skip most of the traffic at Moghbazar.",
+    "exampleBn": "ফ্লাইওভার দিয়ে গেলে মগবাজারের বেশিরভাগ জ্যাম এড়াতে পারবে।",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2026-12-05-44",
+    "group": "everyday",
+    "en": "tea stall",
+    "bn": "চায়ের দোকান; টং",
+    "example": "We take a short break at the tea stall outside the office every afternoon.",
+    "exampleBn": "প্রতিদিন বিকেলে আমরা অফিসের বাইরের চায়ের দোকানে একটা ছোট বিরতি নিই।",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-05-45",
+    "group": "everyday",
+    "en": "queue",
+    "bn": "লাইন; সারি",
+    "example": "There was a long queue at the ATM, so I came back later.",
+    "exampleBn": "এটিএম-এ লম্বা লাইন ছিল, তাই আমি পরে আবার এসেছিলাম।",
+    "emoji": "bank"
+   },
+   {
+    "id": "2026-12-05-46",
+    "group": "everyday",
+    "en": "gas pressure",
+    "bn": "গ্যাসের চাপ",
+    "example": "The gas pressure is so low in winter that cooking rice takes ages.",
+    "exampleBn": "শীতে গ্যাসের চাপ এত কম থাকে যে ভাত রান্না করতেই অনেক সময় লেগে যায়।",
+    "emoji": "fire"
+   },
+   {
+    "id": "2026-12-05-47",
+    "group": "everyday",
+    "en": "in season",
+    "bn": "মৌসুম চলছে এমন; এখন সহজে পাওয়া যায়",
+    "example": "Cauliflower is in season now, so it's cheap at the local bazaar.",
+    "exampleBn": "এখন ফুলকপির মৌসুম, তাই পাড়ার বাজারে এটা সস্তা।",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2026-12-05-48",
+    "group": "everyday",
+    "en": "wedding season",
+    "bn": "বিয়ের মৌসুম",
+    "example": "It's wedding season, so I have an invitation almost every weekend.",
+    "exampleBn": "এখন বিয়ের মৌসুম, তাই প্রায় প্রতি সপ্তাহান্তেই একটা দাওয়াত থাকে।",
+    "emoji": "party-popper"
+   },
+   {
+    "id": "2026-12-05-49",
+    "group": "everyday",
+    "en": "loose change",
+    "bn": "খুচরা টাকা; ভাংতি",
+    "example": "Keep some loose change with you; rickshaw pullers rarely have change for big notes.",
+    "exampleBn": "সঙ্গে কিছু খুচরা টাকা রেখো; রিকশাওয়ালাদের কাছে বড় নোটের ভাংতি খুব কমই থাকে।",
+    "emoji": "coin"
+   },
+   {
+    "id": "2026-12-05-50",
+    "group": "everyday",
+    "en": "bundle up",
+    "bn": "গরম কাপড়ে ভালো করে মুড়িয়ে নেওয়া",
+    "example": "Bundle up before you go out; it's going to be really cold tonight.",
+    "exampleBn": "বের হওয়ার আগে ভালো করে গরম কাপড় পরে নাও; আজ রাতে বেশ ঠান্ডা পড়বে।",
+    "emoji": "snowman"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-05-s01",
+    "en": "The backup might have failed because the disk was full.",
+    "bn": "ডিস্ক ভরে গিয়েছিল বলে হয়তো ব্যাকআপটা ফেল করেছে।",
+    "note": "Past possibility: might have + past participle",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-05-s02",
+    "en": "I'll be working from home on Monday, so just message me if you need anything.",
+    "bn": "সোমবার আমি বাসা থেকে কাজ করব, তাই কিছু লাগলে আমাকে মেসেজ দিও।",
+    "note": "Future continuous: will be + verb-ing",
+    "emoji": "house"
+   },
+   {
+    "id": "2026-12-05-s03",
+    "en": "I need to get my laptop repaired before the client demo on Sunday.",
+    "bn": "রবিবারের ক্লায়েন্ট ডেমোর আগে আমার ল্যাপটপটা সারিয়ে নিতে হবে।",
+    "note": "Causative: get + object + past participle",
+    "emoji": "laptop"
+   },
+   {
+    "id": "2026-12-05-s04",
+    "en": "Why don't we ask the client for real data before we design the report?",
+    "bn": "রিপোর্টটা ডিজাইন করার আগে আমরা ক্লায়েন্টের কাছ থেকে আসল ডেটা চেয়ে নিই না কেন?",
+    "note": "Suggestion: Why don't we + verb?",
+    "emoji": "clipboard"
+   },
+   {
+    "id": "2026-12-05-s05",
+    "en": "The update was supposed to go live yesterday, but we found a last-minute bug.",
+    "bn": "আপডেটটা গতকাল চালু হওয়ার কথা ছিল, কিন্তু শেষ মুহূর্তে আমরা একটা বাগ পেয়ে গেলাম।",
+    "note": "was supposed to + verb (planned, but it didn't happen)",
+    "emoji": "tear-off-calendar"
+   },
+   {
+    "id": "2026-12-05-s06",
+    "en": "I wish I knew more about DevOps; I always have to ask someone for help.",
+    "bn": "ইশ, DevOps সম্পর্কে যদি আরও জানতাম; প্রতিবারই কারও কাছে সাহায্য চাইতে হয়।",
+    "note": "Wish + past simple (a wish about now)",
+    "emoji": "shooting-star"
+   },
+   {
+    "id": "2026-12-05-s07",
+    "en": "The developer who built this module has left the company, so nobody fully understands it.",
+    "bn": "যে ডেভেলপার এই মডিউলটা বানিয়েছিলেন, তিনি কোম্পানি ছেড়ে চলে গেছেন, তাই কেউই এটা পুরোপুরি বোঝে না।",
+    "note": "Relative clause: who + verb (to say which person)",
+    "emoji": "bust-in-silhouette"
+   },
+   {
+    "id": "2026-12-05-s08",
+    "en": "I've added screenshots to the ticket so that QA can reproduce the bug.",
+    "bn": "আমি টিকিটে স্ক্রিনশট যোগ করে দিয়েছি, যাতে QA বাগটা রিপ্রোডিউস করতে পারে।",
+    "note": "Purpose: so that + subject + can + verb",
+    "emoji": "paperclip"
+   },
+   {
+    "id": "2026-12-05-s09",
+    "en": "I'm slowly getting used to speaking English in meetings.",
+    "bn": "মিটিংয়ে ইংরেজিতে কথা বলায় আমি ধীরে ধীরে অভ্যস্ত হয়ে উঠছি।",
+    "note": "get used to + verb-ing (becoming comfortable with something)",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2026-12-05-s10",
+    "en": "You don't have to finish it today; tomorrow morning is fine.",
+    "bn": "আজকেই শেষ করতে হবে না; কাল সকালে হলেও চলবে।",
+    "note": "don't have to + verb (it's not necessary)",
+    "emoji": "smiling-face-with-sunglasses"
+   }
+  ]
  }
 ]
