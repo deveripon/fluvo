@@ -72,13 +72,14 @@ export const dayNo = (id: string) => DAYS.findIndex((d) => d.id === id) + 1;
 export const latestDay = () => DAYS[DAYS.length - 1];
 export const wordsOfDay = (id: string) => WORDS.filter((w) => w.dayId === id);
 
-export const GROUPS: WordGroup[] = ["work", "speaking", "verbs", "everyday"];
+/** The order a day shows its words in: daily life first (Ripon, 10 Dec 2026). */
+export const GROUPS: WordGroup[] = ["everyday", "speaking", "verbs", "work"];
 
 export const GROUP_LABEL: Record<WordGroup, Bilingual> = {
   work: { bn: "কাজ ও মিটিং", en: "Work & meetings" },
   speaking: { bn: "কথা বলা", en: "Speaking" },
   verbs: { bn: "অনিয়মিত ক্রিয়া", en: "Irregular verbs" },
-  everyday: { bn: "প্রতিদিনের", en: "Everyday" },
+  everyday: { bn: "প্রতিদিনের জীবন", en: "Daily life" },
 };
 
 /** Fluent 3D emoji (public/3d) shown beside each group. */

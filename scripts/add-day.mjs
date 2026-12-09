@@ -9,6 +9,10 @@
  * Earlier days are never touched. The script refuses the day if anything is off, so a bad
  * batch can never reach the app: wrong count or mix, a word already taught, empty fields,
  * a verb without its three forms, or a date that already exists.
+ *
+ * The mix leans to daily life: 25 everyday words, 10 for speaking, 10 irregular verbs and 5 for
+ * work. Ripon (10 Dec 2026) asked for the most-used words of everyday life, not only office and
+ * tech words; the first seven days were 15 work, 15 speaking, 10 verbs and 10 everyday.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -17,7 +21,7 @@ import { dirname, resolve } from "node:path";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DAYS_FILE = resolve(ROOT, "apps/web/src/data/vocab/days.json");
 const EMOJI_DIR = resolve(ROOT, "apps/web/public/3d");
-const GROUPS = { work: 15, speaking: 15, verbs: 10, everyday: 10 };
+const GROUPS = { everyday: 25, speaking: 10, verbs: 10, work: 5 };
 
 const args = process.argv.slice(2);
 const input = args.find((a) => !a.startsWith("--"));
@@ -47,7 +51,7 @@ if (!Array.isArray(words) || words.length !== 50) fail(`expected 50 words, got $
 const key = (s) => s.toLowerCase().replace(/[^a-z ]/g, "").trim();
 const taught = new Set(days.flatMap((d) => d.words.map((w) => key(w.en))));
 const seen = new Set();
-const counts = { work: 0, speaking: 0, verbs: 0, everyday: 0 };
+const counts = { everyday: 0, speaking: 0, verbs: 0, work: 0 };
 
 words.forEach((w, i) => {
   const at = `word ${i + 1} (${w?.en ?? "?"})`;
