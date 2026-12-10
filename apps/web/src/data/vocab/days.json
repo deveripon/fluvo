@@ -4294,5 +4294,542 @@
     "emoji": "laptop"
    }
   ]
+ },
+ {
+  "id": "2026-12-11",
+  "words": [
+   {
+    "id": "2026-12-11-01",
+    "group": "everyday",
+    "en": "out of stock",
+    "bn": "স্টকে নেই; দোকানে আপাতত পাওয়া যাচ্ছে না",
+    "example": "The blue one is out of stock, but the shop will get more by Thursday.",
+    "exampleBn": "নীলটা এখন স্টকে নেই, তবে বৃহস্পতিবারের মধ্যে দোকানে আরও আসবে।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2026-12-11-02",
+    "group": "everyday",
+    "en": "discount",
+    "bn": "ছাড়; দাম থেকে কিছু টাকা কম রাখা",
+    "example": "If you buy two, they'll give you a ten percent discount.",
+    "exampleBn": "দুটো কিনলে ওরা দশ পার্সেন্ট ছাড় দেবে।",
+    "emoji": "label"
+   },
+   {
+    "id": "2026-12-11-03",
+    "group": "everyday",
+    "en": "refund",
+    "bn": "রিফান্ড; জিনিস ফেরত দিলে টাকা ফেরত পাওয়া",
+    "example": "The shoes didn't fit, so I sent them back and got a full refund.",
+    "exampleBn": "জুতাজোড়া পায়ে হয়নি, তাই ফেরত পাঠিয়ে পুরো টাকাটাই ফেরত পেয়েছি।",
+    "emoji": "coin"
+   },
+   {
+    "id": "2026-12-11-04",
+    "group": "everyday",
+    "en": "on sale",
+    "bn": "সেলে; কম দামে বিক্রি হচ্ছে",
+    "example": "Winter jackets are on sale at Bashundhara City this week.",
+    "exampleBn": "এই সপ্তাহে বসুন্ধরা সিটিতে শীতের জ্যাকেট সেলে দিচ্ছে।",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2026-12-11-05",
+    "group": "everyday",
+    "en": "fixed price",
+    "bn": "একদাম; দরদাম চলে না এমন দাম",
+    "example": "Don't bother asking for less; this shop only sells at a fixed price.",
+    "exampleBn": "কম চেয়ে লাভ নেই; এই দোকানে সব একদামে বিক্রি হয়।",
+    "emoji": "receipt"
+   },
+   {
+    "id": "2026-12-11-06",
+    "group": "everyday",
+    "en": "wholesale",
+    "bn": "পাইকারি; অনেক বেশি পরিমাণে একসাথে কম দামে কেনাবেচা",
+    "example": "My uncle buys onions wholesale in Shyambazar and sells them in his shop in Mirpur.",
+    "exampleBn": "আমার চাচা শ্যামবাজার থেকে পাইকারি দরে পেঁয়াজ কিনে মিরপুরে নিজের দোকানে বিক্রি করেন।",
+    "emoji": "package"
+   },
+   {
+    "id": "2026-12-11-07",
+    "group": "everyday",
+    "en": "price hike",
+    "bn": "দাম বৃদ্ধি; হঠাৎ করে দাম বেড়ে যাওয়া",
+    "example": "Everyone at the bazar was complaining about the price hike on eggs.",
+    "exampleBn": "বাজারে সবাই ডিমের দাম বেড়ে যাওয়া নিয়ে অভিযোগ করছিল।",
+    "emoji": "chart-increasing"
+   },
+   {
+    "id": "2026-12-11-08",
+    "group": "everyday",
+    "en": "worth the money",
+    "bn": "টাকা উসুল; যত দাম, জিনিসটা ততটাই ভালো",
+    "example": "The blender was a bit expensive, but it's really worth the money.",
+    "exampleBn": "ব্লেন্ডারটা একটু দামি ছিল, কিন্তু টাকাটা পুরোপুরি উসুল।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-11-09",
+    "group": "everyday",
+    "en": "balance",
+    "bn": "ব্যালান্স; অ্যাকাউন্টে বা ফোনে কত টাকা আছে",
+    "example": "Let me check my balance before I order anything else.",
+    "exampleBn": "আর কিছু অর্ডার করার আগে আমার ব্যালান্সটা একটু দেখে নিই।",
+    "emoji": "ledger"
+   },
+   {
+    "id": "2026-12-11-10",
+    "group": "everyday",
+    "en": "installment",
+    "bn": "কিস্তি; পুরো দাম একবারে না দিয়ে মাসে মাসে ভাগ করে দেওয়া",
+    "example": "I'm buying the fridge in six monthly installments.",
+    "exampleBn": "ফ্রিজটা আমি ছয় মাসের কিস্তিতে কিনছি।",
+    "emoji": "spiral-calendar"
+   },
+   {
+    "id": "2026-12-11-11",
+    "group": "everyday",
+    "en": "due date",
+    "bn": "শেষ তারিখ; বিল বা টাকা জমা দেওয়ার শেষ দিন",
+    "example": "What's the due date for the gas bill this month?",
+    "exampleBn": "এই মাসে গ্যাস বিল দেওয়ার শেষ তারিখ কবে?",
+    "emoji": "tear-off-calendar"
+   },
+   {
+    "id": "2026-12-11-12",
+    "group": "everyday",
+    "en": "late fee",
+    "bn": "বিলম্ব ফি; সময়মতো টাকা না দিলে যে বাড়তি টাকা দিতে হয়",
+    "example": "If we don't pay the school fees by Sunday, there'll be a late fee of two hundred taka.",
+    "exampleBn": "রবিবারের মধ্যে স্কুলের বেতন না দিলে দুশো টাকা বিলম্ব ফি দিতে হবে।",
+    "emoji": "hourglass-done"
+   },
+   {
+    "id": "2026-12-11-13",
+    "group": "everyday",
+    "en": "cash out",
+    "bn": "ক্যাশ আউট; মোবাইল অ্যাকাউন্ট থেকে নগদ টাকা তোলা",
+    "example": "Is there a bKash agent nearby? I need to cash out two thousand taka.",
+    "exampleBn": "কাছে কোনো বিকাশ এজেন্ট আছে? আমার দুই হাজার টাকা ক্যাশ আউট করতে হবে।",
+    "emoji": "mobile-phone-with-arrow"
+   },
+   {
+    "id": "2026-12-11-14",
+    "group": "everyday",
+    "en": "owe",
+    "bn": "দেনা থাকা; কারো কাছে টাকা বাকি থাকা",
+    "example": "I still owe Rafi five hundred taka for the movie tickets.",
+    "exampleBn": "সিনেমার টিকিটের পাঁচশো টাকা রাফি এখনো আমার কাছে পায়।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-11-15",
+    "group": "everyday",
+    "en": "save up",
+    "bn": "টাকা জমানো; কিছু কেনার জন্য একটু একটু করে জমানো",
+    "example": "I'm saving up for a new laptop, so I'm not eating out much these days.",
+    "exampleBn": "নতুন ল্যাপটপের জন্য টাকা জমাচ্ছি, তাই আজকাল বাইরে খুব একটা খাই না।",
+    "emoji": "money-bag"
+   },
+   {
+    "id": "2026-12-11-16",
+    "group": "everyday",
+    "en": "on a tight budget",
+    "bn": "হাতে টাকা কম; হিসাব করে চলতে হচ্ছে এমন অবস্থা",
+    "example": "We're on a tight budget this month because of my sister's admission fees.",
+    "exampleBn": "বোনের ভর্তির টাকার জন্য এই মাসে আমাদের হিসাব করে চলতে হচ্ছে।",
+    "emoji": "abacus"
+   },
+   {
+    "id": "2026-12-11-17",
+    "group": "everyday",
+    "en": "signal",
+    "bn": "নেটওয়ার্ক; ফোনে নেটওয়ার্ক কতটা পাওয়া যাচ্ছে",
+    "example": "There's no signal in the lift, so I'll call you when I get out.",
+    "exampleBn": "লিফটে নেটওয়ার্ক নেই, বের হয়ে তোমাকে ফোন দিচ্ছি।",
+    "emoji": "satellite-antenna"
+   },
+   {
+    "id": "2026-12-11-18",
+    "group": "everyday",
+    "en": "storage",
+    "bn": "স্টোরেজ; ফোনে ছবি, ভিডিও আর ফাইল রাখার জায়গা",
+    "example": "My phone's storage is full of WhatsApp videos, so I can't take any photos.",
+    "exampleBn": "আমার ফোনের স্টোরেজ হোয়াটসঅ্যাপের ভিডিওতে ভরে গেছে, তাই কোনো ছবিই তুলতে পারছি না।",
+    "emoji": "card-file-box"
+   },
+   {
+    "id": "2026-12-11-19",
+    "group": "everyday",
+    "en": "verification code",
+    "bn": "ভেরিফিকেশন কোড (OTP); অ্যাকাউন্টে ঢোকার জন্য ফোনে আসা গোপন নম্বর",
+    "example": "I'm waiting for the verification code, but the SMS still hasn't come.",
+    "exampleBn": "ভেরিফিকেশন কোডের জন্য অপেক্ষা করছি, কিন্তু এসএমএসটা এখনো আসেনি।",
+    "emoji": "input-numbers"
+   },
+   {
+    "id": "2026-12-11-20",
+    "group": "everyday",
+    "en": "hang up",
+    "bn": "ফোন কেটে দেওয়া; কল রেখে দেওয়া",
+    "example": "She got angry and hung up before I could explain.",
+    "exampleBn": "আমি বুঝিয়ে বলার আগেই ও রেগে গিয়ে ফোন কেটে দিল।",
+    "emoji": "mobile-phone"
+   },
+   {
+    "id": "2026-12-11-21",
+    "group": "everyday",
+    "en": "call back",
+    "bn": "পরে ফোন করা; ফিরতি কল দেওয়া",
+    "example": "I'm at the bazar right now. Can I call you back in ten minutes?",
+    "exampleBn": "আমি এখন বাজারে। দশ মিনিট পরে তোমাকে কল দিই?",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-11-22",
+    "group": "everyday",
+    "en": "missed call",
+    "bn": "মিসড কল; যে কল ধরা হয়নি",
+    "example": "My phone was on silent, so I had five missed calls from my mother.",
+    "exampleBn": "ফোন সাইলেন্টে ছিল, তাই আম্মুর পাঁচটা মিসড কল জমে ছিল।",
+    "emoji": "bell-with-slash"
+   },
+   {
+    "id": "2026-12-11-23",
+    "group": "everyday",
+    "en": "buffering",
+    "bn": "বাফারিং; নেট ধীর হলে ভিডিও বারবার আটকে লোড হওয়া",
+    "example": "The match keeps buffering; I think the Wi-Fi is slow tonight.",
+    "exampleBn": "খেলাটা বারবার আটকে যাচ্ছে; মনে হয় আজ রাতে ওয়াইফাই স্লো।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2026-12-11-24",
+    "group": "everyday",
+    "en": "hotspot",
+    "bn": "হটস্পট; নিজের ফোনের নেট অন্যকে ব্যবহার করতে দেওয়া",
+    "example": "Can you turn on your hotspot? My data has run out.",
+    "exampleBn": "তোমার হটস্পটটা একটু চালু করবে? আমার ডাটা শেষ হয়ে গেছে।",
+    "emoji": "wireless"
+   },
+   {
+    "id": "2026-12-11-25",
+    "group": "everyday",
+    "en": "scam",
+    "bn": "প্রতারণা; ধোঁকা দিয়ে টাকা হাতানোর ফাঁদ",
+    "example": "That message saying you've won a prize is a scam, so don't click the link.",
+    "exampleBn": "পুরস্কার জেতার ওই মেসেজটা প্রতারণা, তাই লিংকে ক্লিক কোরো না।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-11-26",
+    "group": "speaking",
+    "en": "Sounds good",
+    "bn": "ঠিক আছে, ভালো তো (কোনো প্রস্তাবে সহজে রাজি হতে)",
+    "example": "Sounds good — I'll meet you at the mall gate at six.",
+    "exampleBn": "ঠিক আছে — ছয়টায় মলের গেটে দেখা হচ্ছে।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-11-27",
+    "group": "speaking",
+    "en": "Same here",
+    "bn": "আমারও একই অবস্থা; আমিও তাই",
+    "example": "Same here — I couldn't sleep either because of the wedding music next door.",
+    "exampleBn": "আমারও একই অবস্থা — পাশের বাসার বিয়ের গানবাজনার জন্য আমিও ঘুমাতে পারিনি।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-11-28",
+    "group": "speaking",
+    "en": "Not really",
+    "bn": "তেমন না (সরাসরি 'না' না বলে নরম করে বলা)",
+    "example": "Not really — I had a late lunch, so I'm not that hungry.",
+    "exampleBn": "তেমন না — দুপুরে দেরি করে খেয়েছি, তাই খুব একটা ক্ষুধা নেই।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-11-29",
+    "group": "speaking",
+    "en": "I'd love to, but",
+    "bn": "খুব ইচ্ছে ছিল, কিন্তু… (ভদ্রভাবে দাওয়াত বা প্রস্তাবে না বলা)",
+    "example": "I'd love to, but I've promised to take my mother to the doctor on Friday.",
+    "exampleBn": "খুব ইচ্ছে ছিল, কিন্তু শুক্রবার আম্মুকে ডাক্তারের কাছে নিয়ে যাব বলে কথা দিয়েছি।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2026-12-11-30",
+    "group": "speaking",
+    "en": "Are you serious?",
+    "bn": "সত্যি বলছ? (খুব অবাক হলে)",
+    "example": "Are you serious? Onions are two hundred taka a kilo now?",
+    "exampleBn": "সত্যি বলছ? পেঁয়াজ এখন দুশো টাকা কেজি?",
+    "emoji": "exploding-head"
+   },
+   {
+    "id": "2026-12-11-31",
+    "group": "speaking",
+    "en": "That's a shame",
+    "bn": "খুব খারাপ লাগল; আফসোসের ব্যাপার",
+    "example": "That's a shame — I was really looking forward to seeing you at the wedding.",
+    "exampleBn": "খুব খারাপ লাগল — বিয়েতে তোমার সাথে দেখা হবে বলে সত্যিই অপেক্ষা করছিলাম।",
+    "emoji": "cloud"
+   },
+   {
+    "id": "2026-12-11-32",
+    "group": "speaking",
+    "en": "Do you happen to know",
+    "bn": "আপনি কি জানেন…? (ভদ্রভাবে কোনো তথ্য জানতে চাওয়া)",
+    "example": "Do you happen to know if this pharmacy is open on Fridays?",
+    "exampleBn": "আপনি কি জানেন, এই ফার্মেসিটা শুক্রবারে খোলা থাকে কিনা?",
+    "emoji": "magnifying-glass-tilted-left"
+   },
+   {
+    "id": "2026-12-11-33",
+    "group": "speaking",
+    "en": "Not that I know of",
+    "bn": "আমার জানামতে না (পুরো নিশ্চিত না হয়ে 'না' বলা)",
+    "example": "Not that I know of — but ask the caretaker; he usually knows when the water will be off.",
+    "exampleBn": "আমার জানামতে না — তবে কেয়ারটেকারকে জিজ্ঞেস করো; পানি কখন বন্ধ থাকবে সেটা উনি সাধারণত জানেন।",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2026-12-11-34",
+    "group": "speaking",
+    "en": "if anything",
+    "bn": "বরং; উল্টো (আগের কথাটা শুধরে আরও জোর দিয়ে বলতে)",
+    "example": "The new flyover hasn't reduced the traffic; if anything, it's got worse.",
+    "exampleBn": "নতুন ফ্লাইওভারে জ্যাম কমেনি; বরং আরও বেড়েছে।",
+    "emoji": "chart-decreasing"
+   },
+   {
+    "id": "2026-12-11-35",
+    "group": "speaking",
+    "en": "plus",
+    "bn": "তার ওপর; আরেকটা কারণ যোগ করতে",
+    "example": "Let's order online — it's cheaper, plus we won't have to sit in traffic.",
+    "exampleBn": "চলো অনলাইনে অর্ডার করি — দামও কম, তার ওপর জ্যামে বসে থাকতে হবে না।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-11-36",
+    "group": "verbs",
+    "en": "sell",
+    "bn": "বিক্রি করা",
+    "example": "My neighbor sold his old motorbike for sixty thousand taka.",
+    "exampleBn": "আমার প্রতিবেশী তার পুরোনো মোটরসাইকেলটা ষাট হাজার টাকায় বিক্রি করে দিয়েছেন।",
+    "emoji": "money-bag",
+    "forms": "sell – sold – sold"
+   },
+   {
+    "id": "2026-12-11-37",
+    "group": "verbs",
+    "en": "pay",
+    "bn": "টাকা দেওয়া; পরিশোধ করা",
+    "example": "I paid the rickshaw puller fifty taka, but he wanted seventy.",
+    "exampleBn": "রিকশাওয়ালাকে পঞ্চাশ টাকা দিলাম, কিন্তু সে সত্তর টাকা চাইছিল।",
+    "emoji": "coin",
+    "forms": "pay – paid – paid"
+   },
+   {
+    "id": "2026-12-11-38",
+    "group": "verbs",
+    "en": "tear",
+    "bn": "ছেঁড়া; ছিঁড়ে যাওয়া",
+    "example": "The shopping bag tore on the way home, and the oranges rolled across the road.",
+    "exampleBn": "বাসায় ফেরার পথে বাজারের ব্যাগটা ছিঁড়ে গেল, আর কমলাগুলো রাস্তায় গড়িয়ে পড়ল।",
+    "emoji": "shopping-bags",
+    "forms": "tear – tore – torn"
+   },
+   {
+    "id": "2026-12-11-39",
+    "group": "verbs",
+    "en": "light",
+    "bn": "জ্বালানো (আগুন, মোমবাতি, চুলা)",
+    "example": "We lit a few candles when the power went out last night.",
+    "exampleBn": "কাল রাতে কারেন্ট চলে গেলে আমরা কয়েকটা মোমবাতি জ্বালিয়েছিলাম।",
+    "emoji": "fire",
+    "forms": "light – lit – lit"
+   },
+   {
+    "id": "2026-12-11-40",
+    "group": "verbs",
+    "en": "shake",
+    "bn": "ঝাঁকানো; কাঁপা; (shake hands) হাত মেলানো",
+    "example": "My uncle shook my hand and asked how my new job was going.",
+    "exampleBn": "চাচা আমার সাথে হাত মিলিয়ে জিজ্ঞেস করলেন নতুন চাকরি কেমন চলছে।",
+    "emoji": "handshake",
+    "forms": "shake – shook – shaken"
+   },
+   {
+    "id": "2026-12-11-41",
+    "group": "verbs",
+    "en": "sweep",
+    "bn": "ঝাড়ু দেওয়া",
+    "example": "I swept the balcony in the morning, but the dust was back by evening.",
+    "exampleBn": "সকালে বারান্দাটা ঝাড়ু দিলাম, কিন্তু সন্ধ্যার মধ্যেই আবার ধুলো জমে গেল।",
+    "emoji": "house",
+    "forms": "sweep – swept – swept"
+   },
+   {
+    "id": "2026-12-11-42",
+    "group": "verbs",
+    "en": "ride",
+    "bn": "চড়া; চালানো (সাইকেল, বাইক, ঘোড়া)",
+    "example": "I rode my bicycle to school every day when I was in class eight.",
+    "exampleBn": "ক্লাস এইটে থাকতে আমি প্রতিদিন সাইকেল চালিয়ে স্কুলে যেতাম।",
+    "emoji": "school",
+    "forms": "ride – rode – ridden"
+   },
+   {
+    "id": "2026-12-11-43",
+    "group": "verbs",
+    "en": "feed",
+    "bn": "খাওয়ানো",
+    "example": "My grandmother fed us so much at Eid that we could hardly move.",
+    "exampleBn": "ঈদে নানু আমাদের এত খাইয়েছেন যে আমরা নড়তেই পারছিলাম না।",
+    "emoji": "cooked-rice",
+    "forms": "feed – fed – fed"
+   },
+   {
+    "id": "2026-12-11-44",
+    "group": "verbs",
+    "en": "quit",
+    "bn": "ছেড়ে দেওয়া (অভ্যাস, চাকরি)",
+    "example": "My cousin quit smoking last year, and he looks much healthier now.",
+    "exampleBn": "আমার কাজিন গত বছর সিগারেট ছেড়ে দিয়েছে, এখন ওকে অনেক সুস্থ দেখায়।",
+    "emoji": "flexed-biceps",
+    "forms": "quit – quit – quit"
+   },
+   {
+    "id": "2026-12-11-45",
+    "group": "verbs",
+    "en": "fight",
+    "bn": "ঝগড়া করা; মারামারি করা; লড়াই করা",
+    "example": "My two nephews fought over the TV remote all afternoon.",
+    "exampleBn": "আমার দুই ভাগ্নে সারা বিকেল টিভির রিমোট নিয়ে ঝগড়া করেছে।",
+    "emoji": "television",
+    "forms": "fight – fought – fought"
+   },
+   {
+    "id": "2026-12-11-46",
+    "group": "work",
+    "en": "invoice",
+    "bn": "ইনভয়েস; করা কাজের বিল, যা ক্লায়েন্টকে পাঠানো হয়",
+    "example": "The client says they haven't received our invoice for November yet.",
+    "exampleBn": "ক্লায়েন্ট বলছে আমাদের নভেম্বরের ইনভয়েসটা ওরা এখনো পায়নি।",
+    "emoji": "receipt"
+   },
+   {
+    "id": "2026-12-11-47",
+    "group": "work",
+    "en": "quote",
+    "bn": "কোটেশন; কাজটা করতে কত খরচ হবে তার হিসাব",
+    "example": "The client asked for a quote for the mobile app before they decide.",
+    "exampleBn": "সিদ্ধান্ত নেওয়ার আগে ক্লায়েন্ট মোবাইল অ্যাপটার জন্য একটা কোটেশন চেয়েছে।",
+    "emoji": "page-facing-up"
+   },
+   {
+    "id": "2026-12-11-48",
+    "group": "work",
+    "en": "billable hours",
+    "bn": "বিলেবল আওয়ার; যে ঘণ্টাগুলোর জন্য ক্লায়েন্টের কাছ থেকে টাকা নেওয়া যায়",
+    "example": "I logged thirty-two billable hours on the client project this week.",
+    "exampleBn": "এই সপ্তাহে ক্লায়েন্ট প্রজেক্টে আমি বত্রিশ ঘণ্টার বিলেবল কাজ লিখেছি।",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2026-12-11-49",
+    "group": "work",
+    "en": "on call",
+    "bn": "অন-কল; সমস্যা হলে যেকোনো সময় সাড়া দেওয়ার দায়িত্বে থাকা",
+    "example": "I'm on call this weekend, so I have to keep my laptop with me.",
+    "exampleBn": "এই উইকেন্ডে আমি অন-কলে আছি, তাই ল্যাপটপটা সাথে রাখতে হবে।",
+    "emoji": "bell"
+   },
+   {
+    "id": "2026-12-11-50",
+    "group": "work",
+    "en": "out of office",
+    "bn": "অফিসে নেই; ছুটিতে বা বাইরে আছি (ইমেইলের অটো-রিপ্লাইতে বেশি দেখা যায়)",
+    "example": "I'll be out of office on Thursday, so please message Tanvir if anything goes wrong.",
+    "exampleBn": "বৃহস্পতিবার আমি অফিসে থাকব না, তাই কোনো সমস্যা হলে তানভীরকে মেসেজ দিও।",
+    "emoji": "envelope"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-11-s01",
+    "en": "I'd like to return this kettle because it stopped working after two days.",
+    "bn": "কেতলিটা ফেরত দিতে চাই, কারণ দুই দিনের মাথায় এটা নষ্ট হয়ে গেছে।",
+    "note": "stop + verb-ing (it no longer does something)",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-11-s02",
+    "en": "Vegetables are much cheaper at Karwan Bazar than at the supermarket near our house.",
+    "bn": "আমাদের বাসার কাছের সুপারশপের চেয়ে কারওয়ান বাজারে সবজির দাম অনেক কম।",
+    "note": "much + comparative + than (a big difference)",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2026-12-11-s03",
+    "en": "Prices keep going up, so it's getting harder to save anything at the end of the month.",
+    "bn": "দাম বেড়েই চলেছে, তাই মাস শেষে কিছু জমানো আরও কঠিন হয়ে যাচ্ছে।",
+    "note": "keep + verb-ing (something that happens again and again)",
+    "emoji": "chart-increasing"
+   },
+   {
+    "id": "2026-12-11-s04",
+    "en": "I tried calling you three times, but your phone was switched off.",
+    "bn": "তোমাকে তিনবার ফোন দেওয়ার চেষ্টা করলাম, কিন্তু তোমার ফোন বন্ধ ছিল।",
+    "note": "try + verb-ing (do something to see if it works)",
+    "emoji": "mobile-phone"
+   },
+   {
+    "id": "2026-12-11-s05",
+    "en": "Remind me to pay the water bill before the tenth.",
+    "bn": "দশ তারিখের আগে পানির বিল দেওয়ার কথা আমাকে মনে করিয়ে দিও।",
+    "note": "remind + person + to + verb",
+    "emoji": "alarm-clock"
+   },
+   {
+    "id": "2026-12-11-s06",
+    "en": "My phone needs charging. Is there a socket I can use?",
+    "bn": "আমার ফোনে চার্জ দিতে হবে। এখানে ব্যবহার করার মতো কোনো সকেট আছে?",
+    "note": "need + verb-ing (= needs to be done)",
+    "emoji": "electric-plug"
+   },
+   {
+    "id": "2026-12-11-s07",
+    "en": "It's been ages since I last visited my grandparents in the village.",
+    "bn": "গ্রামে দাদা-দাদির কাছে শেষবার যাওয়ার পর অনেক দিন হয়ে গেল।",
+    "note": "It's been + time + since + past simple",
+    "emoji": "house"
+   },
+   {
+    "id": "2026-12-11-s08",
+    "en": "There's no point taking a CNG now; the traffic on Mirpur Road is terrible.",
+    "bn": "এখন সিএনজি নিয়ে লাভ নেই; মিরপুর রোডে ভয়াবহ জ্যাম।",
+    "note": "There's no point + verb-ing (it won't help)",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2026-12-11-s09",
+    "en": "We charge this client by the hour, which means these extra meetings are billable too.",
+    "bn": "এই ক্লায়েন্টের কাছ থেকে আমরা ঘণ্টা হিসেবে টাকা নিই, তার মানে এই বাড়তি মিটিংগুলোর জন্যও বিল করা যাবে।",
+    "note": ", which means … (which refers to the whole idea before it)",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2026-12-11-s10",
+    "en": "Whoever finishes first can pick up the next ticket from the backlog.",
+    "bn": "যে আগে শেষ করবে, সে ব্যাকলগ থেকে পরের টিকিটটা নিতে পারবে।",
+    "note": "Whoever + verb (= any person who)",
+    "emoji": "clipboard"
+   }
+  ]
  }
 ]
