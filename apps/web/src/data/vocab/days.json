@@ -4831,5 +4831,542 @@
     "emoji": "clipboard"
    }
   ]
+ },
+ {
+  "id": "2026-12-12",
+  "words": [
+   {
+    "id": "2026-12-12-01",
+    "group": "everyday",
+    "en": "tidy up",
+    "bn": "গুছিয়ে রাখা; জিনিসপত্র জায়গামতো রেখে পরিষ্কার করা",
+    "example": "Please tidy up your room before Nanu comes over this evening.",
+    "exampleBn": "নানু সন্ধ্যায় আসার আগে তোমার ঘরটা একটু গুছিয়ে রাখো।",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2026-12-12-02",
+    "group": "everyday",
+    "en": "messy",
+    "bn": "অগোছালো; এলোমেলো",
+    "example": "My desk gets really messy by Thursday, so I clean it every Friday.",
+    "exampleBn": "বৃহস্পতিবার আসতে আসতে আমার টেবিলটা খুব অগোছালো হয়ে যায়, তাই প্রতি শুক্রবার পরিষ্কার করি।",
+    "emoji": "collision"
+   },
+   {
+    "id": "2026-12-12-03",
+    "group": "everyday",
+    "en": "do the laundry",
+    "bn": "কাপড় ধোয়া (জমে থাকা ময়লা কাপড় একসাথে)",
+    "example": "I do the laundry on Friday mornings so the clothes can dry in the sun.",
+    "exampleBn": "শুক্রবার সকালে কাপড় ধুই, যাতে রোদে শুকাতে পারে।",
+    "emoji": "sun"
+   },
+   {
+    "id": "2026-12-12-04",
+    "group": "everyday",
+    "en": "leak",
+    "bn": "চুইয়ে পড়া; ফুটো দিয়ে পানি বা গ্যাস বের হওয়া",
+    "example": "The kitchen tap has been leaking since last night.",
+    "exampleBn": "গত রাত থেকে রান্নাঘরের কলটা দিয়ে পানি চুইয়ে পড়ছে।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-12-05",
+    "group": "everyday",
+    "en": "clogged",
+    "bn": "আটকে যাওয়া; ময়লা জমে বন্ধ হয়ে যাওয়া (ড্রেন, পাইপ)",
+    "example": "The bathroom drain is clogged again, so the water isn't going down.",
+    "exampleBn": "বাথরুমের ড্রেনটা আবার আটকে গেছে, তাই পানি নামছে না।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2026-12-12-06",
+    "group": "everyday",
+    "en": "plumber",
+    "bn": "প্লাম্বার; পানির লাইন ও পাইপ ঠিক করার মিস্ত্রি",
+    "example": "Our caretaker knows a good plumber who can come this afternoon.",
+    "exampleBn": "আমাদের কেয়ারটেকার একজন ভালো প্লাম্বার চেনেন, যিনি আজ বিকেলেই আসতে পারবেন।",
+    "emoji": "hammer-and-wrench"
+   },
+   {
+    "id": "2026-12-12-07",
+    "group": "everyday",
+    "en": "electrician",
+    "bn": "ইলেকট্রিশিয়ান; বিদ্যুতের লাইন, সুইচ আর ফ্যান ঠিক করার মিস্ত্রি",
+    "example": "The bedroom switch is sparking, so we need to call an electrician.",
+    "exampleBn": "শোবার ঘরের সুইচটা থেকে স্পার্ক হচ্ছে, তাই একজন ইলেকট্রিশিয়ান ডাকতে হবে।",
+    "emoji": "electric-plug"
+   },
+   {
+    "id": "2026-12-12-08",
+    "group": "everyday",
+    "en": "spare key",
+    "bn": "বাড়তি চাবি; হারালে বা দরকারে ব্যবহারের অতিরিক্ত চাবি",
+    "example": "I left a spare key with our neighbor in case I get locked out.",
+    "exampleBn": "দরজা লক হয়ে বাইরে আটকে গেলে যেন ঝামেলা না হয়, তাই প্রতিবেশীর কাছে একটা বাড়তি চাবি রেখে এসেছি।",
+    "emoji": "key"
+   },
+   {
+    "id": "2026-12-12-09",
+    "group": "everyday",
+    "en": "get along",
+    "bn": "মিলেমিশে চলা; কারও সঙ্গে সম্পর্ক ভালো থাকা",
+    "example": "I get along well with my cousins, even though we don't meet very often.",
+    "exampleBn": "কাজিনদের সঙ্গে আমার সম্পর্ক খুব ভালো, যদিও আমাদের খুব একটা দেখা হয় না।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-12-10",
+    "group": "everyday",
+    "en": "keep in touch",
+    "bn": "যোগাযোগ রাখা",
+    "example": "My best friend moved to Canada, but we still keep in touch on WhatsApp.",
+    "exampleBn": "আমার সবচেয়ে কাছের বন্ধু কানাডায় চলে গেছে, তবু আমরা হোয়াটসঅ্যাপে যোগাযোগ রাখি।",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-12-11",
+    "group": "everyday",
+    "en": "take after",
+    "bn": "চেহারা বা স্বভাবে (পরিবারের বড় কারও) মতো হওয়া",
+    "example": "Everyone says I take after my father — we're both quiet and stubborn.",
+    "exampleBn": "সবাই বলে আমি বাবার মতো হয়েছি — আমরা দুজনেই চুপচাপ আর জেদি।",
+    "emoji": "bust-in-silhouette"
+   },
+   {
+    "id": "2026-12-12-12",
+    "group": "everyday",
+    "en": "look after",
+    "bn": "দেখাশোনা করা; যত্ন নেওয়া",
+    "example": "My sister looks after our parents in Rajshahi while I'm working in Dhaka.",
+    "exampleBn": "আমি ঢাকায় চাকরি করছি, আর রাজশাহীতে আমার বোন মা-বাবার দেখাশোনা করে।",
+    "emoji": "red-heart"
+   },
+   {
+    "id": "2026-12-12-13",
+    "group": "everyday",
+    "en": "in-laws",
+    "bn": "শ্বশুরবাড়ির লোকজন (শ্বশুর, শাশুড়ি, শ্যালক-শ্যালিকা ইত্যাদি)",
+    "example": "We're having lunch with my sister's in-laws on Friday, so I need to buy some sweets on the way.",
+    "exampleBn": "শুক্রবার আমার বোনের শ্বশুরবাড়ির লোকজনের সঙ্গে দুপুরের খাওয়া আছে, তাই পথে কিছু মিষ্টি কিনতে হবে।",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-12-14",
+    "group": "everyday",
+    "en": "get-together",
+    "bn": "ঘরোয়া আড্ডা বা ছোট অনুষ্ঠান; গেট-টুগেদার",
+    "example": "We're having a small get-together at my uncle's place to celebrate my cousin's new job.",
+    "exampleBn": "কাজিনের নতুন চাকরি উপলক্ষে চাচার বাসায় আমরা ছোট একটা গেট-টুগেদার করছি।",
+    "emoji": "party-popper"
+   },
+   {
+    "id": "2026-12-12-15",
+    "group": "everyday",
+    "en": "hang out",
+    "bn": "আড্ডা দেওয়া; বন্ধুদের সঙ্গে সময় কাটানো",
+    "example": "We used to hang out at the tea stall near campus every evening.",
+    "exampleBn": "আমরা প্রতিদিন সন্ধ্যায় ক্যাম্পাসের পাশের চায়ের দোকানে আড্ডা দিতাম।",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-12-16",
+    "group": "everyday",
+    "en": "make up",
+    "bn": "ঝগড়ার পর মিটমাট করে নেওয়া",
+    "example": "My nephews fight over the TV remote all the time, but they make up within ten minutes.",
+    "exampleBn": "আমার ভাতিজারা সারাক্ষণ টিভির রিমোট নিয়ে ঝগড়া করে, কিন্তু দশ মিনিটের মধ্যেই আবার মিটমাট করে ফেলে।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-12-17",
+    "group": "everyday",
+    "en": "forecast",
+    "bn": "আবহাওয়ার পূর্বাভাস",
+    "example": "The forecast says it'll get much colder from Sunday.",
+    "exampleBn": "পূর্বাভাসে বলছে রবিবার থেকে ঠান্ডা অনেক বাড়বে।",
+    "emoji": "crystal-ball"
+   },
+   {
+    "id": "2026-12-12-18",
+    "group": "everyday",
+    "en": "cold wave",
+    "bn": "শৈত্যপ্রবাহ",
+    "example": "There's a cold wave in the north, so my grandparents in Kurigram are hardly going outside.",
+    "exampleBn": "উত্তরে শৈত্যপ্রবাহ চলছে, তাই কুড়িগ্রামে আমার দাদা-দাদি প্রায় বাইরেই বের হচ্ছেন না।",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2026-12-12-19",
+    "group": "everyday",
+    "en": "drizzle",
+    "bn": "গুঁড়ি গুঁড়ি বৃষ্টি (হওয়া)",
+    "example": "It's only drizzling, so I don't think you need an umbrella.",
+    "exampleBn": "শুধু গুঁড়ি গুঁড়ি বৃষ্টি হচ্ছে, তাই মনে হয় না ছাতা লাগবে।",
+    "emoji": "cloud"
+   },
+   {
+    "id": "2026-12-12-20",
+    "group": "everyday",
+    "en": "pouring",
+    "bn": "মুষলধারে বৃষ্টি হচ্ছে; ঝুম বৃষ্টি (It's pouring)",
+    "example": "It's pouring outside, so wait ten minutes before you leave.",
+    "exampleBn": "বাইরে ঝুম বৃষ্টি হচ্ছে, তাই বের হওয়ার আগে দশ মিনিট অপেক্ষা করো।",
+    "emoji": "cloud-with-lightning"
+   },
+   {
+    "id": "2026-12-12-21",
+    "group": "everyday",
+    "en": "humid",
+    "bn": "আর্দ্র; ভ্যাপসা (বাতাসে অনেক জলীয় বাষ্প)",
+    "example": "Dhaka gets really humid in July, so I always carry a handkerchief.",
+    "exampleBn": "জুলাই মাসে ঢাকায় খুব ভ্যাপসা গরম পড়ে, তাই সবসময় একটা রুমাল সঙ্গে রাখি।",
+    "emoji": "sun"
+   },
+   {
+    "id": "2026-12-12-22",
+    "group": "everyday",
+    "en": "shiver",
+    "bn": "(ঠান্ডায় বা ভয়ে) কাঁপা",
+    "example": "The kids were shivering at the bus stop this morning because they forgot their jackets.",
+    "exampleBn": "আজ সকালে বাস স্টপে বাচ্চারা কাঁপছিল, কারণ ওরা জ্যাকেট আনতে ভুলে গিয়েছিল।",
+    "emoji": "ice"
+   },
+   {
+    "id": "2026-12-12-23",
+    "group": "everyday",
+    "en": "mild",
+    "bn": "মৃদু; হালকা (খুব বেশি ঠান্ডা বা গরম নয়)",
+    "example": "Winter in Dhaka is quite mild compared to the north, so a light jacket is enough.",
+    "exampleBn": "উত্তরাঞ্চলের তুলনায় ঢাকার শীত বেশ হালকা, তাই একটা পাতলা জ্যাকেটেই চলে।",
+    "emoji": "leaf-fluttering-in-wind"
+   },
+   {
+    "id": "2026-12-12-24",
+    "group": "everyday",
+    "en": "thunderstorm",
+    "bn": "বজ্রঝড়; মেঘের গর্জন আর বিদ্যুৎ চমকানো ঝড়",
+    "example": "We had no electricity for three hours during last night's thunderstorm.",
+    "exampleBn": "গত রাতের বজ্রঝড়ের সময় তিন ঘণ্টা বিদ্যুৎ ছিল না।",
+    "emoji": "high-voltage"
+   },
+   {
+    "id": "2026-12-12-25",
+    "group": "everyday",
+    "en": "quilt",
+    "bn": "লেপ",
+    "example": "It's time to take the quilts out of the cupboard; the nights are getting cold.",
+    "exampleBn": "আলমারি থেকে লেপগুলো বের করার সময় হয়ে গেছে; রাতে ঠান্ডা পড়তে শুরু করেছে।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2026-12-12-26",
+    "group": "speaking",
+    "en": "You have a point",
+    "bn": "তোমার কথায় যুক্তি আছে (আংশিক একমত হতে)",
+    "example": "You have a point — the bus is cheaper, even if it takes longer.",
+    "exampleBn": "তোমার কথায় যুক্তি আছে — বাসে খরচ কম, যদিও সময় একটু বেশি লাগে।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-12-27",
+    "group": "speaking",
+    "en": "I'm with you on that",
+    "bn": "এ ব্যাপারে আমি তোমার সঙ্গে একমত",
+    "example": "I'm with you on that; we should leave before the traffic gets bad.",
+    "exampleBn": "এ ব্যাপারে আমি তোমার সঙ্গে একমত; জ্যাম বাড়ার আগেই আমাদের বের হওয়া উচিত।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-12-28",
+    "group": "speaking",
+    "en": "I see it differently",
+    "bn": "আমি বিষয়টা অন্যভাবে দেখি (ভদ্রভাবে দ্বিমত করতে)",
+    "example": "I see it differently — I think kids should choose their own subjects.",
+    "exampleBn": "আমি বিষয়টা একটু অন্যভাবে দেখি — আমার মনে হয় বাচ্চাদের নিজেদের বিষয় নিজেদেরই বেছে নেওয়া উচিত।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2026-12-12-29",
+    "group": "speaking",
+    "en": "What do you mean by that?",
+    "bn": "এটা দিয়ে তুমি কী বোঝাতে চাইছ?",
+    "example": "You said the new neighbors are 'a bit different' — what do you mean by that?",
+    "exampleBn": "তুমি বললে নতুন প্রতিবেশীরা 'একটু অন্যরকম' — এটা দিয়ে কী বোঝাতে চাইছ?",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2026-12-12-30",
+    "group": "speaking",
+    "en": "What's the matter?",
+    "bn": "কী হয়েছে? সমস্যা কী? (কাউকে মন খারাপ বা চিন্তিত দেখলে)",
+    "example": "You look upset. What's the matter? Did something happen at home?",
+    "exampleBn": "তোমাকে মন খারাপ দেখাচ্ছে। কী হয়েছে? বাসায় কিছু হয়েছে?",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-12-31",
+    "group": "speaking",
+    "en": "Good for you!",
+    "bn": "দারুণ তো! (কারও সাফল্যে খুশি হয়ে বলা)",
+    "example": "You finally got your driving licence? Good for you!",
+    "exampleBn": "অবশেষে ড্রাইভিং লাইসেন্স পেয়ে গেলে? দারুণ তো!",
+    "emoji": "clapping-hands"
+   },
+   {
+    "id": "2026-12-12-32",
+    "group": "speaking",
+    "en": "No worries",
+    "bn": "সমস্যা নেই; চিন্তা কোরো না",
+    "example": "\"Sorry I'm late!\" — \"No worries, we haven't ordered yet.\"",
+    "exampleBn": "\"দেরি হয়ে গেল, দুঃখিত!\" — \"সমস্যা নেই, আমরা এখনো অর্ডার করিনি।\"",
+    "emoji": "smiling-face-with-sunglasses"
+   },
+   {
+    "id": "2026-12-12-33",
+    "group": "speaking",
+    "en": "Long time no see",
+    "bn": "অনেক দিন দেখা নেই! (অনেক দিন পর কারও সঙ্গে দেখা হলে)",
+    "example": "Rafi! Long time no see — how's everyone at home?",
+    "exampleBn": "রাফি! অনেক দিন দেখা নেই — বাসার সবাই কেমন আছে?",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2026-12-12-34",
+    "group": "speaking",
+    "en": "Let me think about it",
+    "bn": "একটু ভেবে দেখি (সঙ্গে সঙ্গে হ্যাঁ বা না না বলে)",
+    "example": "It's a good offer, but let me think about it and call you tonight.",
+    "exampleBn": "অফারটা ভালো, তবে একটু ভেবে দেখি, আজ রাতে তোমাকে ফোন দেব।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-12-35",
+    "group": "speaking",
+    "en": "Then again",
+    "bn": "তবে আবার অন্যদিকে ভাবলে (উল্টো একটা দিক যোগ করতে)",
+    "example": "The flat in Mirpur is cheaper. Then again, it's far from my office.",
+    "exampleBn": "মিরপুরের ফ্ল্যাটটা সস্তা। তবে আবার অন্যদিকে ভাবলে, এটা আমার অফিস থেকে অনেক দূরে।",
+    "emoji": "compass"
+   },
+   {
+    "id": "2026-12-12-36",
+    "group": "verbs",
+    "en": "blow",
+    "bn": "(বাতাস) বওয়া; ফুঁ দেওয়া; উড়িয়ে নেওয়া",
+    "example": "The wind blew two of my shirts off the line on the roof yesterday.",
+    "exampleBn": "গতকাল বাতাসে ছাদের দড়ি থেকে আমার দুটো শার্ট উড়ে গেছে।",
+    "emoji": "kite",
+    "forms": "blow – blew – blown"
+   },
+   {
+    "id": "2026-12-12-37",
+    "group": "verbs",
+    "en": "shine",
+    "bn": "(রোদ) ওঠা; উজ্জ্বলভাবে আলো দেওয়া",
+    "example": "The sun finally shone after three foggy days, so everyone went up to the roof.",
+    "exampleBn": "টানা তিন দিন কুয়াশার পর অবশেষে রোদ উঠল, তাই সবাই ছাদে উঠে গেল।",
+    "emoji": "sun",
+    "forms": "shine – shone – shone"
+   },
+   {
+    "id": "2026-12-12-38",
+    "group": "verbs",
+    "en": "lie",
+    "bn": "শোয়া; শুয়ে থাকা (মিথ্যা বলা অর্থে নয়)",
+    "example": "I lay on the sofa for a while after lunch and fell asleep.",
+    "exampleBn": "দুপুরে খাওয়ার পর কিছুক্ষণ সোফায় শুয়ে ছিলাম, তারপর ঘুমিয়ে পড়লাম।",
+    "emoji": "zzz",
+    "forms": "lie – lay – lain"
+   },
+   {
+    "id": "2026-12-12-39",
+    "group": "verbs",
+    "en": "burn",
+    "bn": "পোড়া; পুড়িয়ে ফেলা",
+    "example": "I was talking on the phone and burnt the rice again.",
+    "exampleBn": "ফোনে কথা বলছিলাম, আর আবারও ভাতটা পুড়িয়ে ফেললাম।",
+    "emoji": "fire",
+    "forms": "burn – burnt – burnt"
+   },
+   {
+    "id": "2026-12-12-40",
+    "group": "verbs",
+    "en": "spill",
+    "bn": "(তরল) ছলকে পড়া; ফেলে দেওয়া",
+    "example": "I spilt tea on my shirt just before the wedding photos.",
+    "exampleBn": "বিয়ের ছবি তোলার ঠিক আগে শার্টে চা ফেলে দিয়েছি।",
+    "emoji": "hot-beverage",
+    "forms": "spill – spilt – spilt"
+   },
+   {
+    "id": "2026-12-12-41",
+    "group": "verbs",
+    "en": "sew",
+    "bn": "সেলাই করা",
+    "example": "My mother sewed the button back on my shirt in two minutes.",
+    "exampleBn": "মা দুই মিনিটে আমার শার্টের বোতামটা আবার সেলাই করে দিলেন।",
+    "emoji": "ribbon",
+    "forms": "sew – sewed – sewn"
+   },
+   {
+    "id": "2026-12-12-42",
+    "group": "verbs",
+    "en": "grind",
+    "bn": "পেষা; বাটা; গুঁড়া করা (মসলা, কফি)",
+    "example": "My grandmother still grinds the spices by hand instead of using a blender.",
+    "exampleBn": "আমার দাদি এখনো ব্লেন্ডার ব্যবহার না করে হাতে মসলা বাটেন।",
+    "emoji": "curry-rice",
+    "forms": "grind – ground – ground"
+   },
+   {
+    "id": "2026-12-12-43",
+    "group": "verbs",
+    "en": "mistake",
+    "bn": "ভুল করে একজনকে অন্যজন ভাবা; ভুল বোঝা",
+    "example": "I mistook your brother for you at the wedding — you two look so alike!",
+    "exampleBn": "বিয়েতে তোমার ভাইকে আমি ভুল করে তুমি ভেবেছিলাম — তোমাদের দুজনকে দেখতে একদম একরকম!",
+    "emoji": "eyes",
+    "forms": "mistake – mistook – mistaken"
+   },
+   {
+    "id": "2026-12-12-44",
+    "group": "verbs",
+    "en": "bleed",
+    "bn": "রক্ত পড়া",
+    "example": "My nose bled twice this week because the winter air is so dry.",
+    "exampleBn": "শীতের বাতাস এত শুকনো যে এই সপ্তাহে দুবার আমার নাক দিয়ে রক্ত পড়েছে।",
+    "emoji": "hospital",
+    "forms": "bleed – bled – bled"
+   },
+   {
+    "id": "2026-12-12-45",
+    "group": "verbs",
+    "en": "dream",
+    "bn": "স্বপ্ন দেখা",
+    "example": "I dreamt I had missed my flight, and I woke up in a panic.",
+    "exampleBn": "স্বপ্নে দেখলাম ফ্লাইট মিস করেছি, আর আতঙ্কে ঘুম ভেঙে গেল।",
+    "emoji": "crescent-moon",
+    "forms": "dream – dreamt – dreamt"
+   },
+   {
+    "id": "2026-12-12-46",
+    "group": "work",
+    "en": "check in",
+    "bn": "খোঁজ নেওয়া; কাজের অগ্রগতি জানতে যোগাযোগ করা",
+    "example": "I'll check in with the client on Monday to see if they've tested the new build.",
+    "exampleBn": "নতুন বিল্ডটা ক্লায়েন্ট টেস্ট করেছে কি না, জানতে সোমবার ওদের সঙ্গে যোগাযোগ করব।",
+    "emoji": "envelope"
+   },
+   {
+    "id": "2026-12-12-47",
+    "group": "work",
+    "en": "on hold",
+    "bn": "আপাতত স্থগিত; থামিয়ে রাখা",
+    "example": "The payment feature is on hold until the client sorts out their bank account.",
+    "exampleBn": "ক্লায়েন্ট তাদের ব্যাংক অ্যাকাউন্টের ঝামেলা না মেটানো পর্যন্ত পেমেন্ট ফিচারটা আপাতত স্থগিত।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2026-12-12-48",
+    "group": "work",
+    "en": "buffer",
+    "bn": "বাড়তি সময় (অপ্রত্যাশিত দেরির জন্য হাতে রাখা)",
+    "example": "Let's add a two-day buffer to the estimate in case the designs change again.",
+    "exampleBn": "ডিজাইন আবার বদলাতে পারে, তাই এস্টিমেটে দুই দিনের বাড়তি সময় যোগ করি।",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2026-12-12-49",
+    "group": "work",
+    "en": "async",
+    "bn": "অ্যাসিঙ্ক; একসাথে মিটিং না করে যার যার সময়মতো মেসেজ বা ডকে আলোচনা",
+    "example": "We don't need a meeting for this; let's discuss it async in the Slack thread.",
+    "exampleBn": "এর জন্য মিটিং লাগবে না; চলো স্ল্যাক থ্রেডে যার যার সময়মতো আলোচনা করি।",
+    "emoji": "laptop"
+   },
+   {
+    "id": "2026-12-12-50",
+    "group": "work",
+    "en": "commit to",
+    "bn": "নিশ্চিত কথা দেওয়া; (কোনো তারিখ বা কাজের) দায়িত্ব নেওয়া",
+    "example": "I don't want to commit to a deadline before I've seen the full requirements.",
+    "exampleBn": "পুরো রিকোয়ারমেন্ট দেখার আগে আমি কোনো ডেডলাইনের কথা দিতে চাই না।",
+    "emoji": "spiral-calendar"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-12-s01",
+    "en": "It was so cold last night that I slept under two quilts.",
+    "bn": "কাল রাতে এত ঠান্ডা ছিল যে দুটো লেপ গায়ে দিয়ে ঘুমিয়েছি।",
+    "note": "so + adjective + that + result",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2026-12-12-s02",
+    "en": "When we were kids, our grandmother would tell us ghost stories on winter nights.",
+    "bn": "আমরা যখন ছোট ছিলাম, শীতের রাতে দাদি আমাদের ভূতের গল্প শোনাতেন।",
+    "note": "would + verb for repeated actions in the past",
+    "emoji": "open-book"
+   },
+   {
+    "id": "2026-12-12-s03",
+    "en": "My parents never let us watch TV on school nights.",
+    "bn": "পরদিন স্কুল থাকলে মা-বাবা আমাদের রাতে কখনো টিভি দেখতে দিতেন না।",
+    "note": "let + person + verb (allow someone to do something)",
+    "emoji": "television"
+   },
+   {
+    "id": "2026-12-12-s04",
+    "en": "Have you ever been to Sreemangal in winter? The tea gardens look amazing in the morning fog.",
+    "bn": "শীতে কখনো শ্রীমঙ্গল গিয়েছ? সকালের কুয়াশায় চা-বাগানগুলো দারুণ লাগে।",
+    "note": "Present perfect question with ever (asking about experience)",
+    "emoji": "leaf-fluttering-in-wind"
+   },
+   {
+    "id": "2026-12-12-s05",
+    "en": "Look at those dark clouds — it's going to pour any minute.",
+    "bn": "ওই কালো মেঘগুলো দেখো — যেকোনো মুহূর্তে ঝুম বৃষ্টি নামবে।",
+    "note": "be going to for a prediction from what you can see now",
+    "emoji": "cloud"
+   },
+   {
+    "id": "2026-12-12-s06",
+    "en": "Would you mind turning off the fan? It's getting a bit chilly.",
+    "bn": "ফ্যানটা একটু বন্ধ করে দেবে? একটু ঠান্ডা লাগছে।",
+    "note": "Polite request: Would you mind + verb-ing?",
+    "emoji": "snowman"
+   },
+   {
+    "id": "2026-12-12-s07",
+    "en": "We had to call a plumber because the kitchen sink was completely blocked.",
+    "bn": "রান্নাঘরের সিংক পুরো আটকে গিয়েছিল, তাই প্লাম্বার ডাকতে হয়েছিল।",
+    "note": "had to + verb (something that was necessary in the past)",
+    "emoji": "hammer-and-wrench"
+   },
+   {
+    "id": "2026-12-12-s08",
+    "en": "My younger brother is almost as tall as my father now.",
+    "bn": "আমার ছোট ভাই এখন প্রায় বাবার সমান লম্বা।",
+    "note": "as + adjective + as (two things are equal)",
+    "emoji": "straight-ruler"
+   },
+   {
+    "id": "2026-12-12-s09",
+    "en": "The reason the app feels slow is that it loads every image at full size.",
+    "bn": "অ্যাপটা ধীর লাগার কারণ হলো, এটা প্রতিটা ছবি পুরো সাইজে লোড করে।",
+    "note": "The reason + clause + is that + clause (giving the cause)",
+    "emoji": "mobile-phone"
+   },
+   {
+    "id": "2026-12-12-s10",
+    "en": "I'm not sure whether it's a front-end issue or a problem with the API.",
+    "bn": "বুঝতে পারছি না এটা ফ্রন্টএন্ডের সমস্যা, নাকি এপিআইয়ের।",
+    "note": "not sure whether … or … (choosing between two possibilities)",
+    "emoji": "magnifying-glass-tilted-left"
+   }
+  ]
  }
 ]
