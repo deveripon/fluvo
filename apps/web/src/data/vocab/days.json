@@ -5368,5 +5368,542 @@
     "emoji": "magnifying-glass-tilted-left"
    }
   ]
+ },
+ {
+  "id": "2026-12-13",
+  "words": [
+   {
+    "id": "2026-12-13-01",
+    "group": "everyday",
+    "en": "round trip",
+    "bn": "যাওয়া-আসা দুই দিকের যাত্রা (রিটার্ন টিকিট)",
+    "example": "Should I buy a round-trip ticket, or is it cheaper to buy two one-way tickets?",
+    "exampleBn": "যাওয়া-আসার টিকিট একসাথে কিনব, নাকি আলাদা করে দুটো একমুখী টিকিট কিনলে সস্তা পড়বে?",
+    "emoji": "ticket"
+   },
+   {
+    "id": "2026-12-13-02",
+    "group": "everyday",
+    "en": "pick up",
+    "bn": "(গাড়ি নিয়ে গিয়ে) কাউকে তুলে আনা; নিয়ে আসা",
+    "example": "Can you pick me up from the bus counter at Sayedabad around ten?",
+    "exampleBn": "দশটার দিকে সায়েদাবাদের বাস কাউন্টার থেকে আমাকে একটু নিয়ে আসতে পারবে?",
+    "emoji": "round-pushpin"
+   },
+   {
+    "id": "2026-12-13-03",
+    "group": "everyday",
+    "en": "board",
+    "bn": "(বাস, ট্রেন, লঞ্চ বা প্লেনে) ওঠা",
+    "example": "We boarded the launch at Sadarghat just as it was getting dark.",
+    "exampleBn": "সন্ধ্যা নামার ঠিক মুখে আমরা সদরঘাট থেকে লঞ্চে উঠলাম।",
+    "emoji": "admission-tickets"
+   },
+   {
+    "id": "2026-12-13-04",
+    "group": "everyday",
+    "en": "delayed",
+    "bn": "নির্ধারিত সময়ের পরে ছাড়া বা পৌঁছানো; দেরি হওয়া",
+    "example": "Our flight to Saidpur was delayed by two hours because of the fog.",
+    "exampleBn": "কুয়াশার কারণে আমাদের সৈয়দপুরের ফ্লাইট দুই ঘণ্টা দেরিতে ছেড়েছে।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2026-12-13-05",
+    "group": "everyday",
+    "en": "luggage",
+    "bn": "যাত্রার মালপত্র; ব্যাগ-সুটকেস (এটা গোনা যায় না, তাই শেষে s বসে না)",
+    "example": "Don't bring too much luggage; the bus has very little room for bags.",
+    "exampleBn": "বেশি মালপত্র এনো না; বাসে ব্যাগ রাখার জায়গা খুব কম।",
+    "emoji": "package"
+   },
+   {
+    "id": "2026-12-13-06",
+    "group": "everyday",
+    "en": "on the way",
+    "bn": "যাওয়ার বা আসার পথে; রাস্তায়",
+    "example": "Let's stop for tea and singara on the way to Gazipur.",
+    "exampleBn": "গাজীপুর যাওয়ার পথে চলো চা আর সিঙ্গারা খেতে একটু থামি।",
+    "emoji": "footprints"
+   },
+   {
+    "id": "2026-12-13-07",
+    "group": "everyday",
+    "en": "overtake",
+    "bn": "পাশ কাটিয়ে সামনের গাড়িকে পেছনে ফেলে এগিয়ে যাওয়া; ওভারটেক করা",
+    "example": "The bus driver kept overtaking on the narrow highway, and my mother was terrified.",
+    "exampleBn": "সরু হাইওয়েতে বাসচালক বারবার ওভারটেক করছিল, আর আমার মা খুব ভয় পাচ্ছিলেন।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-13-08",
+    "group": "everyday",
+    "en": "miss the bus",
+    "bn": "বাস ধরতে না পারা (পৌঁছানোর আগেই বাস ছেড়ে চলে যাওয়া)",
+    "example": "Hurry up, or we'll miss the bus and have to wait another hour.",
+    "exampleBn": "তাড়াতাড়ি করো, নাহলে বাসটা মিস করব আর আরও এক ঘণ্টা অপেক্ষা করতে হবে।",
+    "emoji": "running-shoe"
+   },
+   {
+    "id": "2026-12-13-09",
+    "group": "everyday",
+    "en": "running late",
+    "bn": "দেরি হয়ে যাচ্ছে; সময়ের চেয়ে পিছিয়ে আছি",
+    "example": "Sorry, I'm running late; I'll be at the restaurant in fifteen minutes.",
+    "exampleBn": "দুঃখিত, আমার একটু দেরি হয়ে যাচ্ছে; পনেরো মিনিটের মধ্যে রেস্টুরেন্টে পৌঁছে যাব।",
+    "emoji": "alarm-clock"
+   },
+   {
+    "id": "2026-12-13-10",
+    "group": "everyday",
+    "en": "sharp",
+    "bn": "(সময়ের পরে বসে) ঠিক ওই সময়ে; এক মিনিটও দেরি নয়",
+    "example": "Be at the gate at seven sharp; the bus won't wait for anyone.",
+    "exampleBn": "ঠিক সাতটায় গেটে থেকো; বাস কারও জন্য অপেক্ষা করবে না।",
+    "emoji": "mantelpiece-clock"
+   },
+   {
+    "id": "2026-12-13-11",
+    "group": "everyday",
+    "en": "call off",
+    "bn": "(অনুষ্ঠান, খেলা বা পরিকল্পনা) বাতিল করা",
+    "example": "The school called off its sports day because of the thick fog.",
+    "exampleBn": "ঘন কুয়াশার কারণে স্কুল তাদের ক্রীড়া দিবস বাতিল করে দিয়েছে।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2026-12-13-12",
+    "group": "everyday",
+    "en": "fully booked",
+    "bn": "সব সিট, রুম বা সিরিয়াল আগেই বুক হয়ে গেছে; আর খালি নেই",
+    "example": "The dentist is fully booked this week, so I got an appointment for next Tuesday.",
+    "exampleBn": "এই সপ্তাহে ডেন্টিস্টের সব সিরিয়াল আগেই শেষ, তাই আগামী মঙ্গলবারের সময় পেয়েছি।",
+    "emoji": "spiral-calendar"
+   },
+   {
+    "id": "2026-12-13-13",
+    "group": "everyday",
+    "en": "in advance",
+    "bn": "আগে থেকে; আগেভাগে",
+    "example": "If you want a good seat during Eid, buy your train ticket well in advance.",
+    "exampleBn": "ঈদের সময় ভালো সিট চাইলে অনেক আগে থেকেই ট্রেনের টিকিট কেটে রাখো।",
+    "emoji": "calendar"
+   },
+   {
+    "id": "2026-12-13-14",
+    "group": "everyday",
+    "en": "the day after tomorrow",
+    "bn": "পরশু (আগামীকালের পরের দিন)",
+    "example": "I can't come tomorrow, but the day after tomorrow is fine for me.",
+    "exampleBn": "আগামীকাল আসতে পারব না, তবে পরশু আমার কোনো সমস্যা নেই।",
+    "emoji": "tear-off-calendar"
+   },
+   {
+    "id": "2026-12-13-15",
+    "group": "everyday",
+    "en": "at the last minute",
+    "bn": "একদম শেষ মুহূর্তে",
+    "example": "He changed the plan at the last minute, so half of us were waiting at the wrong place.",
+    "exampleBn": "সে একদম শেষ মুহূর্তে প্ল্যান বদলে ফেলল, তাই আমাদের অর্ধেক জন ভুল জায়গায় অপেক্ষা করছিলাম।",
+    "emoji": "stopwatch"
+   },
+   {
+    "id": "2026-12-13-16",
+    "group": "everyday",
+    "en": "make plans",
+    "bn": "পরিকল্পনা করা; প্ল্যান ঠিক করা",
+    "example": "Have you made any plans for the winter holidays yet?",
+    "exampleBn": "শীতের ছুটির জন্য এখনো কোনো প্ল্যান করেছ?",
+    "emoji": "spiral-notepad"
+   },
+   {
+    "id": "2026-12-13-17",
+    "group": "everyday",
+    "en": "public holiday",
+    "bn": "সরকারি ছুটির দিন",
+    "example": "Victory Day is a public holiday, so banks and offices will be closed on the sixteenth.",
+    "exampleBn": "বিজয় দিবস সরকারি ছুটির দিন, তাই ষোলো তারিখে ব্যাংক আর অফিস বন্ধ থাকবে।",
+    "emoji": "military-medal"
+   },
+   {
+    "id": "2026-12-13-18",
+    "group": "everyday",
+    "en": "long weekend",
+    "bn": "লম্বা সাপ্তাহিক ছুটি (সাপ্তাহিক ছুটির সঙ্গে আরেকটা ছুটি যোগ হলে)",
+    "example": "Thursday is also a holiday, so we're getting a long weekend this time.",
+    "exampleBn": "বৃহস্পতিবারও ছুটি, তাই এবার আমরা লম্বা একটা সাপ্তাহিক ছুটি পাচ্ছি।",
+    "emoji": "smiling-face-with-sunglasses"
+   },
+   {
+    "id": "2026-12-13-19",
+    "group": "everyday",
+    "en": "day off",
+    "bn": "কাজ থেকে এক দিনের ছুটি; ছুটির দিন",
+    "example": "I'm taking a day off on Sunday to take my parents to the village.",
+    "exampleBn": "বাবা-মাকে গ্রামে নিয়ে যেতে রবিবার এক দিনের ছুটি নিচ্ছি।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2026-12-13-20",
+    "group": "everyday",
+    "en": "parade",
+    "bn": "কুচকাওয়াজ; শোভাযাত্রা",
+    "example": "We watched the Victory Day parade on TV with the whole family.",
+    "exampleBn": "পুরো পরিবার মিলে টিভিতে বিজয় দিবসের কুচকাওয়াজ দেখলাম।",
+    "emoji": "television"
+   },
+   {
+    "id": "2026-12-13-21",
+    "group": "everyday",
+    "en": "decorate",
+    "bn": "সাজানো (ঘর, ছাদ, মঞ্চ ইত্যাদি)",
+    "example": "We spent the whole evening decorating the roof with fairy lights for my sister's gaye holud.",
+    "exampleBn": "বোনের গায়ে হলুদের জন্য পুরো সন্ধ্যা ধরে ছাদটা মরিচবাতি দিয়ে সাজিয়েছি।",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2026-12-13-22",
+    "group": "everyday",
+    "en": "day trip",
+    "bn": "এক দিনের ভ্রমণ (সকালে গিয়ে রাতে ফেরা)",
+    "example": "Panam Nagar in Sonargaon is perfect for a day trip from Dhaka.",
+    "exampleBn": "ঢাকা থেকে এক দিনের ভ্রমণের জন্য সোনারগাঁর পানাম নগর একদম ঠিক জায়গা।",
+    "emoji": "world-map"
+   },
+   {
+    "id": "2026-12-13-23",
+    "group": "everyday",
+    "en": "take up",
+    "bn": "(নতুন কোনো শখ বা অভ্যাস) শুরু করা",
+    "example": "I've taken up badminton this winter, and I play with my neighbours every night.",
+    "exampleBn": "এই শীতে ব্যাডমিন্টন খেলা শুরু করেছি, প্রতি রাতে প্রতিবেশীদের সঙ্গে খেলি।",
+    "emoji": "badminton"
+   },
+   {
+    "id": "2026-12-13-24",
+    "group": "everyday",
+    "en": "unwind",
+    "bn": "(কাজের চাপের পরে) মাথা হালকা করা; আরাম করা",
+    "example": "After a long week, I like to unwind with a movie and a cup of tea on Friday night.",
+    "exampleBn": "পুরো সপ্তাহ খাটুনির পর শুক্রবার রাতে এক কাপ চা আর একটা সিনেমা দেখে মাথাটা হালকা করতে ভালো লাগে।",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-13-25",
+    "group": "everyday",
+    "en": "binge-watch",
+    "bn": "একটানা অনেকগুলো পর্ব দেখে ফেলা (সিরিজ বা নাটক)",
+    "example": "I binge-watched the whole series over the weekend instead of studying.",
+    "exampleBn": "পড়াশোনা না করে পুরো উইকেন্ডে সিরিজটা একটানা দেখে শেষ করে ফেলেছি।",
+    "emoji": "clapper-board"
+   },
+   {
+    "id": "2026-12-13-26",
+    "group": "speaking",
+    "en": "Count me in",
+    "bn": "আমিও আছি; আমাকেও ধরো (কোনো পরিকল্পনায় যোগ দিতে)",
+    "example": "\"A few of us are going for a walk at Hatirjheel after dinner.\" — \"Count me in!\"",
+    "exampleBn": "\"রাতের খাবারের পর আমরা কয়েকজন হাতিরঝিলে হাঁটতে যাচ্ছি।\" — \"আমিও আছি!\"",
+    "emoji": "raising-hands"
+   },
+   {
+    "id": "2026-12-13-27",
+    "group": "speaking",
+    "en": "Whatever works for you",
+    "bn": "তোমার যেটা সুবিধা হয় (সময় বা জায়গা ঠিক করার সময়)",
+    "example": "We can meet in Dhanmondi or Banani — whatever works for you.",
+    "exampleBn": "ধানমন্ডি বা বনানী — তোমার যেখানে সুবিধা হয়, সেখানেই দেখা করতে পারি।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-13-28",
+    "group": "speaking",
+    "en": "Let's play it by ear",
+    "bn": "আগে থেকে ঠিক না করে পরিস্থিতি বুঝে সিদ্ধান্ত নিই",
+    "example": "I don't know how bad the traffic will be, so let's play it by ear.",
+    "exampleBn": "জ্যাম কেমন থাকবে জানি না, তাই চলো পরিস্থিতি বুঝে ঠিক করি।",
+    "emoji": "headphone"
+   },
+   {
+    "id": "2026-12-13-29",
+    "group": "speaking",
+    "en": "Fingers crossed",
+    "bn": "আশা করি সব ভালোয় ভালোয় হবে (শুভকামনা জানাতে)",
+    "example": "My sister's HSC results come out tomorrow — fingers crossed!",
+    "exampleBn": "কাল আমার বোনের এইচএসসির রেজাল্ট দেবে — আশা করি ভালো হবে!",
+    "emoji": "four-leaf-clover"
+   },
+   {
+    "id": "2026-12-13-30",
+    "group": "speaking",
+    "en": "It slipped my mind",
+    "bn": "একদম ভুলে গিয়েছিলাম; মাথা থেকে বেরিয়ে গিয়েছিল",
+    "example": "Sorry I didn't bring your charger back — it completely slipped my mind.",
+    "exampleBn": "দুঃখিত, তোমার চার্জারটা ফেরত আনিনি — একদম ভুলে গিয়েছিলাম।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-13-31",
+    "group": "speaking",
+    "en": "No offence, but",
+    "bn": "কিছু মনে কোরো না, কিন্তু (সমালোচনা নরম করে বলতে)",
+    "example": "No offence, but your driving makes me a little nervous.",
+    "exampleBn": "কিছু মনে কোরো না, কিন্তু তোমার গাড়ি চালানো দেখে আমার একটু ভয় লাগে।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2026-12-13-32",
+    "group": "speaking",
+    "en": "If you don't mind me asking",
+    "bn": "যদি কিছু মনে না করো, একটা কথা জিজ্ঞেস করি (ব্যক্তিগত প্রশ্নের আগে)",
+    "example": "If you don't mind me asking, how much rent do you pay for this flat?",
+    "exampleBn": "যদি কিছু মনে না করো, এই ফ্ল্যাটের ভাড়া কত দাও?",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-13-33",
+    "group": "speaking",
+    "en": "Guess what?",
+    "bn": "জানো কী হয়েছে? (মজার বা বড় খবর দেওয়ার আগে)",
+    "example": "Guess what? My brother got into Dhaka University!",
+    "exampleBn": "জানো কী হয়েছে? আমার ভাই ঢাকা বিশ্ববিদ্যালয়ে চান্স পেয়েছে!",
+    "emoji": "party-popper"
+   },
+   {
+    "id": "2026-12-13-34",
+    "group": "speaking",
+    "en": "Not to mention",
+    "bn": "তার উপর আবার; এটা তো বাদই দিলাম (আরেকটা বড় কারণ যোগ করতে)",
+    "example": "Taking a CNG to Uttara costs a lot, not to mention the time you waste in traffic.",
+    "exampleBn": "উত্তরায় সিএনজিতে যেতে অনেক খরচ, তার উপর আবার জ্যামে কত সময় নষ্ট হয়।",
+    "emoji": "link"
+   },
+   {
+    "id": "2026-12-13-35",
+    "group": "speaking",
+    "en": "By all means",
+    "bn": "অবশ্যই; নিশ্চিন্তে (কেউ অনুমতি চাইলে আন্তরিকভাবে হ্যাঁ বলতে)",
+    "example": "\"Can I bring a friend from work to the picnic?\" — \"By all means, the more the merrier!\"",
+    "exampleBn": "\"অফিসের এক বন্ধুকে পিকনিকে নিয়ে আসতে পারি?\" — \"অবশ্যই, যত বেশি মানুষ, তত মজা!\"",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-13-36",
+    "group": "verbs",
+    "en": "get",
+    "bn": "পাওয়া; পৌঁছানো; (কোনো অবস্থায়) হয়ে যাওয়া",
+    "example": "We got to Sylhet at midnight because the train left two hours late.",
+    "exampleBn": "ট্রেন দুই ঘণ্টা দেরিতে ছাড়ায় আমরা মাঝরাতে সিলেটে পৌঁছেছি।",
+    "emoji": "cityscape",
+    "forms": "get – got – got"
+   },
+   {
+    "id": "2026-12-13-37",
+    "group": "verbs",
+    "en": "sit",
+    "bn": "বসা",
+    "example": "I sat next to a very chatty uncle for the whole bus ride to Rangpur.",
+    "exampleBn": "রংপুর যাওয়ার পুরো বাসযাত্রায় খুব গল্পবাজ এক আঙ্কেলের পাশে বসে ছিলাম।",
+    "emoji": "speech-balloon",
+    "forms": "sit – sat – sat"
+   },
+   {
+    "id": "2026-12-13-38",
+    "group": "verbs",
+    "en": "stand",
+    "bn": "দাঁড়ানো; দাঁড়িয়ে থাকা",
+    "example": "We stood in the line at the counter for an hour to buy the tickets.",
+    "exampleBn": "টিকিট কিনতে আমরা কাউন্টারের লাইনে এক ঘণ্টা দাঁড়িয়ে ছিলাম।",
+    "emoji": "busts-in-silhouette",
+    "forms": "stand – stood – stood"
+   },
+   {
+    "id": "2026-12-13-39",
+    "group": "verbs",
+    "en": "buy",
+    "bn": "কেনা",
+    "example": "I bought new winter clothes for my parents at New Market last week.",
+    "exampleBn": "গত সপ্তাহে নিউ মার্কেট থেকে বাবা-মায়ের জন্য নতুন শীতের কাপড় কিনেছি।",
+    "emoji": "shopping-bags",
+    "forms": "buy – bought – bought"
+   },
+   {
+    "id": "2026-12-13-40",
+    "group": "verbs",
+    "en": "sleep",
+    "bn": "ঘুমানো",
+    "example": "I slept for most of the journey and only woke up when we reached Cumilla.",
+    "exampleBn": "যাত্রার বেশিরভাগ সময় ঘুমিয়ে ছিলাম, কুমিল্লা পৌঁছানোর পর ঘুম ভাঙল।",
+    "emoji": "zzz",
+    "forms": "sleep – slept – slept"
+   },
+   {
+    "id": "2026-12-13-41",
+    "group": "verbs",
+    "en": "sing",
+    "bn": "গান গাওয়া",
+    "example": "The students sang 'Amar Sonar Bangla' at the school's Victory Day programme.",
+    "exampleBn": "স্কুলের বিজয় দিবসের অনুষ্ঠানে ছাত্রছাত্রীরা 'আমার সোনার বাংলা' গেয়েছে।",
+    "emoji": "musical-note",
+    "forms": "sing – sang – sung"
+   },
+   {
+    "id": "2026-12-13-42",
+    "group": "verbs",
+    "en": "cut",
+    "bn": "কাটা; (সময় বা পরিকল্পনা) কমিয়ে আনা",
+    "example": "We cut our trip short because my father wasn't feeling well.",
+    "exampleBn": "বাবার শরীরটা ভালো লাগছিল না, তাই আমরা ঘোরাঘুরি কাটছাঁট করে আগেভাগেই ফিরে এসেছি।",
+    "emoji": "hourglass-done",
+    "forms": "cut – cut – cut"
+   },
+   {
+    "id": "2026-12-13-43",
+    "group": "verbs",
+    "en": "put",
+    "bn": "রাখা",
+    "example": "Put your bag under the seat so nobody trips over it.",
+    "exampleBn": "ব্যাগটা সিটের নিচে রাখো, যাতে কেউ হোঁচট না খায়।",
+    "emoji": "card-file-box",
+    "forms": "put – put – put"
+   },
+   {
+    "id": "2026-12-13-44",
+    "group": "verbs",
+    "en": "speed",
+    "bn": "দ্রুত গতিতে চলে যাওয়া; জোরে গাড়ি চালানো",
+    "example": "The bus sped past our stop without stopping, so we had to walk back.",
+    "exampleBn": "বাসটা আমাদের স্টপেজে না থেমে জোরে চলে গেল, তাই আমাদের হেঁটে ফিরতে হলো।",
+    "emoji": "rocket",
+    "forms": "speed – sped – sped"
+   },
+   {
+    "id": "2026-12-13-45",
+    "group": "verbs",
+    "en": "read",
+    "bn": "পড়া (অতীত রূপ দুটোর বানান একই, তবে উচ্চারণ 'রেড')",
+    "example": "I read half a novel on the train to Chattogram last weekend.",
+    "exampleBn": "গত সপ্তাহান্তে চট্টগ্রামের ট্রেনে বসে অর্ধেকটা উপন্যাস পড়ে ফেলেছি।",
+    "emoji": "open-book",
+    "forms": "read – read – read"
+   },
+   {
+    "id": "2026-12-13-46",
+    "group": "work",
+    "en": "cover for",
+    "bn": "কারও অনুপস্থিতিতে তার কাজ সামলানো",
+    "example": "Nabila will cover for me while I'm on leave, so please send any urgent questions to her.",
+    "exampleBn": "আমি ছুটিতে থাকার সময় নাবিলা আমার কাজ সামলাবে, তাই জরুরি কিছু থাকলে ওকেই জানিও।",
+    "emoji": "shield"
+   },
+   {
+    "id": "2026-12-13-47",
+    "group": "work",
+    "en": "annual leave",
+    "bn": "বাৎসরিক ছুটি (বছরে বেতনসহ যে কয় দিন ছুটি পাওয়া যায়)",
+    "example": "I've applied for three days of annual leave so I can go to my best friend's wedding in Khulna.",
+    "exampleBn": "খুলনায় প্রিয় বন্ধুর বিয়েতে যাওয়ার জন্য তিন দিনের বাৎসরিক ছুটির আবেদন করেছি।",
+    "emoji": "page-facing-up"
+   },
+   {
+    "id": "2026-12-13-48",
+    "group": "work",
+    "en": "time zone",
+    "bn": "টাইম জোন; সময় অঞ্চল (দেশ বা এলাকাভেদে ঘড়ির আলাদা সময়)",
+    "example": "Our client is in a different time zone, so our daily call is at nine at night.",
+    "exampleBn": "আমাদের ক্লায়েন্ট অন্য টাইম জোনে থাকে, তাই প্রতিদিনের কলটা রাত নয়টায় হয়।",
+    "emoji": "globe-showing-asia-australia"
+   },
+   {
+    "id": "2026-12-13-49",
+    "group": "work",
+    "en": "context switching",
+    "bn": "বারবার এক কাজ ছেড়ে আরেক কাজে মনোযোগ সরানো (এতে সময় আর মনোযোগ নষ্ট হয়)",
+    "example": "Too much context switching kills my focus, so I keep two hours every morning just for coding.",
+    "exampleBn": "বারবার এক কাজ থেকে আরেক কাজে যেতে হলে মনোযোগ নষ্ট হয়, তাই প্রতিদিন সকালে দুই ঘণ্টা শুধু কোডিংয়ের জন্য রাখি।",
+    "emoji": "brain"
+   },
+   {
+    "id": "2026-12-13-50",
+    "group": "work",
+    "en": "looks good to me",
+    "bn": "আমার দিক থেকে ঠিক আছে (কোড রিভিউতে অনুমোদন দিতে; সংক্ষেপে LGTM)",
+    "example": "I left one small comment, but otherwise it looks good to me, so go ahead and merge it.",
+    "exampleBn": "একটা ছোট কমেন্ট দিয়েছি, এছাড়া আমার দিক থেকে সব ঠিক আছে, তাই মার্জ করে ফেলো।",
+    "emoji": "check-mark-button"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-13-s01",
+    "en": "We had been waiting at Kamalapur station for over an hour when they announced that the train was cancelled.",
+    "bn": "আমরা এক ঘণ্টারও বেশি সময় ধরে কমলাপুর স্টেশনে অপেক্ষা করছিলাম, এমন সময় ঘোষণা এল যে ট্রেনটা বাতিল হয়েছে।",
+    "note": "Past perfect continuous: had been + verb-ing (a long action before a past moment)",
+    "emoji": "loudspeaker"
+   },
+   {
+    "id": "2026-12-13-s02",
+    "en": "Make sure you take a warm jacket; it gets really cold in Sajek at night.",
+    "bn": "অবশ্যই একটা গরম জ্যাকেট নিয়ে যেও; সাজেকে রাতে খুব ঠান্ডা পড়ে।",
+    "note": "Make sure + clause (reminding someone to do something important)",
+    "emoji": "mountain"
+   },
+   {
+    "id": "2026-12-13-s03",
+    "en": "How about going to Mawa this Friday to eat fried hilsa by the river?",
+    "bn": "এই শুক্রবার নদীর পাড়ে বসে ইলিশ ভাজা খেতে মাওয়া গেলে কেমন হয়?",
+    "note": "Suggestion: How about + verb-ing?",
+    "emoji": "compass"
+   },
+   {
+    "id": "2026-12-13-s04",
+    "en": "It's high time we booked our bus tickets to Cox's Bazar, or they'll all be sold out.",
+    "bn": "কক্সবাজারের বাসের টিকিট এখনই কেটে ফেলা উচিত, নাহলে সব বিক্রি হয়ে যাবে।",
+    "note": "It's high time + subject + past simple (something should happen now)",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2026-12-13-s05",
+    "en": "Even if it's foggy on Victory Day, we'll still go to the National Memorial in Savar.",
+    "bn": "বিজয় দিবসে কুয়াশা থাকলেও আমরা সাভারের জাতীয় স্মৃতিসৌধে যাবই।",
+    "note": "Even if + present, will + verb (the result doesn't change)",
+    "emoji": "dove"
+   },
+   {
+    "id": "2026-12-13-s06",
+    "en": "You needn't have brought sweets; we're just happy you could come.",
+    "bn": "মিষ্টি আনার কোনো দরকার ছিল না; তুমি আসতে পেরেছ, এতেই আমরা খুশি।",
+    "note": "needn't have + past participle (you did it, but it wasn't necessary)",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-13-s07",
+    "en": "My cousin is always turning up late, even to his own birthday party.",
+    "bn": "আমার কাজিন সবসময় দেরি করে আসে, এমনকি নিজের জন্মদিনের পার্টিতেও।",
+    "note": "always + present continuous (a habit that annoys you)",
+    "emoji": "partying-face"
+   },
+   {
+    "id": "2026-12-13-s08",
+    "en": "Are we allowed to take food into the cinema hall, or do we have to buy it inside?",
+    "bn": "সিনেমা হলে কি বাইরের খাবার নিয়ে ঢোকা যায়, নাকি ভেতর থেকেই কিনতে হয়?",
+    "note": "be allowed to + verb (asking about rules and permission)",
+    "emoji": "film-projector"
+   },
+   {
+    "id": "2026-12-13-s09",
+    "en": "Since our client in New York is eleven hours behind us, we're likely to get their feedback overnight.",
+    "bn": "নিউইয়র্কের ক্লায়েন্টের সময় আমাদের চেয়ে এগারো ঘণ্টা পিছিয়ে, তাই সম্ভবত রাতের মধ্যেই তাদের ফিডব্যাক পেয়ে যাব।",
+    "note": "be likely to + verb (something will probably happen)",
+    "emoji": "crescent-moon"
+   },
+   {
+    "id": "2026-12-13-s10",
+    "en": "Whose turn is it to take the minutes in today's sprint planning?",
+    "bn": "আজকের স্প্রিন্ট প্ল্যানিংয়ে মিটিংয়ের মিনিটস (আলোচনার নোট) লেখার পালা কার?",
+    "note": "Whose turn is it to + verb? (asking who should do something next)",
+    "emoji": "memo"
+   }
+  ]
  }
 ]
