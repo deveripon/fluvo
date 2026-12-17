@@ -6979,5 +6979,542 @@
     "emoji": "bullseye"
    }
   ]
+ },
+ {
+  "id": "2026-12-18",
+  "words": [
+   {
+    "id": "2026-12-18-01",
+    "group": "everyday",
+    "en": "have a temperature",
+    "bn": "জ্বর থাকা",
+    "example": "My little sister has had a temperature since last night, so Ammu is taking her to the doctor.",
+    "exampleBn": "কাল রাত থেকে আমার ছোট বোনের জ্বর, তাই আম্মু ওকে ডাক্তারের কাছে নিয়ে যাচ্ছেন।",
+    "emoji": "fire"
+   },
+   {
+    "id": "2026-12-18-02",
+    "group": "everyday",
+    "en": "runny nose",
+    "bn": "নাক দিয়ে পানি পড়া, সর্দি",
+    "example": "This sudden cold has given me a runny nose, and I've been sneezing all morning.",
+    "exampleBn": "হঠাৎ এই ঠান্ডায় আমার সর্দি লেগেছে, সকাল থেকে শুধু হাঁচি দিচ্ছি।",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2026-12-18-03",
+    "group": "everyday",
+    "en": "painkiller",
+    "bn": "ব্যথার ওষুধ",
+    "example": "Don't take a painkiller on an empty stomach; have something to eat first.",
+    "exampleBn": "খালি পেটে ব্যথার ওষুধ খেয়ো না, আগে কিছু খেয়ে নাও।",
+    "emoji": "test-tube"
+   },
+   {
+    "id": "2026-12-18-04",
+    "group": "everyday",
+    "en": "throw up",
+    "bn": "বমি করা",
+    "example": "I felt sick after eating fuchka from a roadside stall and nearly threw up.",
+    "exampleBn": "রাস্তার পাশের দোকানের ফুচকা খেয়ে শরীর খারাপ লাগছিল, প্রায় বমিই করে ফেলছিলাম।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-18-05",
+    "group": "everyday",
+    "en": "book an appointment",
+    "bn": "(ডাক্তারের) সিরিয়াল বা অ্যাপয়েন্টমেন্ট নেওয়া",
+    "example": "You have to book an appointment two days ahead to see that skin specialist in Dhanmondi.",
+    "exampleBn": "ধানমন্ডির ওই চর্মরোগ বিশেষজ্ঞকে দেখাতে দুই দিন আগে সিরিয়াল নিতে হয়।",
+    "emoji": "hospital"
+   },
+   {
+    "id": "2026-12-18-06",
+    "group": "everyday",
+    "en": "blood pressure",
+    "bn": "রক্তচাপ, প্রেশার",
+    "example": "Abbu checks his blood pressure every morning after his walk.",
+    "exampleBn": "আব্বু প্রতিদিন সকালে হাঁটার পর প্রেশার মাপেন।",
+    "emoji": "red-heart"
+   },
+   {
+    "id": "2026-12-18-07",
+    "group": "everyday",
+    "en": "sprain",
+    "bn": "মচকানো",
+    "example": "I sprained my ankle playing football on the rooftop last Friday.",
+    "exampleBn": "গত শুক্রবার ছাদে ফুটবল খেলতে গিয়ে আমার গোড়ালি মচকে গেছে।",
+    "emoji": "footprints"
+   },
+   {
+    "id": "2026-12-18-08",
+    "group": "everyday",
+    "en": "itchy",
+    "bn": "চুলকানি হচ্ছে এমন",
+    "example": "This woollen sweater is warm, but it makes my neck really itchy.",
+    "exampleBn": "উলের সোয়েটারটা গরম ঠিকই, কিন্তু পরলে গলা খুব চুলকায়।",
+    "emoji": "snowman"
+   },
+   {
+    "id": "2026-12-18-09",
+    "group": "everyday",
+    "en": "out of breath",
+    "bn": "হাঁপিয়ে ওঠা",
+    "example": "I get out of breath so quickly these days; I really need to start walking every morning.",
+    "exampleBn": "আজকাল খুব তাড়াতাড়ি হাঁপিয়ে যাই, সত্যিই প্রতিদিন সকালে হাঁটা শুরু করা দরকার।",
+    "emoji": "running-shoe"
+   },
+   {
+    "id": "2026-12-18-10",
+    "group": "everyday",
+    "en": "deposit",
+    "bn": "(টাকা বা চেক) জমা দেওয়া",
+    "example": "I need to deposit this cheque before the bank closes at four.",
+    "exampleBn": "চারটায় ব্যাংক বন্ধ হওয়ার আগে চেকটা জমা দিতে হবে।",
+    "emoji": "bank"
+   },
+   {
+    "id": "2026-12-18-11",
+    "group": "everyday",
+    "en": "transaction",
+    "bn": "লেনদেন",
+    "example": "The transaction failed, but the money was still deducted from my account.",
+    "exampleBn": "লেনদেনটা ফেইল করেছে, কিন্তু আমার অ্যাকাউন্ট থেকে টাকা ঠিকই কেটে নিয়েছে।",
+    "emoji": "credit-card"
+   },
+   {
+    "id": "2026-12-18-12",
+    "group": "everyday",
+    "en": "exchange rate",
+    "bn": "বিনিময় হার, ডলারের রেট",
+    "example": "The exchange rate has gone up again, so the money my uncle sends from Dubai is worth a bit more now.",
+    "exampleBn": "ডলারের রেট আবার বেড়েছে, তাই দুবাই থেকে চাচার পাঠানো টাকায় এখন একটু বেশি টাকা পাওয়া যায়।",
+    "emoji": "globe-showing-asia-australia"
+   },
+   {
+    "id": "2026-12-18-13",
+    "group": "everyday",
+    "en": "loan",
+    "bn": "ঋণ, লোন",
+    "example": "My cousin took out a loan to open his own phone repair shop.",
+    "exampleBn": "আমার কাজিন নিজের মোবাইল সারাইয়ের দোকান দিতে লোন নিয়েছে।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-18-14",
+    "group": "everyday",
+    "en": "receipt",
+    "bn": "রসিদ, ক্যাশ মেমো",
+    "example": "Keep the receipt in case the fan stops working before the warranty runs out.",
+    "exampleBn": "রসিদটা রেখে দিও, ওয়ারেন্টি শেষ হওয়ার আগে ফ্যান নষ্ট হলে লাগবে।",
+    "emoji": "receipt"
+   },
+   {
+    "id": "2026-12-18-15",
+    "group": "everyday",
+    "en": "short of cash",
+    "bn": "হাতে টাকা কম থাকা",
+    "example": "I'm a bit short of cash today; can I give you the rest tomorrow?",
+    "exampleBn": "আজ হাতে টাকা একটু কম আছে, বাকিটা কাল দিলে হবে?",
+    "emoji": "coin"
+   },
+   {
+    "id": "2026-12-18-16",
+    "group": "everyday",
+    "en": "keep track of",
+    "bn": "হিসাব রাখা, খেয়াল রাখা",
+    "example": "I use a simple app to keep track of what I spend every month.",
+    "exampleBn": "প্রতি মাসে কত খরচ করি, তার হিসাব রাখতে আমি একটা সহজ অ্যাপ ব্যবহার করি।",
+    "emoji": "ledger"
+   },
+   {
+    "id": "2026-12-18-17",
+    "group": "everyday",
+    "en": "payday",
+    "bn": "বেতনের দিন",
+    "example": "Let's go out for dinner after payday; my wallet is almost empty right now.",
+    "exampleBn": "বেতন পাওয়ার পর চলো বাইরে খেতে যাই, এখন মানিব্যাগ প্রায় খালি।",
+    "emoji": "calendar"
+   },
+   {
+    "id": "2026-12-18-18",
+    "group": "everyday",
+    "en": "notification",
+    "bn": "নোটিফিকেশন, বিজ্ঞপ্তি",
+    "example": "I turned off notifications from shopping apps because they kept distracting me.",
+    "exampleBn": "শপিং অ্যাপের নোটিফিকেশন বন্ধ করে দিয়েছি, কারণ ওগুলো বারবার মনোযোগ নষ্ট করছিল।",
+    "emoji": "bell"
+   },
+   {
+    "id": "2026-12-18-19",
+    "group": "everyday",
+    "en": "mute",
+    "bn": "মিউট করা, শব্দ বন্ধ রাখা",
+    "example": "I muted the family group because people send good-morning pictures there all day.",
+    "exampleBn": "ফ্যামিলি গ্রুপটা মিউট করে রেখেছি, কারণ ওখানে সারাদিন গুড মর্নিংয়ের ছবি আসে।",
+    "emoji": "bell-with-slash"
+   },
+   {
+    "id": "2026-12-18-20",
+    "group": "everyday",
+    "en": "mobile data",
+    "bn": "মোবাইল ডেটা, ইন্টারনেট প্যাক",
+    "example": "My mobile data runs out by the twentieth every month, so I always buy an extra pack.",
+    "exampleBn": "প্রতি মাসের বিশ তারিখের মধ্যেই আমার মোবাইল ডেটা শেষ হয়ে যায়, তাই সবসময় একটা বাড়তি প্যাক কিনি।",
+    "emoji": "mobile-phone"
+   },
+   {
+    "id": "2026-12-18-21",
+    "group": "everyday",
+    "en": "voice message",
+    "bn": "ভয়েস মেসেজ",
+    "example": "Just send me a voice message; it's hard to type while I'm on a rickshaw.",
+    "exampleBn": "আমাকে একটা ভয়েস মেসেজ পাঠিয়ে দাও, রিকশায় বসে টাইপ করা কঠিন।",
+    "emoji": "mobile-phone-with-arrow"
+   },
+   {
+    "id": "2026-12-18-22",
+    "group": "everyday",
+    "en": "unreachable",
+    "bn": "(ফোনে) পাওয়া যাচ্ছে না",
+    "example": "Rafi's phone has been unreachable since morning; I hope he's okay.",
+    "exampleBn": "সকাল থেকে রাফির ফোনে পাওয়া যাচ্ছে না, আশা করি ও ঠিক আছে।",
+    "emoji": "satellite-antenna"
+   },
+   {
+    "id": "2026-12-18-23",
+    "group": "everyday",
+    "en": "go viral",
+    "bn": "ভাইরাল হওয়া",
+    "example": "My cousin's cooking video went viral overnight, and now people recognise her at the bazar.",
+    "exampleBn": "আমার কাজিনের রান্নার ভিডিওটা এক রাতেই ভাইরাল হয়ে গেছে, এখন বাজারে লোকজন ওকে চিনে ফেলে।",
+    "emoji": "rocket"
+   },
+   {
+    "id": "2026-12-18-24",
+    "group": "everyday",
+    "en": "scroll through",
+    "bn": "স্ক্রল করে দেখা",
+    "example": "I wasted an hour scrolling through Facebook last night instead of sleeping.",
+    "exampleBn": "কাল রাতে না ঘুমিয়ে এক ঘণ্টা ফেসবুক স্ক্রল করে সময় নষ্ট করেছি।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-18-25",
+    "group": "everyday",
+    "en": "put on speaker",
+    "bn": "(ফোন) স্পিকারে দেওয়া",
+    "example": "Hold on, let me put you on speaker so Ammu can hear you too.",
+    "exampleBn": "একটু দাঁড়াও, তোমাকে স্পিকারে দিচ্ছি, যাতে আম্মুও শুনতে পান।",
+    "emoji": "loudspeaker"
+   },
+   {
+    "id": "2026-12-18-26",
+    "group": "speaking",
+    "en": "I'm all ears",
+    "bn": "মন দিয়ে শুনছি, বলো",
+    "example": "You said you had some big news? Go on, I'm all ears.",
+    "exampleBn": "বললে নাকি বড় খবর আছে? বলো, মন দিয়ে শুনছি।",
+    "emoji": "headphone"
+   },
+   {
+    "id": "2026-12-18-27",
+    "group": "speaking",
+    "en": "Let me get this straight",
+    "bn": "ব্যাপারটা ঠিকমতো বুঝে নিই",
+    "example": "Let me get this straight: you paid the full price, and they still haven't delivered it?",
+    "exampleBn": "ব্যাপারটা ঠিকমতো বুঝে নিই: তুমি পুরো দাম দিয়েছ, আর ওরা এখনও ডেলিভারি দেয়নি?",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2026-12-18-28",
+    "group": "speaking",
+    "en": "What are you up to?",
+    "bn": "কী করছ? কী চলছে?",
+    "example": "Hey, what are you up to this evening? Want to grab a cup of tea?",
+    "exampleBn": "এই, আজ সন্ধ্যায় কী করছ? চা খেতে যাবে?",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2026-12-18-29",
+    "group": "speaking",
+    "en": "That's not what I meant",
+    "bn": "আমি আসলে সেটা বোঝাতে চাইনি",
+    "example": "Sorry, that's not what I meant; I only said the curry was a bit too spicy for me.",
+    "exampleBn": "দুঃখিত, আমি আসলে সেটা বোঝাতে চাইনি; শুধু বলেছি তরকারিটা আমার জন্য একটু বেশি ঝাল।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2026-12-18-30",
+    "group": "speaking",
+    "en": "I didn't mean to",
+    "bn": "ইচ্ছে করে করিনি",
+    "example": "I'm really sorry I woke you up; I didn't mean to.",
+    "exampleBn": "তোমার ঘুম ভাঙিয়ে দেওয়ার জন্য সত্যিই দুঃখিত, ইচ্ছে করে করিনি।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2026-12-18-31",
+    "group": "speaking",
+    "en": "Take your time",
+    "bn": "তাড়াহুড়ো নেই, সময় নিয়ে করো",
+    "example": "Take your time with the form; the counter doesn't close until five.",
+    "exampleBn": "ফর্মটা ধীরেসুস্থে পূরণ করো, কাউন্টার পাঁচটার আগে বন্ধ হবে না।",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-18-32",
+    "group": "speaking",
+    "en": "It's on me",
+    "bn": "বিলটা আমি দিচ্ছি, আজ আমি খাওয়াচ্ছি",
+    "example": "Put your wallet away; dinner's on me tonight.",
+    "exampleBn": "মানিব্যাগ রেখে দাও, আজ রাতের খাবারের বিল আমি দিচ্ছি।",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-18-33",
+    "group": "speaking",
+    "en": "I'm just saying",
+    "bn": "আমি শুধু বলছি আরকি",
+    "example": "I'm not angry; I'm just saying you could have called.",
+    "exampleBn": "আমি রাগ করিনি, শুধু বলছি একটা ফোন তো দিতে পারতে।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-18-34",
+    "group": "speaking",
+    "en": "for one thing",
+    "bn": "প্রথমত, একটা কারণ হলো",
+    "example": "I don't want to move to Uttara; for one thing, the commute to my office would be terrible.",
+    "exampleBn": "আমি উত্তরায় যেতে চাই না; প্রথমত, ওখান থেকে অফিসে যাওয়া-আসা ভয়ংকর হবে।",
+    "emoji": "pushpin"
+   },
+   {
+    "id": "2026-12-18-35",
+    "group": "speaking",
+    "en": "I'm in two minds about it",
+    "bn": "দোটানায় আছি",
+    "example": "We found a nice flat in Mirpur, but I'm in two minds about it because there's no gas line.",
+    "exampleBn": "মিরপুরে একটা সুন্দর ফ্ল্যাট পেয়েছি, কিন্তু ওখানে গ্যাসের লাইন নেই বলে দোটানায় আছি।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-18-36",
+    "group": "verbs",
+    "en": "eat",
+    "bn": "খাওয়া",
+    "example": "I haven't eaten anything since breakfast, so I'm feeling a bit weak.",
+    "exampleBn": "নাস্তার পর থেকে কিছু খাইনি, তাই একটু দুর্বল লাগছে।",
+    "emoji": "cooked-rice",
+    "forms": "eat – ate – eaten"
+   },
+   {
+    "id": "2026-12-18-37",
+    "group": "verbs",
+    "en": "make",
+    "bn": "বানানো, তৈরি করা",
+    "example": "Nanu made pitha for everyone on the first cold morning of winter.",
+    "exampleBn": "শীতের প্রথম ঠান্ডা সকালে নানু সবার জন্য পিঠা বানিয়েছিলেন।",
+    "emoji": "sparkles",
+    "forms": "make – made – made"
+   },
+   {
+    "id": "2026-12-18-38",
+    "group": "verbs",
+    "en": "say",
+    "bn": "বলা",
+    "example": "The pharmacist said I should take this syrup twice a day after meals.",
+    "exampleBn": "ফার্মেসির লোকটা বললেন, এই সিরাপটা দিনে দুবার খাওয়ার পরে খেতে হবে।",
+    "emoji": "speech-balloon",
+    "forms": "say – said – said"
+   },
+   {
+    "id": "2026-12-18-39",
+    "group": "verbs",
+    "en": "do",
+    "bn": "করা",
+    "example": "Have you done the grocery shopping yet, or should I go on my way back from work?",
+    "exampleBn": "বাজার করা হয়ে গেছে, নাকি আমি অফিস থেকে ফেরার পথে যাব?",
+    "emoji": "shopping-bags",
+    "forms": "do – did – done"
+   },
+   {
+    "id": "2026-12-18-40",
+    "group": "verbs",
+    "en": "overpay",
+    "bn": "বেশি টাকা দিয়ে ফেলা",
+    "example": "I think I overpaid the CNG driver; the app showed a much lower fare.",
+    "exampleBn": "মনে হয় সিএনজিওয়ালাকে বেশি ভাড়া দিয়ে ফেলেছি; অ্যাপে তো অনেক কম ভাড়া দেখাচ্ছিল।",
+    "emoji": "money-bag",
+    "forms": "overpay – overpaid – overpaid"
+   },
+   {
+    "id": "2026-12-18-41",
+    "group": "verbs",
+    "en": "overeat",
+    "bn": "বেশি খেয়ে ফেলা",
+    "example": "I overate at the wedding last night and couldn't sleep properly.",
+    "exampleBn": "কাল রাতে বিয়েবাড়িতে বেশি খেয়ে ফেলেছি, ঠিকমতো ঘুমাতেই পারিনি।",
+    "emoji": "curry-rice",
+    "forms": "overeat – overate – overeaten"
+   },
+   {
+    "id": "2026-12-18-42",
+    "group": "verbs",
+    "en": "shoot",
+    "bn": "(ছবি বা ভিডিও) তোলা; গুলি করা",
+    "example": "We shot a short video of the kids flying kites on the roof to send to our cousins in London.",
+    "exampleBn": "লন্ডনে থাকা কাজিনদের পাঠাতে ছাদে বাচ্চাদের ঘুড়ি ওড়ানোর একটা ছোট ভিডিও করেছি।",
+    "emoji": "camera-with-flash",
+    "forms": "shoot – shot – shot"
+   },
+   {
+    "id": "2026-12-18-43",
+    "group": "verbs",
+    "en": "swing",
+    "bn": "দোলা, ঝটকা দিয়ে ঘুরে যাওয়া",
+    "example": "The door swung open in the wind and knocked my phone off the table.",
+    "exampleBn": "বাতাসে দরজাটা ঝটকা দিয়ে খুলে গেল, আর টেবিল থেকে আমার ফোনটা পড়ে গেল।",
+    "emoji": "leaf-fluttering-in-wind",
+    "forms": "swing – swung – swung"
+   },
+   {
+    "id": "2026-12-18-44",
+    "group": "verbs",
+    "en": "forbid",
+    "bn": "নিষেধ করা",
+    "example": "The doctor has forbidden my uncle from eating sweets, but he still sneaks a roshogolla now and then.",
+    "exampleBn": "ডাক্তার মামাকে মিষ্টি খেতে নিষেধ করেছেন, তবু উনি মাঝে মাঝে লুকিয়ে একটা রসগোল্লা খেয়ে ফেলেন।",
+    "emoji": "cross-mark",
+    "forms": "forbid – forbade – forbidden"
+   },
+   {
+    "id": "2026-12-18-45",
+    "group": "verbs",
+    "en": "spin",
+    "bn": "ঘোরা, ঘোরানো",
+    "example": "The washing machine spun so hard that it moved halfway across the bathroom.",
+    "exampleBn": "ওয়াশিং মেশিনটা এত জোরে ঘুরেছে যে বাথরুমের অর্ধেকটা সরে গেছে।",
+    "emoji": "dizzy",
+    "forms": "spin – spun – spun"
+   },
+   {
+    "id": "2026-12-18-46",
+    "group": "work",
+    "en": "reach out",
+    "bn": "যোগাযোগ করা",
+    "example": "The client reached out last night asking if we could add a Bangla version of the app.",
+    "exampleBn": "ক্লায়েন্ট কাল রাতে যোগাযোগ করে জানতে চেয়েছে, অ্যাপের একটা বাংলা ভার্সন যোগ করা যাবে কিনা।",
+    "emoji": "envelope"
+   },
+   {
+    "id": "2026-12-18-47",
+    "group": "work",
+    "en": "take it offline",
+    "bn": "মিটিংয়ের বাইরে আলাদা করে আলোচনা করা",
+    "example": "This is getting too detailed for the standup, so let's take it offline after the call.",
+    "exampleBn": "স্ট্যান্ডআপের জন্য এটা বেশি খুঁটিনাটি হয়ে যাচ্ছে, তাই কলের পরে আলাদা করে আলোচনা করি।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-18-48",
+    "group": "work",
+    "en": "next steps",
+    "bn": "পরবর্তী পদক্ষেপ, এরপর কী কী করতে হবে",
+    "example": "Before we end the call, let's agree on the next steps and who owns each one.",
+    "exampleBn": "কল শেষ করার আগে চলো ঠিক করে নিই, এরপর কী কী করতে হবে আর কোনটা কার দায়িত্ব।",
+    "emoji": "clipboard"
+   },
+   {
+    "id": "2026-12-18-49",
+    "group": "work",
+    "en": "drop the ball",
+    "bn": "দায়িত্বে গাফিলতি করা, কাজটা ভুলে যাওয়া",
+    "example": "Sorry, I dropped the ball on the release notes; I'll have them ready in an hour.",
+    "exampleBn": "দুঃখিত, রিলিজ নোটের কাজটা আমি ভুলে গিয়েছিলাম; এক ঘণ্টার মধ্যে তৈরি করে দিচ্ছি।",
+    "emoji": "basketball"
+   },
+   {
+    "id": "2026-12-18-50",
+    "group": "work",
+    "en": "resolve",
+    "bn": "(কমেন্ট বা সমস্যা) মিটিয়ে ফেলা, রিজলভ করা",
+    "example": "I've resolved all your review comments, so could you take another look at the PR?",
+    "exampleBn": "রিভিউয়ের সব কমেন্ট রিজলভ করে দিয়েছি, PR-টা আরেকবার দেখবে?",
+    "emoji": "check-mark-button"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-18-s01",
+    "en": "How long have you had this cough, and does it get worse at night?",
+    "bn": "এই কাশিটা কতদিন ধরে আছে, আর রাতে কি বাড়ে?",
+    "note": "How long have you had …? (present perfect for a problem that started in the past and still continues)",
+    "emoji": "hospital"
+   },
+   {
+    "id": "2026-12-18-s02",
+    "en": "You ought to see a doctor if the pain doesn't go away in a couple of days.",
+    "bn": "দুই-এক দিনের মধ্যে ব্যথা না কমলে তোমার একবার ডাক্তার দেখানো উচিত।",
+    "note": "Advice: ought to + verb (= should)",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-18-s03",
+    "en": "I must have left my wallet at the pharmacy; I still had it when I paid for the medicine.",
+    "bn": "মানিব্যাগটা নিশ্চয়ই ফার্মেসিতে ফেলে এসেছি; ওষুধের দাম দেওয়ার সময়ও তো ওটা আমার কাছে ছিল।",
+    "note": "Past deduction: must have + past participle (you're almost sure it happened)",
+    "emoji": "magnifying-glass-tilted-left"
+   },
+   {
+    "id": "2026-12-18-s04",
+    "en": "You look as if you haven't slept all night. Is everything okay?",
+    "bn": "তোমাকে দেখে মনে হচ্ছে সারা রাত ঘুমাওনি। সব ঠিক আছে তো?",
+    "note": "look as if + clause (what seems true from how someone looks)",
+    "emoji": "zzz"
+   },
+   {
+    "id": "2026-12-18-s05",
+    "en": "I'm thinking of opening a savings account at another bank because the charges here are too high.",
+    "bn": "এখানে চার্জ অনেক বেশি, তাই অন্য একটা ব্যাংকে সেভিংস অ্যাকাউন্ট খোলার কথা ভাবছি।",
+    "note": "A plan you're considering: I'm thinking of + verb-ing",
+    "emoji": "bank"
+   },
+   {
+    "id": "2026-12-18-s06",
+    "en": "I spent almost two hours standing in the queue at the bank just to update my mobile number.",
+    "bn": "শুধু মোবাইল নম্বরটা আপডেট করতে ব্যাংকে প্রায় দুই ঘণ্টা লাইনে দাঁড়িয়ে ছিলাম।",
+    "note": "spend + time + verb-ing (how you used your time)",
+    "emoji": "hourglass-done"
+   },
+   {
+    "id": "2026-12-18-s07",
+    "en": "I forgot to turn off my alarm, so it went off at six on a Friday morning.",
+    "bn": "অ্যালার্মটা বন্ধ করতে ভুলে গিয়েছিলাম, তাই শুক্রবারেও সকাল ছয়টায় বেজে উঠল।",
+    "note": "forget to + verb (you didn't do something you needed to do)",
+    "emoji": "alarm-clock"
+   },
+   {
+    "id": "2026-12-18-s08",
+    "en": "Can you show me how to turn off these notifications? They pop up every few minutes.",
+    "bn": "এই নোটিফিকেশনগুলো কীভাবে বন্ধ করতে হয়, আমাকে একটু দেখিয়ে দেবে? কয়েক মিনিট পরপরই চলে আসছে।",
+    "note": "Question word + to-infinitive: how to + verb",
+    "emoji": "bell-with-slash"
+   },
+   {
+    "id": "2026-12-18-s09",
+    "en": "Have you been able to reproduce the bug on your machine, or does it only happen on mine?",
+    "bn": "বাগটা কি তোমার মেশিনে রিপ্রোডিউস করতে পেরেছ, নাকি শুধু আমার মেশিনেই হচ্ছে?",
+    "note": "Have you been able to + verb? (asking if someone has managed to do something)",
+    "emoji": "laptop"
+   },
+   {
+    "id": "2026-12-18-s10",
+    "en": "The new payment option will be released to all users next Monday.",
+    "bn": "নতুন পেমেন্ট অপশনটা আগামী সোমবার সব ব্যবহারকারীর জন্য রিলিজ করা হবে।",
+    "note": "Future passive: will be + past participle",
+    "emoji": "spiral-calendar"
+   }
+  ]
  }
 ]
