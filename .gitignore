@@ -2,7 +2,6 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
-.env*
 !.env.example
 .DS_Store
 coverage/
@@ -12,3 +11,4 @@ apps/web/dist-spa/
 
 # Route table written by the static build (spa/gen-routes.mjs)
 apps/web/spa/.generated/
+config.bat
