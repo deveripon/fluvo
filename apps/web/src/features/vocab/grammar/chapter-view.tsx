@@ -1,31 +1,33 @@
 "use client";
 
 /*
- * What and why: one grammar chapter, one rule per screen with Mitu's story, then practice, then a
- * tick on Learn. Ripon (3 Dec 2026) asked for every grammar topic as its own detailed, story-led,
- * interactive chapter that never overwhelms, so the chapter shows one step at a time.
+ * What and why: one grammar chapter as a single continuous scroll. Ripon (24 Dec 2026) asked for
+ * the step-by-step screens to become one flowing lesson with every rule, full explanations and
+ * the exact place each word goes, and for it to be fun and easy to remember. So the page is the
+ * story, a list of what it teaches, each rule in turn (story line, explanation, finer points,
+ * blocks, examples, a memory trick and a quick game), a recap card, and then practice that keeps
+ * coming as you scroll. Solving as many as the chapter's own questions ticks it on Learn.
  */
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import { ArrowDown, ChevronRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, ChevronRight } from "lucide-react";
 import { LiveEmoji } from "@/components/media/live-emoji";
 import { ForwardLink } from "@/components/shared/nav-link";
 import { PageHeader } from "@/components/shared/page-header";
-import { Button } from "@/components/ui/button";
 import { useFormat } from "@/components/providers/prefs-provider";
 import { ListenButton } from "@/features/vocab/learn/listen-button";
 import { useBi, useCopy } from "@/i18n/use-copy";
 import { fill } from "@/i18n/copy";
-import { markChapterDone } from "@/lib/chapters-done";
+import { markChapterDone, useChaptersDone } from "@/lib/chapters-done";
 import { sentenceOf } from "@/lib/grammar";
-import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 import { BlockSentence, ChoiceQuestion, Formula, SentenceBuilder } from "./blocks";
-import { LEARN_PATH, chapterById, type Chapter, type ChapterStep, type StepExample } from "./chapters";
+import { LEARN_PATH, chapterById, type Chapter, type ChapterStep, type PracticeItem, type StepExample } from "./chapters";
 import { grammarCopy } from "./copy";
+import { SortGame, TrickCard } from "./games";
 
-/** The line of the story that opens a step, as a small story card. */
+/** The line of the story that opens a rule, as a small story card. */
 function Scene({ scene }: { scene: NonNullable<ChapterStep["scene"]> }) {
   const c = useCopy(grammarCopy);
   return (
@@ -65,23 +67,40 @@ function Example({ ex }: { ex: StepExample }) {
   );
 }
 
-/** One rule: the story line, the rule in a sentence, its blocks, examples to hear, and a table. */
-function StepCard({ step }: { step: ChapterStep }) {
+/** One rule: story line, explanation, finer points, blocks, examples, table, trick and game. */
+function Rule({ step, n, total }: { step: ChapterStep; n: number; total: number }) {
+  const c = useCopy(grammarCopy);
   const bi = useBi();
+  const fmt = useFormat();
   const inline = step.rule && step.examples?.length === 1 && !step.examples[0].label;
   const listed = step.examples && !inline ? step.examples : [];
   return (
-    <>
+    <section id={`rule-${n}`} className="scroll-mt-20 border-t pt-6 pb-2" aria-labelledby={`rule-${n}-title`}>
+      <p className="num mb-3 inline-flex items-center rounded-full bg-muted px-2.5 py-1 text-[12px] font-semibold text-muted-foreground">
+        {fill(c.ruleN, { n: fmt.num(n) })} / {fmt.num(total)}
+      </p>
       {step.scene && <Scene scene={step.scene} />}
       <div className="flex items-start gap-4">
-        <LiveEmoji name={step.emoji} size={56} priority />
+        <LiveEmoji name={step.emoji} size={52} />
         <div className="min-w-0">
-          <h2 className="text-[1.2rem] leading-snug font-semibold">{bi(step.title)}</h2>
+          <h2 id={`rule-${n}-title`} className="text-[1.2rem] leading-snug font-semibold">
+            {bi(step.title)}
+          </h2>
           <p className="mt-1.5 text-[16px] leading-relaxed whitespace-pre-line text-muted-foreground">{bi(step.text)}</p>
         </div>
       </div>
+      {step.points && (
+        <ol className="mt-4 space-y-2">
+          {step.points.map((p, i) => (
+            <li key={i} className="flex items-start gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-border">
+              <span className="num grid size-6 shrink-0 place-items-center rounded-full bg-primary text-[12px] font-semibold text-primary-foreground">{fmt.num(i + 1)}</span>
+              <span className="min-w-0 flex-1 text-[15.5px] leading-relaxed">{bi(p)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
       {step.rule && (
-        <div className="mt-5 rounded-2xl bg-card p-4 ring-1 ring-border">
+        <div className="mt-4 rounded-2xl bg-card p-4 ring-1 ring-border">
           <Formula blocks={step.rule} />
           {inline && step.examples && (
             <>
@@ -105,10 +124,10 @@ function StepCard({ step }: { step: ChapterStep }) {
           <dl className="[&>div+div]:border-t">
             {step.table.map(([a, b]) => (
               <div key={a} className="flex items-center justify-between gap-4 px-4 py-2.5">
-                <dt className="font-paper text-[16px] font-medium" lang="en">
+                <dt className="min-w-0 font-paper text-[16px] font-medium break-words" lang="en">
                   {a}
                 </dt>
-                <dd className="text-right text-[15px] text-muted-foreground" lang={/^[\x00-\x7F]+$/.test(b) ? "en" : "bn"}>
+                <dd className="min-w-0 text-right text-[15px] break-words text-muted-foreground" lang={/^[\x00-\x7F]+$/.test(b) ? "en" : "bn"}>
                   {b}
                 </dd>
               </div>
@@ -117,117 +136,235 @@ function StepCard({ step }: { step: ChapterStep }) {
           {step.tableNote && <p className="border-t bg-muted/50 px-4 py-2.5 text-[14px] text-muted-foreground">{bi(step.tableNote)}</p>}
         </div>
       )}
-    </>
+      {step.trick && <TrickCard trick={step.trick} />}
+      {step.game && <SortGame game={step.game} />}
+    </section>
   );
 }
 
-/** The closing step: the practice items in turn, then the tick and the way on. */
+/** Every rule on one card, each line a jump back to it, for a last look before practice. */
+function Recap({ chapter }: { chapter: Chapter }) {
+  const c = useCopy(grammarCopy);
+  const bi = useBi();
+  const fmt = useFormat();
+  return (
+    <section className="border-t pt-6" aria-labelledby="recap-title">
+      <div className="flex items-start gap-4">
+        <LiveEmoji name="brain" size={52} />
+        <div className="min-w-0">
+          <h2 id="recap-title" className="text-[1.2rem] leading-snug font-semibold">
+            {c.recapTitle}
+          </h2>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{c.recapSub}</p>
+        </div>
+      </div>
+      <ol className="mt-4 overflow-hidden rounded-2xl bg-card ring-1 ring-border [&>li+li]:border-t">
+        {chapter.steps.map((s, i) => (
+          <li key={i}>
+            <a href={`#rule-${i + 1}`} className="flex items-start gap-3 px-4 py-3 hover:bg-muted/40">
+              <span className="num grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[12px] font-semibold">{fmt.num(i + 1)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] leading-snug font-semibold">{bi(s.title)}</span>
+                {(s.trick ?? s.points?.[0]) && <span className="mt-0.5 block text-[14px] leading-relaxed text-muted-foreground">{bi((s.trick ?? s.points?.[0])!)}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/**
+ * The practice pool: the chapter's own questions, plus a build-the-sentence round for every
+ * full English example in its rules, so there is always more to practise without inventing
+ * wrong options that might in fact be right.
+ */
+function poolOf(chapter: Chapter): PracticeItem[] {
+  const own = chapter.practice;
+  const seen = new Set(own.filter((p) => p.kind === "build").map((p) => sentenceOf(p.blocks, p.form)));
+  const built: PracticeItem[] = [];
+  for (const s of chapter.steps) {
+    for (const ex of s.examples ?? []) {
+      if (ex.form === "none" || (ex.lang ?? "en") !== "en" || !ex.bn || ex.blocks.length < 3 || ex.blocks.some((b) => !b[3])) continue;
+      const text = sentenceOf(ex.blocks, ex.form);
+      if (seen.has(text)) continue;
+      seen.add(text);
+      built.push({ kind: "build", blocks: ex.blocks, form: ex.form, bn: ex.bn });
+    }
+  }
+  // The first round mixes the two kinds; every later round is the whole pool in a new order.
+  const mixed: PracticeItem[] = [];
+  for (let i = 0; i < Math.max(own.length, built.length); i++) {
+    if (own[i]) mixed.push(own[i]);
+    if (built[i]) mixed.push(built[i]);
+  }
+  return mixed;
+}
+
+/** The item at a position in the endless feed: round 0 as mixed, later rounds reshuffled. */
+function itemAt(pool: PracticeItem[], i: number): PracticeItem {
+  const round = Math.floor(i / pool.length);
+  const k = i % pool.length;
+  if (round === 0) return pool[k];
+  const idx = pool.map((_, j) => j);
+  let s = round * 7919 + pool.length;
+  for (let a = idx.length - 1; a > 0; a--) {
+    s = (s * 16807) % 2147483647;
+    const b = s % (a + 1);
+    [idx[a], idx[b]] = [idx[b], idx[a]];
+  }
+  return pool[idx[k]];
+}
+
+const BATCH = 4;
+const CAP = 120;
+
+/** Practice that keeps coming: a few questions, and more each time the end comes into view. */
 function Practice({ chapter }: { chapter: Chapter }) {
   const c = useCopy(grammarCopy);
   const bi = useBi();
   const fmt = useFormat();
-  const [at, setAt] = useState(0);
-  const [solved, setSolved] = useState(0);
-  const items = chapter.practice;
-  const all = solved >= items.length;
-  const item = items[Math.min(at, items.length - 1)];
+  const reduce = useReducedMotion();
+  const pool = useMemo(() => poolOf(chapter), [chapter]);
+  const finished = useChaptersDone().includes(chapter.id);
+  const [count, setCount] = useState(BATCH);
+  const [solved, setSolved] = useState<Set<number>>(() => new Set());
+  const end = useRef<HTMLDivElement>(null);
+  const need = chapter.practice.length;
   const here = LEARN_PATH.findIndex((p) => p.chapterId === chapter.id);
   const next = LEARN_PATH[here + 1];
-  const solve = () => {
-    const n = Math.max(solved, at + 1);
-    setSolved(n);
-    if (n >= items.length) markChapterDone(chapter.id);
-  };
+
+  useEffect(() => {
+    const el = end.current;
+    if (!el || count >= CAP) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) setCount((n) => Math.min(CAP, n + BATCH));
+    }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [count]);
+
+  const solve = (i: number) => setSolved((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+
+  useEffect(() => {
+    if (solved.size >= need) markChapterDone(chapter.id);
+  }, [solved, need, chapter.id]);
+
+  const done = finished || solved.size >= need;
+
   return (
-    <>
+    <section className="border-t pt-6" aria-labelledby="practice-title">
       <div className="flex items-start gap-4">
-        <LiveEmoji name={all ? "trophy" : "flexed-biceps"} size={56} react={solved} reaction="pop" priority />
-        <div className="min-w-0">
-          <h2 className="text-[1.2rem] leading-snug font-semibold">{all ? bi(chapter.done) : c.practiceStep}</h2>
-          {!all && <p className="mt-1.5 text-[16px] text-muted-foreground">{fill(c.practiceCount, { n: fmt.num(items.length) })}</p>}
+        <LiveEmoji name={done ? "trophy" : "flexed-biceps"} size={52} react={solved.size} reaction="pop" />
+        <div className="min-w-0 flex-1">
+          <h2 id="practice-title" className="text-[1.2rem] leading-snug font-semibold">
+            {c.feedTitle}
+          </h2>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{fill(c.feedSub, { n: fmt.num(need) })}</p>
         </div>
       </div>
-      {all ? (
-        next && (
-          <ForwardLink href={next.href} className={cn("pressable mt-5 flex items-center gap-3 rounded-2xl p-4", next.look)}>
-            <LiveEmoji name={next.emoji} size={44} />
-            <span className="min-w-0 flex-1 text-[1.02rem] font-semibold">{fill(c.nextChapter, { t: bi(next.title) })}</span>
-            <ChevronRight className="size-5 shrink-0" aria-hidden />
-          </ForwardLink>
-        )
-      ) : (
-        <div className="mt-5">
-          <p className="num mb-2 text-[13px] font-semibold text-muted-foreground">
-            {fmt.num(at + 1)}/{fmt.num(items.length)}
-          </p>
-          {item.kind === "build" ? (
-            <>
-              <p className="mb-2 text-[16px]" lang="bn">
-                {item.bn}
-              </p>
-              <SentenceBuilder key={at} blocks={item.blocks} form={item.form} onDone={solve} />
-            </>
-          ) : (
-            <ChoiceQuestion key={at} before={item.before} after={item.after} options={item.options} answer={item.answer} bn={item.bn} why={bi(item.why)} onDone={solve} />
-          )}
-          {solved > at && at < items.length - 1 && (
-            <Button size="xl" className="mt-3 w-full" onClick={() => setAt(at + 1)}>
-              {c.nextStep}
-            </Button>
-          )}
+
+      <div className="sticky top-16 z-10 -mx-1 mt-4 rounded-2xl bg-background/85 px-1 py-2 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+            <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${Math.min(1, (done ? need : solved.size) / need) * 100}%` }} />
+          </div>
+          <span className="num shrink-0 text-[13px] font-semibold text-muted-foreground" aria-live="polite">
+            {solved.size > need ? fill(c.feedSolvedMore, { n: fmt.num(solved.size) }) : fill(c.feedSolved, { n: fmt.num(done ? Math.max(solved.size, need) : solved.size), t: fmt.num(need) })}
+          </span>
         </div>
+      </div>
+
+      {done && (
+        <motion.div initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-2xl bg-brand-soft p-4 text-brand-ink">
+          <p className="text-[16px] font-semibold">{bi(chapter.done)}</p>
+          {next && (
+            <ForwardLink href={next.href} className={cn("pressable mt-3 flex items-center gap-3 rounded-2xl p-3", next.look)}>
+              <LiveEmoji name={next.emoji} size={40} />
+              <span className="min-w-0 flex-1 text-[1rem] font-semibold">{fill(c.nextChapter, { t: bi(next.title) })}</span>
+              <ChevronRight className="size-5 shrink-0" aria-hidden />
+            </ForwardLink>
+          )}
+        </motion.div>
       )}
-    </>
+
+      <ol className="mt-3 space-y-4">
+        {Array.from({ length: Math.min(count, CAP) }, (_, i) => {
+          const item = itemAt(pool, i);
+          return (
+            <li key={i}>
+              <p className="num mb-2 text-[13px] font-semibold text-muted-foreground">
+                {fmt.num(i + 1)} · {item.kind === "build" ? c.feedBuild : c.chooseTap}
+              </p>
+              {item.kind === "build" ? (
+                <>
+                  <p className="mb-2 text-[16px]" lang="bn">
+                    {item.bn}
+                  </p>
+                  <SentenceBuilder blocks={item.blocks} form={item.form} onDone={() => solve(i)} />
+                </>
+              ) : (
+                <ChoiceQuestion before={item.before} after={item.after} options={item.options} answer={item.answer} bn={item.bn} why={bi(item.why)} onDone={() => solve(i)} />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <div ref={end} className="py-6 text-center text-[13px] text-muted-foreground">
+        {count < CAP ? (
+          c.feedMore
+        ) : (
+          <a href="#top" className="inline-flex items-center gap-1.5 font-semibold text-primary-ink">
+            <ArrowUp className="size-4" aria-hidden />
+            {c.backToTop}
+          </a>
+        )}
+      </div>
+    </section>
   );
 }
 
-/** A chapter: its story, progress, the step in view, and Back and Next under the thumb. */
+/** A chapter: the story, what it teaches, every rule in turn, the recap and endless practice. */
 export function ChapterView({ id }: { id: string }) {
   const c = useCopy(grammarCopy);
   const bi = useBi();
   const fmt = useFormat();
-  const reduce = useReducedMotion();
-  const [step, setStep] = useState(0);
   const chapter = chapterById(id);
   if (!chapter) return null;
-  const total = chapter.steps.length + 1;
-  const last = step === total - 1;
-  const go = (to: number) => {
-    haptic("tap");
-    setStep(to);
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  };
+  const games = chapter.steps.filter((s) => s.game).length;
   return (
     <>
-      <PageHeader back="/learn" backLabel={c.learn} title={bi(chapter.title)} subtitle={bi(chapter.sub)} />
-      <div className="mb-5">
-        <p className="num mb-2 text-[13px] font-semibold text-muted-foreground">{fill(c.stepOf, { n: fmt.num(step + 1), t: fmt.num(total) })}</p>
-        <div className="flex gap-1" aria-hidden>
-          {Array.from({ length: total }, (_, i) => (
-            <span key={i} className={cn("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-primary" : "bg-muted")} />
-          ))}
+      <span id="top" />
+      <PageHeader back="/learn/grammar" backLabel={c.grammarTab} title={bi(chapter.title)} subtitle={bi(chapter.sub)} />
+
+      <div className={cn("flex items-start gap-4 rounded-3xl p-4", chapter.look)}>
+        <LiveEmoji name={chapter.emoji} size={56} priority />
+        <div className="min-w-0 flex-1">
+          <p className="text-[15.5px] leading-relaxed">{bi(chapter.story)}</p>
+          <p className="num mt-2 text-[13px] font-semibold opacity-80">{fill(c.rulesCount, { n: fmt.num(chapter.steps.length), g: fmt.num(games) })}</p>
         </div>
       </div>
-      {step === 0 && <p className="mb-4 text-[15.5px] leading-relaxed">{bi(chapter.story)}</p>}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.section key={step} initial={reduce ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? undefined : { opacity: 0, x: -24 }} transition={{ duration: 0.22 }}>
-          {last ? <Practice chapter={chapter} /> : <StepCard step={chapter.steps[step]} />}
-        </motion.section>
-      </AnimatePresence>
-      <div className="mt-6 grid grid-cols-2 gap-2.5 pb-8">
-        {step > 0 ? (
-          <Button size="xl" variant="outline" onClick={() => go(step - 1)}>
-            {c.prevStep}
-          </Button>
-        ) : (
-          <span />
-        )}
-        {!last && (
-          <Button size="xl" onClick={() => go(step + 1)}>
-            {c.nextStep}
-          </Button>
-        )}
-      </div>
+
+      <nav aria-label={c.inThisChapter} className="mt-5 mb-6">
+        <p className="mb-2.5 text-[13px] font-semibold text-muted-foreground">{c.inThisChapter}</p>
+        <ol className="flex flex-wrap gap-2">
+          {chapter.steps.map((s, i) => (
+            <li key={i} className="max-w-full">
+              <a href={`#rule-${i + 1}`} className="pressable flex max-w-full items-center gap-1.5 rounded-full bg-card py-1.5 pr-3 pl-1.5 text-[13.5px] font-medium ring-1 ring-border hover:ring-foreground/20">
+                <span className="num grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[11.5px] font-semibold">{fmt.num(i + 1)}</span>
+                <span className="truncate">{bi(s.title)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {chapter.steps.map((s, i) => (
+        <Rule key={i} step={s} n={i + 1} total={chapter.steps.length} />
+      ))}
+      <Recap chapter={chapter} />
+      <Practice chapter={chapter} />
     </>
   );
 }

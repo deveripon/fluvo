@@ -16,7 +16,7 @@ import { voice } from "./voice";
 import type { Bilingual } from "@plusmcq/contracts";
 import type { Chapter } from "./types";
 
-export type { Chapter, ChapterStep, ChooseItem, BuildItem, PracticeItem, StepExample } from "./types";
+export type { Chapter, ChapterStep, ChooseItem, BuildItem, PracticeItem, SortGame, StepExample } from "./types";
 
 /** The grammar chapters, in teaching order. */
 export const CHAPTERS: Chapter[] = [structure, partsOfSpeech, articles, modals, prepositions, sentenceKinds, voice, narration, comparison, conditionals];

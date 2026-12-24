@@ -23,6 +23,7 @@ export const narration: Chapter = {
       emoji: "thought-balloon",
       scene: { en: "The boss said, \"I am happy.\" Later Mitu tells Rina: \"The boss said that he was happy.\"", bn: "বস বললেন, \"আমি খুশি।\" পরে মিতু রিনাকে বলে: \"বস বললেন যে তিনি খুশি।\"" },
       title: { bn: "Direct আর Indirect কী?", en: "What are direct and indirect speech?" },
+      trick: { bn: "Direct = হুবহু কথা, উদ্ধৃতি চিহ্নসহ। Indirect = নিজের ভাষায় খবর দেওয়া, চিহ্ন ছাড়া।", en: "Direct is the exact words in quotation marks; indirect is passing the news on in your own words." },
       text: { bn: "Direct speech-এ কারো কথা হুবহু উদ্ধৃতিচিহ্নের (\"…\") মধ্যে থাকে। Indirect speech-এ আমরা সেই কথা নিজের ভাষায় বলি, উদ্ধৃতিচিহ্ন ছাড়া, সাধারণত that দিয়ে।", en: "Direct speech gives someone's exact words inside quotation marks. Indirect speech reports them in your own words, without quotation marks, usually with that." },
       examples: [
         { label: { bn: "Direct: হুবহু কথা", en: "Direct: the exact words" }, blocks: [S("The boss"), SAID("said,"), QUOTE("\"I am happy.\"")], form: "none", bn: "বস বললেন, \"আমি খুশি।\"" },
@@ -33,6 +34,7 @@ export const narration: Chapter = {
       emoji: "hourglass-done",
       scene: { en: "The boss said, \"We will launch on Monday.\" → He said that they would launch on Monday.", bn: "বস বললেন, \"আমরা সোমবার লঞ্চ করব।\" → তিনি বললেন যে তারা সোমবার লঞ্চ করবে।" },
       title: { bn: "নিয়ম ১: tense এক ধাপ পেছায়", en: "Rule 1: the tense steps back" },
+      trick: { bn: "সিঁড়ি দিয়ে এক ধাপ নিচে নামো: is → was, do → did, will → would, can → could।", en: "Step one stair down: is to was, do to did, will to would, can to could." },
       text: { bn: "Reporting verb (said) অতীতে থাকলে উদ্ধৃতির ভেতরের tense এক ধাপ পেছনে যায়।", en: "When the reporting verb (said) is in the past, the tense inside the quote steps one back." },
       table: [
         ["am / is", "was"],
@@ -50,6 +52,7 @@ export const narration: Chapter = {
       emoji: "busts-in-silhouette",
       scene: { en: "Mitu said, \"I love my job.\" → Mitu said that she loved her job.", bn: "মিতু বলল, \"আমি আমার কাজ ভালোবাসি।\" → মিতু বলল যে সে তার কাজ ভালোবাসে।" },
       title: { bn: "নিয়ম ২: Pronoun বদলায়", en: "Rule 2: pronouns change" },
+      trick: { bn: "কে বলছে আর কাকে বলছে, সেই অনুযায়ী I বদলে he বা she হয়।", en: "I changes to he or she to match who said it and who is telling it now." },
       text: { bn: "কে বলছে আর কার কথা বলছে, সেই অনুযায়ী I, my, you বদলে she, her, he হয়।", en: "I, my and you change to she, her, he and so on, to fit who is speaking and who is meant." },
       examples: [
         { label: { bn: "Direct", en: "Direct" }, blocks: [S("Mitu"), SAID("said,"), QUOTE("\"I love my job.\"")], form: "none", bn: "মিতু বলল, \"আমি আমার কাজ ভালোবাসি।\"" },
@@ -60,6 +63,7 @@ export const narration: Chapter = {
       emoji: "tear-off-calendar",
       scene: { en: "He said, \"I will call you tomorrow.\" → He said that he would call her the next day.", bn: "সে বলল, \"আমি তোমাকে কাল ফোন করব।\" → সে বলল যে সে পরদিন তাকে ফোন করবে।" },
       title: { bn: "নিয়ম ৩: সময় আর জায়গার শব্দ বদলায়", en: "Rule 3: time and place words change" },
+      trick: { bn: "কাছের শব্দ দূরে যায়: now → then, today → that day, here → there, tomorrow → the next day।", en: "Near words move far: now to then, today to that day, here to there, tomorrow to the next day." },
       text: { bn: "কথাটা আগে বলা হয়েছিল, তাই now, today, here-এর মতো শব্দও বদলে যায়।", en: "The words were said earlier, so now, today, here and similar words change too." },
       table: [
         ["now", "then"],
@@ -76,6 +80,7 @@ export const narration: Chapter = {
       emoji: "face-with-monocle",
       scene: { en: "The boss asked, \"Are you ready?\" → The boss asked if I was ready.", bn: "বস জিজ্ঞেস করলেন, \"তুমি কি প্রস্তুত?\" → বস জিজ্ঞেস করলেন আমি প্রস্তুত কি না।" },
       title: { bn: "প্রশ্ন হলে: asked + if বা Wh-শব্দ", en: "Questions: asked, then if or the wh-word" },
+      trick: { bn: "হ্যাঁ-না প্রশ্নে if, Wh প্রশ্নে সেই Wh-শব্দ। আর প্রশ্নবোধক চিহ্ন চলে যায়।", en: "Yes or no question: if. A wh-question keeps its wh-word. The question mark goes away." },
       text: { bn: "said বদলে asked হয়। হ্যাঁ/না প্রশ্নে if বা whether বসে, Wh-প্রশ্নে Wh-শব্দটাই থাকে। প্রশ্নবোধক চিহ্ন থাকে না, আর Subject বসে Verb-এর আগে।", en: "Said becomes asked. Yes/no questions take if or whether; wh-questions keep the wh-word. No question mark, and the subject comes before the verb." },
       examples: [
         { blocks: [S("The boss"), SAID("asked"), KEY("if", "if / whether", "কি না"), S("I"), BE("was"), C("ready")], form: "positive", bn: "বস জিজ্ঞেস করলেন আমি প্রস্তুত কি না।" },
@@ -86,6 +91,7 @@ export const narration: Chapter = {
       emoji: "raising-hands",
       scene: { en: "The boss said, \"Sit down. Don't be late.\" → He told us to sit down and not to be late.", bn: "বস বললেন, \"বসো। দেরি কোরো না।\" → তিনি আমাদের বসতে আর দেরি না করতে বললেন।" },
       title: { bn: "আদেশ-অনুরোধ হলে: told / asked + to", en: "Commands and requests: told or asked + to" },
+      trick: { bn: "আদেশে told + to, অনুরোধে asked + to, নিষেধে not to: He told me not to go।", en: "Orders: told + to. Requests: asked + to. Don't: not to. He told me not to go." },
       text: { bn: "আদেশে told, অনুরোধে asked বা requested। তারপর to + V1। নিষেধে not to + V1।", en: "Commands take told; requests take asked or requested. Then to + base verb. For don't: not to + base verb." },
       examples: [
         { blocks: [S("He"), SAID("told"), O("us"), KEY("to", "to", ""), V("sit down", "V1", "মূল রূপ")], form: "positive", bn: "তিনি আমাদের বসতে বললেন।" },

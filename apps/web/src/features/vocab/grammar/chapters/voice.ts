@@ -22,6 +22,23 @@ export const voice: Chapter = {
       emoji: "loudspeaker",
       scene: { en: "Mitu fixed the bug. The bug was fixed by Mitu.", bn: "মিতু বাগটা ঠিক করল। বাগটা মিতুর দ্বারা ঠিক করা হলো।" },
       title: { bn: "Active আর Passive কী?", en: "What are active and passive?" },
+      trick: { bn: "Passive চেনার সূত্র: be verb + V3 (is written, was eaten)। দেখলেই বুঝবে কাজটা কারো ওপর হয়েছে।", en: "Spot the passive: a be verb plus the third form (is written, was eaten). Then the action was done to someone or something." },
+      game: {
+        title: { bn: "Active নাকি Passive?", en: "Active or passive?" },
+        buckets: [{ bn: "Active · কর্তা কাজ করে", en: "Active" }, { bn: "Passive · কাজটা হয়", en: "Passive" }],
+        items: [
+          { w: "Mitu writes a letter.", a: 0, why: { bn: "কর্তা Mitu নিজে লিখছে, তাই Active।", en: "Mitu herself writes, so active." } },
+          { w: "A letter is written by Mitu.", a: 1, why: { bn: "is + written (V3), তাই Passive।", en: "Is + written, the third form, so passive." } },
+          { w: "The cake was eaten.", a: 1, why: { bn: "was + eaten (V3), তাই Passive।", en: "Was + eaten, the third form, so passive." } },
+          { w: "Rahim opened the door.", a: 0, why: { bn: "কর্তা Rahim কাজটা করেছে, তাই Active।", en: "Rahim did it, so active." } },
+          { w: "English is spoken here.", a: 1, why: { bn: "is + spoken (V3), তাই Passive।", en: "Is + spoken, the third form, so passive." } },
+          { w: "They are building a bridge.", a: 0, why: { bn: "are + building (ing), V3 নয়, তাই Active।", en: "Are + building ends in ing, not the third form, so active." } },
+          { w: "A bridge is being built.", a: 1, why: { bn: "being + built (V3), তাই Passive।", en: "Being + built, the third form, so passive." } },
+          { w: "My phone was stolen.", a: 1, why: { bn: "was + stolen (V3), তাই Passive।", en: "Was + stolen, the third form, so passive." } },
+          { w: "She cooks rice every day.", a: 0, why: { bn: "কর্তা She নিজে রান্না করে, তাই Active।", en: "She cooks it herself, so active." } },
+          { w: "The work has been done.", a: 1, why: { bn: "been + done (V3), তাই Passive।", en: "Been + done, the third form, so passive." } },
+        ],
+      },
       text: { bn: "Active voice (কর্তৃবাচ্য)-এ কর্তা নিজে কাজটা করে। Passive voice (কর্মবাচ্য)-এ কর্মটা সামনে আসে, আর কাজটা তার ওপর করা হয়। কে করেছে তার চেয়ে কী হয়েছে বেশি জরুরি হলে Passive।", en: "In the active voice the subject does the action. In the passive voice the object comes first and the action is done to it. Use passive when what happened matters more than who did it." },
       examples: [
         { label: { bn: "Active: কর্তা আগে", en: "Active: the doer first" }, blocks: [S("Mitu"), V("fixed", "V2", "অতীত রূপ"), O("the bug")], form: "positive", bn: "মিতু বাগটা ঠিক করল।" },
@@ -32,6 +49,7 @@ export const voice: Chapter = {
       emoji: "magic-wand",
       scene: { en: "Mitu writes the code. The code is written by Mitu.", bn: "মিতু কোড লেখে। কোড মিতুর দ্বারা লেখা হয়।" },
       title: { bn: "Active থেকে Passive: ৩ ধাপ", en: "Active to passive in 3 moves" },
+      trick: { bn: "তিন ধাপ: Object সামনে আনো, be + V3 বসাও, Subject-কে by-এর পেছনে পাঠাও।", en: "Three moves: bring the object to the front, put in be + the third form, send the subject behind by." },
       text: { bn: "১. Object-কে সামনে এনে Subject বানাও।\n২. tense অনুযায়ী be verb বসাও, তারপর ক্রিয়ার V3।\n৩. পুরনো Subject-কে by-এর পরে বসাও, চাইলে বাদও দিতে পারো।", en: "1. Bring the object to the front as the subject.\n2. Add be in the right tense, then the V3.\n3. Put the old subject after by, or leave it out." },
       rule: [S("", "Object → Subject", "কর্ম সামনে"), H("", "be verb", "tense অনুযায়ী"), V("", "V3", "তৃতীয় রূপ"), X("", "by + doer", "কার দ্বারা")],
       examples: [
@@ -43,6 +61,7 @@ export const voice: Chapter = {
       emoji: "hourglass-not-done",
       scene: { en: "The report is being written. The tests will be written tomorrow.", bn: "রিপোর্টটা লেখা হচ্ছে। টেস্টগুলো আগামীকাল লেখা হবে।" },
       title: { bn: "কোন tense-এ কোন be verb", en: "Which be verb for which tense" },
+      trick: { bn: "be verb tense-এর জামা পরে (is, was, will be, has been), কিন্তু মূল verb সবসময় V3।", en: "The be verb wears the tense (is, was, will be, has been); the main verb is always the third form." },
       text: { bn: "Passive-এ tense একই থাকে, শুধু be verb বদলায়। আর মূল ক্রিয়া সবসময় V3।", en: "In the passive the tense stays the same; only the be verb changes. The main verb is always V3." },
       table: [
         ["Present simple", "am / is / are + V3"],
@@ -63,6 +82,7 @@ export const voice: Chapter = {
       emoji: "busts-in-silhouette",
       scene: { en: "She helped me. I was helped by her.", bn: "সে আমাকে সাহায্য করল। আমাকে তার দ্বারা সাহায্য করা হলো।" },
       title: { bn: "Pronoun বদলে যায়", en: "Pronouns change form" },
+      trick: { bn: "by-এর পরে সবসময় object রূপ: by me, by him, by her, by us, by them।", en: "After by, always the object form: by me, by him, by her, by us, by them." },
       text: { bn: "Object থেকে Subject হলে, আর Subject থেকে by-এর পরে গেলে pronoun-এর রূপ বদলায়।", en: "When a pronoun moves from object to subject, or from subject to after by, its form changes." },
       table: [
         ["I ↔ me", "আমি ↔ আমাকে"],
@@ -81,6 +101,7 @@ export const voice: Chapter = {
       emoji: "shield",
       scene: { en: "The office is cleaned every day. Nobody asks who cleans it.", bn: "অফিস প্রতিদিন পরিষ্কার করা হয়। কে করে, কেউ জিজ্ঞেস করে না।" },
       title: { bn: "কে করেছে জরুরি না হলে, by বাদ", en: "When the doer doesn't matter, drop by" },
+      trick: { bn: "কে করেছে জানা নেই বা দরকার নেই? by অংশটা ফেলে দাও: My phone was stolen।", en: "Don't know or don't care who did it? Drop the by part: My phone was stolen." },
       text: { bn: "কে করেছে অজানা বা জরুরি নয় হলে by… বাদ দাও। খবর, নোটিশ আর অফিসের ইমেইলে এমন Passive খুব চলে।", en: "If the doer is unknown or unimportant, leave out by. News, notices and work emails use this passive a lot." },
       examples: [
         { blocks: [S("The office"), BE("is"), V3("cleaned"), TIME("every day")], form: "positive", bn: "অফিস প্রতিদিন পরিষ্কার করা হয়।" },

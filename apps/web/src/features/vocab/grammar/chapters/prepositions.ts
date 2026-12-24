@@ -1,6 +1,8 @@
 /*
  * What and why: the Prepositions chapter as a day at Mitu's office: where things are, when things
- * happen and which way she goes, one Bangla rule per step, then six blanks (Ripon, 3 Dec 2026).
+ * happen and which way she goes, one Bangla rule per step, then the blanks (Ripon, 3 Dec 2026).
+ * Since 24 Dec 2026 it also shows exactly where a preposition goes and the word pairs to learn
+ * together, with a memory trick and a quick game on the trickiest rules.
  */
 
 import { H, KEY, O, PLACE, S, V, X } from "./blocks";
@@ -21,6 +23,7 @@ export const prepositions: Chapter = {
       emoji: "world-map",
       scene: { en: "Mitu lives in Dhaka. She comes from Mirpur to the office.", bn: "মিতু ঢাকায় থাকে। সে মিরপুর থেকে অফিসে আসে।" },
       title: { bn: "Preposition কী?", en: "What is a preposition?" },
+      trick: { bn: "বাংলায় যা শব্দের শেষে (ঢাকায়, অফিস থেকে), ইংরেজিতে তা শব্দের সামনে (in Dhaka, from the office)।", en: "What Bangla puts at the end of a word (ঢাকায়), English puts in front (in Dhaka)." },
       text: { bn: "বাংলায় আমরা শব্দের শেষে জুড়ি: ঢাকায়, অফিস থেকে, বন্ধুর সাথে। ইংরেজিতে এই ছোট শব্দগুলো বসে শব্দের আগে: in Dhaka, from the office। এদের বলে Preposition।", en: "Bangla adds these after a word: ঢাকায়, অফিস থেকে. English puts them before the word: in Dhaka, from the office. These are prepositions." },
       rule: [KEY("", "Preposition", "শব্দের আগে"), O("", "Noun", "নাম")],
       table: [
@@ -36,6 +39,24 @@ export const prepositions: Chapter = {
       emoji: "office-building",
       scene: { en: "Mitu's phone is in her bag, her laptop is on the desk, and she is at the office.", bn: "মিতুর ফোন ব্যাগের ভেতরে, ল্যাপটপ ডেস্কের ওপরে, আর সে অফিসে।" },
       title: { bn: "জায়গা: in, on, at", en: "Place: in, on, at" },
+      trick: { bn: "ছবিটা মনে রাখো: in = বাক্সের ভেতরে, on = টেবিলের ওপরে, at = ম্যাপের ওপর একটা বিন্দু।", en: "Picture it: in is inside a box, on is on top of a table, at is a dot on a map." },
+      game: {
+        title: { bn: "জায়গা: in, on নাকি at?", en: "Place: in, on or at?" },
+        buckets: [{ bn: "in", en: "in" }, { bn: "on", en: "on" }, { bn: "at", en: "at" }],
+        join: ["in", "on", "at"],
+        items: [
+          { w: "The phone is ___ the bag.", a: 0, why: { bn: "ব্যাগের ভেতরে, তাই in।", en: "Inside the bag, so in." } },
+          { w: "The clock is ___ the wall.", a: 1, why: { bn: "দেয়ালের গায়ে লেগে আছে, তাই on।", en: "Touching the wall, so on." } },
+          { w: "Mitu is waiting ___ the bus stop.", a: 2, why: { bn: "বাস স্টপ একটা নির্দিষ্ট বিন্দু, তাই at।", en: "A bus stop is a point on the map, so at." } },
+          { w: "She lives ___ Dhaka.", a: 0, why: { bn: "শহর, দেশের ভেতরে থাকা: in Dhaka।", en: "Inside a city or country: in Dhaka." } },
+          { w: "The cup is ___ the table.", a: 1, why: { bn: "টেবিলের ওপরে, তাই on।", en: "On top of the table, so on." } },
+          { w: "Someone is ___ the door.", a: 2, why: { bn: "দরজার কাছে একটা বিন্দুতে, তাই at।", en: "At a point by the door, so at." } },
+          { w: "The cat is ___ the box.", a: 0, why: { bn: "বাক্সের ভেতরে, তাই in।", en: "Inside the box, so in." } },
+          { w: "Mitu is ___ home today.", a: 2, why: { bn: "home-এর আগে at: at home।", en: "Home takes at: at home." } },
+          { w: "He is sitting ___ the car.", a: 0, why: { bn: "গাড়ির ভেতরে বসা, তাই in the car।", en: "Sitting inside a car, so in the car." } },
+          { w: "She is ___ the bus.", a: 1, why: { bn: "বাস, ট্রেন, প্লেনে দাঁড়ানো যায়, তাই on the bus।", en: "Buses, trains and planes you can stand in take on." } },
+        ],
+      },
       text: { bn: "in = কোনো কিছুর ভেতরে (in the bag, in Dhaka)। on = ওপরে, গায়ে লেগে (on the desk, on the wall)। at = নির্দিষ্ট একটা জায়গায় (at the office, at the bus stop)।", en: "In = inside (in the bag, in Dhaka). On = on top of or touching (on the desk, on the wall). At = at a point or place (at the office, at the bus stop)." },
       examples: [
         { blocks: [S("The phone"), BE("is"), P("in"), PLACE("the bag")], form: "positive", bn: "ফোনটা ব্যাগের ভেতরে।" },
@@ -47,6 +68,26 @@ export const prepositions: Chapter = {
       emoji: "alarm-clock",
       scene: { en: "Mitu has a meeting at 10 am on Monday. Her holiday is in December.", bn: "সোমবার সকাল ১০টায় মিতুর মিটিং। তার ছুটি ডিসেম্বরে।" },
       title: { bn: "সময়: at, on, in", en: "Time: at, on, in" },
+      trick: { bn: "একটা পিরামিড ভাবো: চূড়ায় ছোট সময় at (৭টায়), মাঝে দিন on (সোমবারে), নিচের চওড়া অংশে বড় সময় in (জুলাইয়ে, ২০২৬ সালে)।", en: "Picture a pyramid: at for the small tip (7 pm), on for days in the middle (Monday), in for the wide base (July, 2026)." },
+      game: {
+        title: { bn: "সময়: at, on নাকি in?", en: "Time: at, on or in?" },
+        buckets: [{ bn: "at", en: "at" }, { bn: "on", en: "on" }, { bn: "in", en: "in" }],
+        join: ["at", "on", "in"],
+        items: [
+          { w: "7 pm", a: 0, why: { bn: "ঘড়ির সময়, তাই at।", en: "A clock time, so at." } },
+          { w: "Monday", a: 1, why: { bn: "দিনের নাম, তাই on।", en: "A day, so on." } },
+          { w: "July", a: 2, why: { bn: "মাস, তাই in।", en: "A month, so in." } },
+          { w: "2026", a: 2, why: { bn: "বছর, তাই in।", en: "A year, so in." } },
+          { w: "night", a: 0, why: { bn: "ব্যতিক্রম: at night।", en: "The exception: at night." } },
+          { w: "the morning", a: 2, why: { bn: "দিনের অংশ, তাই in the morning।", en: "A part of the day, so in the morning." } },
+          { w: "my birthday", a: 1, why: { bn: "নির্দিষ্ট একটা দিন, তাই on।", en: "One particular day, so on." } },
+          { w: "noon", a: 0, why: { bn: "ঘড়ির একটা মুহূর্ত, তাই at।", en: "One moment on the clock, so at." } },
+          { w: "16 December", a: 1, why: { bn: "তারিখ, তাই on।", en: "A date, so on." } },
+          { w: "winter", a: 2, why: { bn: "ঋতু, তাই in।", en: "A season, so in." } },
+          { w: "Friday night", a: 1, why: { bn: "দিনের নাম আছে, তাই on, যদিও night।", en: "It names a day, so on, even with night." } },
+          { w: "lunchtime", a: 0, why: { bn: "খাবারের নির্দিষ্ট সময়, তাই at।", en: "A fixed time of day, so at." } },
+        ],
+      },
       text: { bn: "at = ঘড়ির নির্দিষ্ট সময়ে। on = দিন বা তারিখে। in = মাস, বছর, ঋতু আর সকাল-বিকেলে। মনে রাখো: ছোট সময়ে at, মাঝারিতে on, বড় সময়ে in।", en: "At for clock times, on for days and dates, in for months, years, seasons and parts of the day. Small: at, middle: on, big: in." },
       table: [
         ["at 10 am · at noon", "ঘড়ির সময়"],
@@ -61,6 +102,7 @@ export const prepositions: Chapter = {
       emoji: "footprints",
       scene: { en: "Mitu comes from Mirpur, goes to the office and walks into the meeting room.", bn: "মিতু মিরপুর থেকে আসে, অফিসে যায় আর মিটিং রুমে ঢোকে।" },
       title: { bn: "দিক: to, from, into", en: "Direction: to, from, into" },
+      trick: { bn: "to = দিকে যাওয়ার তীর →, from = কোথাও থেকে আসা ←, into = দরজা পেরিয়ে ভেতরে। কিন্তু home-এর আগে to নেই: go home।", en: "To is an arrow towards a place, from is coming away, into is through a door. But go home, with no to." },
       text: { bn: "to = কোথাও যাওয়া। from = কোথাও থেকে আসা। into = বাইরে থেকে ভেতরে ঢোকা।", en: "To = going to a place. From = coming from a place. Into = moving from outside to inside." },
       examples: [
         { blocks: [S("Mitu"), V("comes"), P("from"), PLACE("Mirpur")], form: "positive", bn: "মিতু মিরপুর থেকে আসে।" },
@@ -77,6 +119,7 @@ export const prepositions: Chapter = {
       emoji: "eyes",
       scene: { en: "Mitu's bag is under the desk, next to her chair.", bn: "মিতুর ব্যাগ ডেস্কের নিচে, চেয়ারের পাশে।" },
       title: { bn: "অবস্থান: under, between, next to", en: "Position: under, between, next to" },
+      trick: { bn: "নিজের ডেস্কটা ভাবো: ব্যাগ নিচে (under), বাতি ওপরে (above), চেয়ার সামনে (in front of), দেয়াল পেছনে (behind), ফোন পাশে (next to)।", en: "Think of your desk: the bag under it, the lamp above it, the chair in front of it, the wall behind it, the phone next to it." },
       text: { bn: "কোনো কিছু ঠিক কোথায় আছে, তা বলতে এই শব্দগুলো।", en: "These say exactly where something is." },
       table: [
         ["under", "নিচে"],
@@ -93,6 +136,7 @@ export const prepositions: Chapter = {
       emoji: "link",
       scene: { en: "After work, Mitu goes by bus with a friend. They talk about the project.", bn: "কাজের পর মিতু এক বন্ধুর সাথে বাসে যায়। তারা প্রজেক্ট নিয়ে কথা বলে।" },
       title: { bn: "আরও কয়েকটি: with, for, by, about", en: "A few more: with, for, by, about" },
+      trick: { bn: "by bus (কীসে চড়ে), with a pen (কী দিয়ে), for you (কার জন্য), about work (কী নিয়ে)।", en: "By bus (how you travel), with a pen (what you use), for you (who it is for), about work (the topic)." },
       text: { bn: "with = সাথে, বা কিছু দিয়ে। for = জন্য, বা কতক্ষণ ধরে। by = যানবাহনে, বা কোনো সময়ের মধ্যে। about = সম্পর্কে বা নিয়ে।", en: "With = together with, or using. For = for someone, or how long. By = by bus or car, or before a time. About = on the topic of." },
       examples: [
         { blocks: [S("Mitu"), V("goes"), P("by"), O("bus")], form: "positive", bn: "মিতু বাসে যায়।" },
@@ -100,6 +144,72 @@ export const prepositions: Chapter = {
         { blocks: [S("This tea"), BE("is"), P("for"), O("you")], form: "positive", bn: "এই চা তোমার জন্য।" },
         { blocks: [S("She"), V("writes"), P("with"), O("a pen")], form: "positive", bn: "সে কলম দিয়ে লেখে।" },
       ],
+    },
+    {
+      emoji: "straight-ruler",
+      scene: { en: "Mitu sat on the old bench and waited for her friend. \"Please come with me,\" she said.", bn: "মিতু পুরোনো বেঞ্চটায় বসে বন্ধুর জন্য অপেক্ষা করল। \"আমার সাথে এসো,\" সে বলল।" },
+      title: { bn: "Preposition ঠিক কোথায় বসে", en: "Exactly where the preposition goes" },
+      text: { bn: "Preposition বসে noun-এর দলের একদম সামনে। মাঝে the, a বা কোনো adjective থাকলে সেগুলো preposition-এর পরে আসে।", en: "A preposition goes at the very front of the noun's group. The, a or an adjective come after it." },
+      rule: [KEY("", "Preposition", "সবার আগে"), X("", "(the / a)", "article"), X("", "(Adjective)", "বিশেষণ"), O("", "Noun", "বিশেষ্য")],
+      points: [
+        { bn: "Preposition-এর পরে pronoun বসলে তার object রূপ: with me (with I নয়), for him, to them।", en: "After a preposition, use the object form of a pronoun: with me (not with I), for him, to them." },
+        { bn: "Preposition-এর পরে verb বসলে তাতে ing লাগে: before leaving, good at cooking।", en: "After a preposition, a verb takes ing: before leaving, good at cooking." },
+        { bn: "প্রশ্নে preposition প্রায়ই বাক্যের শেষে চলে যায়: Who are you talking to?", en: "In questions the preposition often moves to the end: Who are you talking to?" },
+        { bn: "একটা noun-এর আগে একটাই preposition: in the room, in in the room নয়।", en: "One preposition per noun: in the room, never in in the room." },
+      ],
+      examples: [
+        { blocks: [S("Mitu"), V("sat"), P("on"), X("the old", "the + Adjective", "article + বিশেষণ"), O("bench")], form: "positive", bn: "মিতু পুরোনো বেঞ্চটায় বসল।" },
+        { blocks: [V("Please come"), P("with"), O("me")], form: "positive", bn: "আমার সাথে এসো।" },
+        { blocks: [S("Mitu"), BE("is"), X("good", "Adjective", "বিশেষণ"), P("at"), O("cooking")], form: "positive", bn: "মিতু রান্নায় পটু।" },
+      ],
+      table: [
+        ["with me ✓", "with I ✗"],
+        ["before leaving ✓", "before leave ✗"],
+        ["on the old bench ✓", "the on old bench ✗"],
+      ],
+      trick: { bn: "Preposition হলো দলের পতাকাবাহক: সবার সামনে হাঁটে। পেছনে pronoun এলে me, him, her, us, them; verb এলে ing।", en: "A preposition carries the flag at the front of the group. Behind it: me, him, her, us, them, or a verb with ing." },
+    },
+    {
+      emoji: "link",
+      scene: { en: "Mitu listens to music while she waits for the bus. She is afraid of dogs.", bn: "বাসের জন্য অপেক্ষা করতে করতে মিতু গান শোনে। সে কুকুর ভয় পায়।" },
+      title: { bn: "জোড়া শব্দ: listen to, good at", en: "Word pairs: listen to, good at" },
+      text: { bn: "কিছু verb আর adjective সবসময় একটা নির্দিষ্ট preposition সাথে নিয়ে চলে। এগুলো জোড়ায় জোড়ায় মুখস্থ করো, আলাদা করে না।", en: "Some verbs and adjectives always travel with one particular preposition. Learn them as pairs, not one word at a time." },
+      table: [
+        ["listen to", "শোনা"],
+        ["wait for", "অপেক্ষা করা"],
+        ["look for", "খোঁজা"],
+        ["depend on", "নির্ভর করা"],
+        ["agree with", "একমত হওয়া"],
+        ["good at", "কোনো কিছুতে ভালো"],
+        ["afraid of", "ভয় পাওয়া"],
+        ["interested in", "আগ্রহী"],
+        ["married to", "বিবাহিত"],
+        ["different from", "আলাদা"],
+      ],
+      tableNote: { bn: "listen music ✗, listen to music ✓। wait the bus ✗, wait for the bus ✓।", en: "Not listen music but listen to music. Not wait the bus but wait for the bus." },
+      examples: [
+        { blocks: [S("Mitu"), V("listens"), P("to"), O("music")], form: "positive", bn: "মিতু গান শোনে।" },
+        { blocks: [S("She"), H("is", "am / is / are", "be verb"), V("waiting"), P("for"), O("the bus")], form: "positive", bn: "সে বাসের জন্য অপেক্ষা করছে।" },
+        { blocks: [S("She"), BE("is"), X("afraid", "Adjective", "বিশেষণ"), P("of"), O("dogs")], form: "positive", bn: "সে কুকুর ভয় পায়।" },
+      ],
+      trick: { bn: "জোড়াগুলো গানের মতো বলো: listen-to, wait-for, good-at, afraid-of। কানে বসে গেলে আর ভুল হবে না।", en: "Say the pairs like a song: listen-to, wait-for, good-at, afraid-of. Once your ear knows them, you won't slip." },
+      game: {
+        title: { bn: "জোড়া মেলাও: কোন preposition?", en: "Match the pair: which preposition?" },
+        buckets: [{ bn: "to", en: "to" }, { bn: "for", en: "for" }, { bn: "at", en: "at" }, { bn: "of", en: "of" }, { bn: "in", en: "in" }],
+        join: ["to", "for", "at", "of", "in"],
+        items: [
+          { w: "Mitu listens ___ music.", a: 0, why: { bn: "listen to: শোনা।", en: "Listen to." } },
+          { w: "She is waiting ___ the bus.", a: 1, why: { bn: "wait for: অপেক্ষা করা।", en: "Wait for." } },
+          { w: "Rahim is good ___ maths.", a: 2, why: { bn: "good at: কোনো কিছুতে ভালো।", en: "Good at." } },
+          { w: "She is afraid ___ dogs.", a: 3, why: { bn: "afraid of: ভয় পাওয়া।", en: "Afraid of." } },
+          { w: "I am interested ___ music.", a: 4, why: { bn: "interested in: আগ্রহী।", en: "Interested in." } },
+          { w: "I am looking ___ my keys.", a: 1, why: { bn: "look for: খোঁজা।", en: "Look for." } },
+          { w: "She is married ___ a doctor.", a: 0, why: { bn: "married to: কারো সাথে বিবাহিত।", en: "Married to." } },
+          { w: "He is proud ___ his son.", a: 3, why: { bn: "proud of: গর্বিত।", en: "Proud of." } },
+          { w: "Please wait ___ me.", a: 1, why: { bn: "wait for someone: কারো জন্য অপেক্ষা।", en: "Wait for someone." } },
+          { w: "Mitu is bad ___ singing.", a: 2, why: { bn: "bad at, good at: কোনো কাজে খারাপ বা ভালো।", en: "Bad at, like good at." } },
+        ],
+      },
     },
   ],
   practice: [
@@ -109,6 +219,11 @@ export const prepositions: Chapter = {
     { kind: "choose", before: "The keys are", after: "the bag.", options: ["in", "on", "at"], answer: "in", bn: "চাবিগুলো ব্যাগের ভেতরে।", why: { bn: "ব্যাগের ভেতরে, তাই in।", en: "Inside the bag, so in." } },
     { kind: "choose", before: "She goes", after: "the office by bus.", options: ["to", "at", "from"], answer: "to", bn: "সে বাসে করে অফিসে যায়।", why: { bn: "কোথাও যাওয়া বোঝাতে to।", en: "Going somewhere takes to." } },
     { kind: "choose", before: "Let's meet", after: "7 pm.", options: ["at", "on", "in"], answer: "at", bn: "চলো সন্ধ্যা ৭টায় দেখা করি।", why: { bn: "ঘড়ির সময়ের আগে at।", en: "Clock times take at." } },
+    { kind: "choose", before: "Mitu is good", after: "cooking.", options: ["in", "at", "on"], answer: "at", bn: "মিতু রান্নায় পটু।", why: { bn: "good at: জোড়া শব্দ।", en: "Good at is a pair." } },
+    { kind: "choose", before: "We are waiting", after: "the bus.", options: ["to", "for", "at"], answer: "for", bn: "আমরা বাসের জন্য অপেক্ষা করছি।", why: { bn: "wait for: জোড়া শব্দ।", en: "Wait for is a pair." } },
+    { kind: "choose", before: "Please come with", after: ".", options: ["I", "me", "my"], answer: "me", bn: "আমার সাথে এসো।", why: { bn: "Preposition-এর পরে pronoun-এর object রূপ: me।", en: "After a preposition, the object form: me." } },
+    { kind: "choose", before: "Wash your hands before", after: "dinner.", options: ["eat", "eating", "eats"], answer: "eating", bn: "রাতের খাবারের আগে হাত ধোও।", why: { bn: "Preposition-এর পরে verb-এ ing: before eating।", en: "After a preposition a verb takes ing: before eating." } },
+    { kind: "choose", before: "Who are you talking", after: "?", options: ["to", "at", "for"], answer: "to", bn: "তুমি কার সাথে কথা বলছ?", why: { bn: "talk to: প্রশ্নে preposition শেষে যায়।", en: "Talk to; in a question the preposition goes to the end." } },
   ],
   done: { bn: "দারুণ! এখন তুমি বলতে পারো কোথায়, কখন আর কোন দিকে।", en: "Well done! Now you can say where, when and which way." },
 };

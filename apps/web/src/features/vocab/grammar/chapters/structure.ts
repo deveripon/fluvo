@@ -10,6 +10,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "puzzle-piece",
     title: { bn: "প্রতিটি বাক্যে দুটি জিনিস লাগবেই", en: "Every sentence needs two things" },
+    trick: { bn: "কে + কী করে। এই দুটো ছাড়া বাক্য হয় না: Mitu + works।", en: "Who + does what. No sentence without both: Mitu + works." },
     text: { bn: "কে কাজটা করে (Subject, কর্তা) আর কী করে (Verb, ক্রিয়া)। এ দুটো ছাড়া ইংরেজি বাক্য হয় না।", en: "Who does it (the subject) and what they do (the verb). An English sentence needs both." },
     rule: [S(), V()],
     examples: [
@@ -21,6 +22,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "compass",
     title: { bn: "ক্রিয়া বসে কর্তার ঠিক পরে", en: "The verb comes right after the subject" },
+    trick: { bn: "বাংলায় ক্রিয়া শেষে (মিতু চা খায়), ইংরেজিতে কর্তার ঠিক পরে (Mitu drinks tea)। মনে রাখো তিন অক্ষর: S V O।", en: "Bangla puts the verb last; English puts it right after the subject. Remember S V O: subject, verb, object." },
     text: { bn: "বাংলায় ক্রিয়া বসে একদম শেষে। ইংরেজিতে ক্রিয়া বসে কর্তার ঠিক পরে, তারপর কর্ম।", en: "In Bangla the verb comes last. In English it comes right after the subject, then the object." },
     rule: [S(), V(), O()],
     examples: [
@@ -31,6 +33,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "round-pushpin",
     title: { bn: "কোথায়, তারপর কখন: একদম শেষে", en: "Where, then when: at the end" },
+    trick: { bn: "শেষে আগে জায়গা, পরে সময়: আগে কোথায়, তারপর কখন। at the office every day।", en: "At the end, place first, then time: P before T. At the office every day." },
     text: { bn: "জায়গা (কোথায়) আর সময় (কখন) সাধারণত বাক্যের শেষে বসে। আগে জায়গা, পরে সময়।", en: "Place and time usually go at the end: the place first, then the time." },
     rule: [S(), V(), O(), PLACE(), TIME()],
     examples: [
@@ -41,6 +44,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "sleeping-face",
     title: { bn: "কাজ নেই? তাহলে am, is, are", en: "No action? Then am, is or are" },
+    trick: { bn: "I-এর সাথে am, he/she/it আর একজনের সাথে is, we/you/they আর অনেকের সাথে are।", en: "I goes with am; he, she, it and one person with is; we, you, they and many with are." },
     text: { bn: "\"মিতু ক্লান্ত\" বলতে বাংলায় কোনো ক্রিয়া লাগে না, কিন্তু ইংরেজিতে am, is বা are বসাতেই হবে।", en: "\"Mitu is tired\": Bangla needs no verb here, but English always needs am, is or are." },
     rule: [S(), H("", "am / is / are", "be verb"), C()],
     examples: [
@@ -58,6 +62,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "writing-hand",
     title: { bn: "He, She, It হলে ক্রিয়ায় s", en: "He, she, it: add s to the verb" },
+    trick: { bn: "He, She, It: ক্রিয়ার গায়ে s বসাও, যেন সে একা বলে একটা সঙ্গী পায়: she works, he goes।", en: "He, she, it: the verb gets an s, a little friend because they are alone: she works, he goes." },
     text: { bn: "রোজকার কাজের কথায় কর্তা he, she, it বা একজনের নাম হলে ক্রিয়ার শেষে s বা es বসে।", en: "For everyday actions, add s or es to the verb after he, she, it or one person's name." },
     examples: [
       { blocks: [S("Mitu"), V("writes", "Verb + s"), O("code")], form: "positive", bn: "মিতু কোড লেখে।" },
@@ -68,6 +73,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "cross-mark",
     title: { bn: "না বলতে: সাহায্যকারী ক্রিয়ার পরে not", en: "To say no: not after the helper" },
+    trick: { bn: "not সবসময় helper-এর ঠিক পরে: is not, do not, does not। does এলে verb থেকে s চলে যায়।", en: "Not always sits right after the helper: is not, do not, does not. With does, the verb loses its s." },
     text: { bn: "am, is, are, have, has, will বা can-এর পরে not বসাও। এদের কোনোটা না থাকলে আগে do, does বা did আনো, তারপর not।", en: "Put not after am, is, are, have, has, will or can. If there is none, bring in do, does or did, then not." },
     rule: [S(), H(), NOT, V()],
     examples: [
@@ -78,6 +84,7 @@ const steps: ChapterStep[] = [
   {
     emoji: "thinking-face",
     title: { bn: "প্রশ্ন করতে: সাহায্যকারী ক্রিয়া আগে", en: "To ask: the helper goes first" },
+    trick: { bn: "প্রশ্নে helper লাফ দিয়ে সামনে আসে: She is happy → Is she happy?", en: "In a question the helper jumps to the front: She is happy, then Is she happy?" },
     text: { bn: "সাহায্যকারী ক্রিয়াকে কর্তার আগে নিয়ে এসো। কী, কোথায়, কখন জানতে চাইলে তারও আগে প্রশ্নশব্দ বসাও।", en: "Move the helper before the subject. To ask what, where or when, put the question word before it." },
     rule: [WH(), H(), S(), V()],
     examples: [
@@ -106,8 +113,8 @@ export const structure: Chapter = {
   emoji: "blue-book",
   look: "bg-lagoon-soft text-lagoon-ink",
   title: { bn: "বাক্যের গঠন", en: "Sentence structure" },
-  sub: { bn: "৭টি সহজ ধাপে Subject + Verb + Object", en: "Subject + Verb + Object in 7 easy steps" },
-  story: { bn: "মিতু ঢাকার একজন ডেভেলপার। তার সাথে ৭টি ধাপে দেখো ইংরেজি বাক্য কীভাবে বানায়।", en: "Mitu is a developer in Dhaka. Follow her through seven steps of how an English sentence is built." },
+  sub: { bn: "৭টি সহজ নিয়মে Subject + Verb + Object", en: "Subject + Verb + Object in 7 easy rules" },
+  story: { bn: "মিতু ঢাকার একজন ডেভেলপার। তার সাথে ৭টি নিয়মে দেখো ইংরেজি বাক্য কীভাবে বানায়।", en: "Mitu is a developer in Dhaka. Follow her through seven rules of how an English sentence is built." },
   steps,
   practice,
   done: { bn: "দারুণ! ইংরেজি বাক্যের গঠন তুমি জেনে গেছ।", en: "Well done! You know how an English sentence is built." },

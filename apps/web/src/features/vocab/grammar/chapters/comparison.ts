@@ -21,6 +21,7 @@ export const comparison: Chapter = {
       emoji: "bar-chart",
       scene: { en: "Rina's phone is big. Sami's is bigger than Rina's. Mitu's is the biggest.", bn: "রিনার ফোন বড়। সামিরটা রিনারটার চেয়ে বড়। মিতুরটা সবচেয়ে বড়।" },
       title: { bn: "তুলনার তিন ধাপ", en: "Three degrees" },
+      trick: { bn: "ভালো, আরও ভালো, সবচেয়ে ভালো: tall, taller, the tallest। সবচেয়ের আগে the লাগবেই।", en: "Good, better, best: tall, taller, the tallest. The top one always takes the." },
       text: { bn: "Positive: শুধু গুণটা (big)। Comparative: দুটির মধ্যে তুলনা, \"চেয়ে বেশি\" (bigger than)। Superlative: সবার মধ্যে সেরা, \"সবচেয়ে\" (the biggest)।", en: "Positive: just the quality (big). Comparative: two compared, \"more than\" (bigger than). Superlative: the top of all (the biggest)." },
       examples: [
         { blocks: [S("Rina's phone"), BE("is"), ADJ("big", "Positive", "সাধারণ")], form: "positive", bn: "রিনার ফোন বড়।" },
@@ -32,6 +33,7 @@ export const comparison: Chapter = {
       emoji: "straight-ruler",
       scene: { en: "Sami is taller than Rina. Mitu is the happiest of the three.", bn: "সামি রিনার চেয়ে লম্বা। তিনজনের মধ্যে মিতু সবচেয়ে খুশি।" },
       title: { bn: "ছোট শব্দে -er আর -est", en: "Short words: -er and -est" },
+      trick: { bn: "এক মাত্রার ছোট শব্দে -er: big → bigger (শেষ অক্ষর দ্বিগুণ), happy → happier (y বদলে i)।", en: "Short one-beat words take -er: big, bigger (the last letter doubles), happy, happier (y turns to i)." },
       text: { bn: "এক সিলেবলের শব্দে, আর -y দিয়ে শেষ হওয়া দুই সিলেবলের শব্দে -er আর -est জোড়ো। শেষে -y থাকলে y বদলে i হয়।", en: "One-syllable words, and two-syllable words ending in -y, add -er and -est. A final -y becomes i." },
       table: [
         ["tall → taller → tallest", "সাধারণ নিয়ম"],
@@ -45,6 +47,25 @@ export const comparison: Chapter = {
       emoji: "gem-stone",
       scene: { en: "Mitu's phone is more expensive than Rina's. It is the most expensive in the shop.", bn: "মিতুর ফোন রিনারটার চেয়ে বেশি দামি। দোকানের সবচেয়ে দামি।" },
       title: { bn: "বড় শব্দে more আর most", en: "Long words: more and most" },
+      trick: { bn: "লম্বা শব্দ মুখে ভারী লাগে, তাই সামনে more: more beautiful, the most expensive।", en: "Long words feel heavy, so more goes in front: more beautiful, the most expensive." },
+      game: {
+        title: { bn: "-er নাকি more?", en: "-er or more?" },
+        buckets: [{ bn: "-er", en: "-er" }, { bn: "more", en: "more" }],
+        items: [
+          { w: "tall", a: 0, why: { bn: "ছোট শব্দ: taller।", en: "A short word: taller." } },
+          { w: "beautiful", a: 1, why: { bn: "লম্বা শব্দ: more beautiful।", en: "A long word: more beautiful." } },
+          { w: "fast", a: 0, why: { bn: "ছোট শব্দ: faster।", en: "A short word: faster." } },
+          { w: "expensive", a: 1, why: { bn: "লম্বা শব্দ: more expensive।", en: "A long word: more expensive." } },
+          { w: "big", a: 0, why: { bn: "ছোট শব্দ, শেষ অক্ষর দ্বিগুণ: bigger।", en: "A short word, the last letter doubles: bigger." } },
+          { w: "careful", a: 1, why: { bn: "লম্বা শব্দ: more careful।", en: "A long word: more careful." } },
+          { w: "happy", a: 0, why: { bn: "y দিয়ে শেষ: happier।", en: "Ends in y: happier." } },
+          { w: "interesting", a: 1, why: { bn: "লম্বা শব্দ: more interesting।", en: "A long word: more interesting." } },
+          { w: "cheap", a: 0, why: { bn: "ছোট শব্দ: cheaper।", en: "A short word: cheaper." } },
+          { w: "comfortable", a: 1, why: { bn: "লম্বা শব্দ: more comfortable।", en: "A long word: more comfortable." } },
+          { w: "easy", a: 0, why: { bn: "y দিয়ে শেষ: easier।", en: "Ends in y: easier." } },
+          { w: "famous", a: 1, why: { bn: "দুই মাত্রার শব্দ: more famous।", en: "A two-beat word: more famous." } },
+        ],
+      },
       text: { bn: "দুই বা তার বেশি সিলেবলের শব্দে শব্দটা বদলায় না; আগে more বা the most বসে।", en: "Longer words don't change; put more or the most before them." },
       examples: [
         { blocks: [S("Mitu's phone"), BE("is"), KEY("more", "more", "বেশি"), ADJ("expensive"), KEY("than", "than", "চেয়ে"), O("Rina's")], form: "positive", bn: "মিতুর ফোন রিনারটার চেয়ে বেশি দামি।" },
@@ -59,6 +80,7 @@ export const comparison: Chapter = {
       emoji: "crown",
       scene: { en: "Mitu's camera is good, Sami's is better, and Rina's is the best.", bn: "মিতুর ক্যামেরা ভালো, সামিরটা আরও ভালো, আর রিনারটা সবচেয়ে ভালো।" },
       title: { bn: "নিয়ম মানে না যারা", en: "The irregular ones" },
+      trick: { bn: "গানের মতো বলো: good-better-best, bad-worse-worst, many-more-most। এদের মুখস্থ করতেই হবে।", en: "Say them like a song: good-better-best, bad-worse-worst, many-more-most. These you simply learn by heart." },
       text: { bn: "কয়েকটি শব্দ নিজের মতো বদলায়। এগুলো ছড়ার মতো মুখস্থ করে ফেলো।", en: "A few words change their own way. Learn them like a rhyme." },
       table: [
         ["good → better → best", "ভালো"],
@@ -72,6 +94,7 @@ export const comparison: Chapter = {
       emoji: "victory-hand",
       scene: { en: "Rina is as tall as Sami. This phone is not as cheap as that one.", bn: "রিনা সামির সমান লম্বা। এই ফোনটা ওটার মতো সস্তা নয়।" },
       title: { bn: "সমান সমান: as … as", en: "Equal: as … as" },
+      trick: { bn: "দুই দিকে দুটো as, মাঝে আসল শব্দটা: as tall as। শব্দটা বদলায় না।", en: "Two as on each side, the word in the middle: as tall as. The word itself never changes." },
       text: { bn: "দুটো জিনিস সমান হলে as + মূল শব্দ + as। সমান না হলে not as … as।", en: "Two equal things: as + the plain word + as. Not equal: not as … as." },
       examples: [
         { blocks: [S("Rina"), BE("is"), KEY("as", "as", "সমান"), ADJ("tall"), KEY("as", "as", ""), O("Sami")], form: "positive", bn: "রিনা সামির সমান লম্বা।" },
