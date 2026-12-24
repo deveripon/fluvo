@@ -3,6 +3,7 @@ import { defineCopy } from "@/i18n/copy";
 /** Words on the grammar and reference screens (tenses, verbs, idioms, phrases, mistakes) and their games. */
 export const grammarCopy = defineCopy({
   learn: { bn: "শেখো", en: "Learn" },
+  grammarTab: { bn: "ব্যাকরণ", en: "Grammar" },
   practice: { bn: "অনুশীলন", en: "Practice" },
   listen: { bn: "শোনো: {w}", en: "Listen: {w}" },
   showBn: { bn: "বাংলা দেখতে চাপো", en: "Tap to see the Bangla" },
@@ -80,6 +81,7 @@ export const grammarCopy = defineCopy({
   chaptersSub: { bn: "এক এক করে শেখো, প্রতিটি অধ্যায় ছোট ছোট ধাপে", en: "One at a time, each in small steps" },
   chapterN: { bn: "অধ্যায় {n}", en: "Chapter {n}" },
   chapterDone: { bn: "শেষ", en: "Done" },
+  chaptersFinished: { bn: "{t}টি অধ্যায়ের {n}টি শেষ", en: "{n} of {t} chapters done" },
   nextChapter: { bn: "পরের অধ্যায়: {t}", en: "Next chapter: {t}" },
   storyIntro: { bn: "মিতু ঢাকার একজন ডেভেলপার। তার একদিনের ১২টি দৃশ্যে ১২টি কাল, সবখানে একই ক্রিয়া: write।", en: "Mitu is a developer in Dhaka. Twelve scenes from her day teach the twelve tenses, all with one verb: write." },
   storyStart: { bn: "প্রথম দৃশ্য থেকে শুরু করো", en: "Start with the first scene" },

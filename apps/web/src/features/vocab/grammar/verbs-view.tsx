@@ -33,7 +33,7 @@ export function VerbsView() {
 
   return (
     <>
-      <PageHeader back="/learn" backLabel={c.learn} title={c.verbsTitle} subtitle={c.verbsSub} />
+      <PageHeader back="/learn/grammar" backLabel={c.grammarTab} title={c.verbsTitle} subtitle={c.verbsSub} />
 
       <GameLink href="/quiz/verbs" emoji="running-shoe" title={c.verbsGame} sub={c.verbsGameSub} />
 

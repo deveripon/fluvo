@@ -23,7 +23,7 @@ export function IdiomsView() {
 
   return (
     <>
-      <PageHeader back="/learn" backLabel={c.learn} title={c.idiomsTitle} subtitle={c.idiomsSub} />
+      <PageHeader back="/learn/grammar" backLabel={c.grammarTab} title={c.idiomsTitle} subtitle={c.idiomsSub} />
       <GameLink href="/quiz/idioms" emoji="light-bulb" title={c.idiomsGame} sub={c.idiomsGameSub} />
       <div className="sticky top-[calc(var(--safe-top)+3.5rem)] z-10 -mx-4 mt-4 bg-background px-4 py-2 sm:-mx-6 sm:px-6 lg:top-16">
         <SearchField value={text} onChange={setText} placeholder={c.search} label={c.search} />

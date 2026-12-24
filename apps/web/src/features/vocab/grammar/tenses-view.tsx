@@ -48,7 +48,7 @@ export function TensesView() {
 
   return (
     <>
-      <PageHeader back="/learn" backLabel={c.learn} title={c.tensesTitle} subtitle={c.tensesSub} />
+      <PageHeader back="/learn/grammar" backLabel={c.grammarTab} title={c.tensesTitle} subtitle={c.tensesSub} />
 
       <StructureCard />
       <ForwardLink href={`/learn/tenses/${TENSES[0].id}`} className="pressable mt-2.5 mb-4 flex items-start gap-3 rounded-3xl bg-marigold-soft p-4 text-marigold-ink">

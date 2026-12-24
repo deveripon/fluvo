@@ -2,6 +2,11 @@ import { defineCopy } from "@/i18n/copy";
 
 export const learnCopy = defineCopy({
   title: { bn: "শেখো", en: "Learn" },
+  tabWords: { bn: "শব্দভান্ডার", en: "Vocabulary" },
+  tabGrammar: { bn: "ব্যাকরণ", en: "Grammar" },
+  tabsLabel: { bn: "শেখার বিভাগ", en: "Learn sections" },
+  moreDays: { bn: "আরও দেখাও · {n}টি দিন বাকি", en: "Show more · {n} more days" },
+  grammarSub: { bn: "ছোট ছোট নিয়মে, মিতুর গল্পে আর খেলায় ইংরেজি ব্যাকরণ।", en: "English grammar in small rules, Mitu's story and games." },
   subtitle: { bn: "প্রতিটি দিনের তালিকা এখানে থেকে যায়। প্রতি সকালে নতুন একটি দিন আসে।", en: "Every day's list stays here. A new day arrives each morning." },
   searchHint: { bn: "শব্দ, বাংলা অর্থ বা বাক্য খোঁজো", en: "Search words, meanings or sentences" },
   days: { bn: "দিনগুলো", en: "Your days" },

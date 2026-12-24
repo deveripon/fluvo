@@ -17,7 +17,7 @@ export function MistakesView() {
   const c = useCopy(grammarCopy);
   return (
     <>
-      <PageHeader back="/learn" backLabel={c.learn} title={c.mistakesTitle} subtitle={c.mistakesSub} />
+      <PageHeader back="/learn/grammar" backLabel={c.grammarTab} title={c.mistakesTitle} subtitle={c.mistakesSub} />
       <GameLink href="/quiz/mistakes" emoji="magnifying-glass-tilted-left" title={c.mistakesGame} sub={c.mistakesGameSub} />
       <ul className="mt-4 space-y-2.5 pb-8">
         {MISTAKES.map((m) => (
