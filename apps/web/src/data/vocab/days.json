@@ -10201,5 +10201,542 @@
     "emoji": "mobile-phone-with-arrow"
    }
   ]
+ },
+ {
+  "id": "2026-12-25",
+  "words": [
+   {
+    "id": "2026-12-25-01",
+    "group": "everyday",
+    "en": "exchange gifts",
+    "bn": "উপহার আদান-প্রদান করা",
+    "example": "Every Boro Din our Christian neighbours invite us for cake, and the children exchange gifts.",
+    "exampleBn": "প্রতি বড়দিনে আমাদের খ্রিস্টান প্রতিবেশীরা কেক খেতে দাওয়াত দেন, আর বাচ্চারা একে অপরকে উপহার দেয়।",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-25-02",
+    "group": "everyday",
+    "en": "holiday rush",
+    "bn": "ছুটির সময়ের ভিড়",
+    "example": "Because of the holiday rush, it took us three hours just to get out of Dhaka.",
+    "exampleBn": "ছুটির ভিড়ের কারণে শুধু ঢাকা থেকে বের হতেই আমাদের তিন ঘণ্টা লেগেছে।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-25-03",
+    "group": "everyday",
+    "en": "stay in",
+    "bn": "বাসায় থাকা, বাইরে না যাওয়া",
+    "example": "It's too cold to go anywhere tonight, so let's just stay in and watch a movie.",
+    "exampleBn": "আজ রাতে কোথাও যাওয়ার জন্য অনেক ঠান্ডা, তাই চলো বাসায় থেকে একটা মুভি দেখি।",
+    "emoji": "television"
+   },
+   {
+    "id": "2026-12-25-04",
+    "group": "everyday",
+    "en": "sleep in",
+    "bn": "(ছুটির দিনে) দেরি করে ঘুম থেকে ওঠা",
+    "example": "Tomorrow is a holiday, so I'm going to sleep in; please don't wake me before ten.",
+    "exampleBn": "কাল ছুটি, তাই আমি দেরি করে উঠব; দয়া করে দশটার আগে আমাকে ডেকো না।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2026-12-25-05",
+    "group": "everyday",
+    "en": "packed",
+    "bn": "লোকে ঠাসা, ভিড়ে ভরা",
+    "example": "Hatirjheel was packed last night; we could barely find a place to stand.",
+    "exampleBn": "কাল রাতে হাতিরঝিল লোকে ঠাসা ছিল; দাঁড়ানোর জায়গাও প্রায় পাইনি।",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2026-12-25-06",
+    "group": "everyday",
+    "en": "fair",
+    "bn": "মেলা (যেমন বাণিজ্য মেলা, বইমেলা)",
+    "example": "The trade fair starts on the first of January, and Ammu wants to buy a new blender there.",
+    "exampleBn": "বাণিজ্য মেলা জানুয়ারির এক তারিখে শুরু হচ্ছে, আর আম্মু সেখান থেকে একটা নতুন ব্লেন্ডার কিনতে চান।",
+    "emoji": "balloon"
+   },
+   {
+    "id": "2026-12-25-07",
+    "group": "everyday",
+    "en": "entry fee",
+    "bn": "প্রবেশ মূল্য, ঢোকার টিকিটের দাম",
+    "example": "The entry fee for the park is only fifty taka, but the rides cost extra.",
+    "exampleBn": "পার্কে ঢোকার টিকিট মাত্র পঞ্চাশ টাকা, কিন্তু রাইডগুলোর জন্য আলাদা টাকা লাগে।",
+    "emoji": "admission-tickets"
+   },
+   {
+    "id": "2026-12-25-08",
+    "group": "everyday",
+    "en": "have someone over",
+    "bn": "কাউকে বাসায় দাওয়াত দিয়ে আনা",
+    "example": "We're having my old school friends over for dinner on Friday, so I need to clean the flat.",
+    "exampleBn": "শুক্রবার স্কুলের পুরোনো বন্ধুদের রাতের খাবারে বাসায় দাওয়াত দিয়েছি, তাই ফ্ল্যাটটা পরিষ্কার করতে হবে।",
+    "emoji": "house"
+   },
+   {
+    "id": "2026-12-25-09",
+    "group": "everyday",
+    "en": "festive",
+    "bn": "উৎসবমুখর, উৎসবের আমেজে ভরা",
+    "example": "With all the lights and the music for the wedding, our whole lane looks festive tonight.",
+    "exampleBn": "বিয়ের এত বাতি আর গানবাজনায় আজ রাতে আমাদের পুরো গলিটা উৎসবমুখর লাগছে।",
+    "emoji": "party-popper"
+   },
+   {
+    "id": "2026-12-25-10",
+    "group": "everyday",
+    "en": "admission test",
+    "bn": "ভর্তি পরীক্ষা",
+    "example": "My cousin is preparing day and night for the university admission test.",
+    "exampleBn": "আমার কাজিন বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষার জন্য দিনরাত প্রস্তুতি নিচ্ছে।",
+    "emoji": "graduation-cap"
+   },
+   {
+    "id": "2026-12-25-11",
+    "group": "everyday",
+    "en": "coaching centre",
+    "bn": "কোচিং সেন্টার",
+    "example": "Every evening the road outside the coaching centre is full of parents waiting for their kids.",
+    "exampleBn": "প্রতি সন্ধ্যায় কোচিং সেন্টারের সামনের রাস্তা বাচ্চাদের জন্য অপেক্ষা করা অভিভাবকে ভরে থাকে।",
+    "emoji": "school"
+   },
+   {
+    "id": "2026-12-25-12",
+    "group": "everyday",
+    "en": "syllabus",
+    "bn": "সিলেবাস, পাঠ্যসূচি",
+    "example": "My little brother hasn't even finished half the syllabus, and his exam is next week.",
+    "exampleBn": "আমার ছোট ভাই সিলেবাসের অর্ধেকও শেষ করেনি, অথচ ওর পরীক্ষা সামনের সপ্তাহে।",
+    "emoji": "open-book"
+   },
+   {
+    "id": "2026-12-25-13",
+    "group": "everyday",
+    "en": "tuition fees",
+    "bn": "পড়াশোনার বেতন, টিউশন ফি",
+    "example": "The tuition fees at private universities go up almost every year.",
+    "exampleBn": "প্রাইভেট বিশ্ববিদ্যালয়গুলোর টিউশন ফি প্রায় প্রতি বছরই বাড়ে।",
+    "emoji": "receipt"
+   },
+   {
+    "id": "2026-12-25-14",
+    "group": "everyday",
+    "en": "cram",
+    "bn": "পরীক্ষার ঠিক আগে তাড়াহুড়ো করে একসাথে সব পড়া",
+    "example": "He never studies during the year and then crams the night before every exam.",
+    "exampleBn": "সে সারা বছর পড়ে না, তারপর প্রতিটা পরীক্ষার আগের রাতে একসাথে সব পড়ে ফেলার চেষ্টা করে।",
+    "emoji": "books"
+   },
+   {
+    "id": "2026-12-25-15",
+    "group": "everyday",
+    "en": "full marks",
+    "bn": "পূর্ণ নম্বর",
+    "example": "My little sister got full marks in maths, so we're taking her out for ice cream.",
+    "exampleBn": "আমার ছোট বোন অঙ্কে পুরো নম্বর পেয়েছে, তাই আমরা ওকে আইসক্রিম খাওয়াতে নিয়ে যাচ্ছি।",
+    "emoji": "hundred-points"
+   },
+   {
+    "id": "2026-12-25-16",
+    "group": "everyday",
+    "en": "drop out",
+    "bn": "(পড়াশোনা) মাঝপথে ছেড়ে দেওয়া",
+    "example": "He dropped out of college to support his family after his father passed away.",
+    "exampleBn": "বাবা মারা যাওয়ার পর পরিবারকে সাহায্য করতে সে কলেজ ছেড়ে দিয়েছিল।",
+    "emoji": "man-student"
+   },
+   {
+    "id": "2026-12-25-17",
+    "group": "everyday",
+    "en": "brush up on",
+    "bn": "(ভুলে যাওয়া দক্ষতা) আবার ঝালিয়ে নেওয়া",
+    "example": "I'm brushing up on my driving before I take Abbu's car to the village next week.",
+    "exampleBn": "সামনের সপ্তাহে আব্বুর গাড়ি নিয়ে গ্রামে যাওয়ার আগে আমি আমার ড্রাইভিংটা একটু ঝালিয়ে নিচ্ছি।",
+    "emoji": "pencil"
+   },
+   {
+    "id": "2026-12-25-18",
+    "group": "everyday",
+    "en": "get engaged",
+    "bn": "বাগদান হওয়া, এনগেজমেন্ট হওয়া",
+    "example": "My best friend got engaged last Friday, and the wedding is in February.",
+    "exampleBn": "গত শুক্রবার আমার সবচেয়ে কাছের বন্ধুর এনগেজমেন্ট হয়েছে, আর বিয়ে ফেব্রুয়ারিতে।",
+    "emoji": "gem-stone"
+   },
+   {
+    "id": "2026-12-25-19",
+    "group": "everyday",
+    "en": "arranged marriage",
+    "bn": "পারিবারিকভাবে ঠিক করা বিয়ে",
+    "example": "My parents had an arranged marriage, but they're closer than most couples I know.",
+    "exampleBn": "আমার বাবা-মায়ের বিয়ে পারিবারিকভাবে হয়েছিল, কিন্তু আমার চেনা বেশিরভাগ দম্পতির চেয়ে ওনারা একে অপরের বেশি কাছের।",
+    "emoji": "red-heart"
+   },
+   {
+    "id": "2026-12-25-20",
+    "group": "everyday",
+    "en": "let someone down",
+    "bn": "কাউকে হতাশ করা, কথা রাখতে না পারা",
+    "example": "I promised Ammu I'd be home for dinner, and I don't want to let her down again.",
+    "exampleBn": "আম্মুকে কথা দিয়েছি রাতের খাবারের সময় বাসায় থাকব, আর আমি আবার ওনাকে হতাশ করতে চাই না।",
+    "emoji": "broken-heart"
+   },
+   {
+    "id": "2026-12-25-21",
+    "group": "everyday",
+    "en": "look up to",
+    "bn": "(কাউকে) শ্রদ্ধা করা, আদর্শ মনে করা",
+    "example": "My younger brother really looks up to our uncle, who's a doctor in Sylhet.",
+    "exampleBn": "আমার ছোট ভাই আমাদের মামাকে খুব আদর্শ মনে করে, যিনি সিলেটে ডাক্তার।",
+    "emoji": "glowing-star"
+   },
+   {
+    "id": "2026-12-25-22",
+    "group": "everyday",
+    "en": "stay over",
+    "bn": "(কারো বাসায়) রাতে থেকে যাওয়া",
+    "example": "It's too late to go back to Uttara now, so why don't you stay over tonight?",
+    "exampleBn": "এখন উত্তরায় ফেরার জন্য অনেক রাত হয়ে গেছে, তাই আজ রাতটা এখানে থেকে যাও না?",
+    "emoji": "crescent-moon"
+   },
+   {
+    "id": "2026-12-25-23",
+    "group": "everyday",
+    "en": "supportive",
+    "bn": "পাশে থাকে এমন, সাহস জোগায় এমন",
+    "example": "My parents were really supportive when I decided to study computer science instead of medicine.",
+    "exampleBn": "আমি যখন মেডিকেলের বদলে কম্পিউটার সায়েন্স পড়ার সিদ্ধান্ত নিলাম, তখন আমার বাবা-মা পুরোপুরি পাশে ছিলেন।",
+    "emoji": "raising-hands"
+   },
+   {
+    "id": "2026-12-25-24",
+    "group": "everyday",
+    "en": "breadwinner",
+    "bn": "সংসারের উপার্জনকারী",
+    "example": "Since Abbu retired, my elder brother has been the main breadwinner of the family.",
+    "exampleBn": "আব্বু অবসর নেওয়ার পর থেকে বড় ভাই-ই পরিবারের মূল উপার্জনকারী।",
+    "emoji": "money-bag"
+   },
+   {
+    "id": "2026-12-25-25",
+    "group": "everyday",
+    "en": "close-knit",
+    "bn": "ঘনিষ্ঠ, একে অপরের সাথে খুব মিলেমিশে থাকা",
+    "example": "We're a close-knit family; all my cousins grew up in the same building in Old Dhaka.",
+    "exampleBn": "আমরা খুব ঘনিষ্ঠ একটা পরিবার; আমার সব কাজিন পুরান ঢাকার একই বিল্ডিংয়ে বড় হয়েছে।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-25-26",
+    "group": "speaking",
+    "en": "It's a deal",
+    "bn": "ঠিক আছে, পাকা কথা (কোনো প্রস্তাবে রাজি হলে)",
+    "example": "Fine, I'll drive and you'll pay for the fuel — it's a deal.",
+    "exampleBn": "ঠিক আছে, আমি গাড়ি চালাব আর তুমি তেলের টাকা দেবে — পাকা কথা।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-25-27",
+    "group": "speaking",
+    "en": "I'll take your word for it",
+    "bn": "তোমার কথা বিশ্বাস করে নিচ্ছি",
+    "example": "If you say the new kacchi place is better than our usual one, I'll take your word for it.",
+    "exampleBn": "তুমি যদি বলো নতুন কাচ্চির দোকানটা আমাদের সবসময়ের দোকানের চেয়ে ভালো, তাহলে তোমার কথা মেনে নিলাম।",
+    "emoji": "check-mark-button"
+   },
+   {
+    "id": "2026-12-25-28",
+    "group": "speaking",
+    "en": "not my cup of tea",
+    "bn": "আমার পছন্দের জিনিস না (ভদ্রভাবে অপছন্দ বলা)",
+    "example": "Horror films aren't really my cup of tea, so you all go ahead without me.",
+    "exampleBn": "হরর সিনেমা আমার তেমন পছন্দের না, তাই তোমরা আমাকে ছাড়াই যাও।",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-25-29",
+    "group": "speaking",
+    "en": "I see where you're coming from",
+    "bn": "তুমি কেন এমন বলছ সেটা বুঝতে পারছি (দ্বিমত করার আগে নরম করে বলা)",
+    "example": "I see where you're coming from, but moving to Gazipur would double my commute.",
+    "exampleBn": "তুমি কেন এমন বলছ বুঝতে পারছি, কিন্তু গাজীপুরে গেলে আমার যাতায়াতের সময় দ্বিগুণ হয়ে যাবে।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-25-30",
+    "group": "speaking",
+    "en": "Any chance you could…?",
+    "bn": "…করে দিতে পারবে কি? (হালকাভাবে অনুরোধ করা)",
+    "example": "Any chance you could pick up some eggs on your way home?",
+    "exampleBn": "বাসায় ফেরার পথে কয়েকটা ডিম নিয়ে আসতে পারবে কি?",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-25-31",
+    "group": "speaking",
+    "en": "Speak of the devil",
+    "bn": "নাম নিতেই হাজির (যার কথা হচ্ছিল সে চলে এলে বলা হয়)",
+    "example": "Speak of the devil — we were just talking about Rafi's new bike, and here he is.",
+    "exampleBn": "নাম নিতেই হাজির — আমরা এইমাত্র রাফির নতুন বাইক নিয়ে কথা বলছিলাম, আর ও চলে এসেছে।",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2026-12-25-32",
+    "group": "speaking",
+    "en": "What a coincidence!",
+    "bn": "কী কাকতালীয় ব্যাপার!",
+    "example": "What a coincidence — I was just about to call you when your message came!",
+    "exampleBn": "কী কাকতালীয় — আমি তোমাকে ফোন দিতেই যাচ্ছিলাম, আর তখনই তোমার মেসেজ এলো!",
+    "emoji": "game-die"
+   },
+   {
+    "id": "2026-12-25-33",
+    "group": "speaking",
+    "en": "Keep it up!",
+    "bn": "এভাবেই চালিয়ে যাও!",
+    "example": "Your English has improved so much this year — keep it up!",
+    "exampleBn": "এ বছর তোমার ইংরেজি অনেক ভালো হয়েছে — এভাবেই চালিয়ে যাও!",
+    "emoji": "clapping-hands"
+   },
+   {
+    "id": "2026-12-25-34",
+    "group": "speaking",
+    "en": "As a matter of fact",
+    "bn": "আসলে (অবাক করা বা বাড়তি তথ্য দিতে)",
+    "example": "As a matter of fact, I've never been to Cox's Bazar, even though I've lived in Bangladesh all my life.",
+    "exampleBn": "আসলে, সারাজীবন বাংলাদেশে থেকেও আমি কখনো কক্সবাজার যাইনি।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-25-35",
+    "group": "speaking",
+    "en": "Help yourself",
+    "bn": "নিজে নিয়ে নাও (খাবার ইত্যাদি)",
+    "example": "There's tea and cake on the table, so please help yourself.",
+    "exampleBn": "টেবিলে চা আর কেক আছে, নিজে নিয়ে নিন।",
+    "emoji": "curry-rice"
+   },
+   {
+    "id": "2026-12-25-36",
+    "group": "verbs",
+    "en": "overthink",
+    "bn": "অতিরিক্ত ভাবা, বেশি দুশ্চিন্তা করা",
+    "example": "Don't overthink it; just call her and say sorry.",
+    "exampleBn": "এটা নিয়ে এত বেশি ভেবো না; শুধু ওকে ফোন দিয়ে সরি বলো।",
+    "emoji": "thought-balloon",
+    "forms": "overthink – overthought – overthought"
+   },
+   {
+    "id": "2026-12-25-37",
+    "group": "verbs",
+    "en": "proofread",
+    "bn": "ভুল ধরার জন্য খুঁটিয়ে পড়া",
+    "example": "Can you proofread the wedding card before we send it to the printer?",
+    "exampleBn": "প্রেসে পাঠানোর আগে বিয়ের কার্ডটা একটু পড়ে দেখবে, কোনো ভুল আছে কিনা?",
+    "emoji": "magnifying-glass-tilted-left",
+    "forms": "proofread – proofread – proofread"
+   },
+   {
+    "id": "2026-12-25-38",
+    "group": "verbs",
+    "en": "bind",
+    "bn": "বাঁধাই করা; বাঁধা",
+    "example": "I got my thesis bound at Nilkhet for just three hundred taka.",
+    "exampleBn": "আমি নীলক্ষেত থেকে মাত্র তিনশো টাকায় আমার থিসিস বাঁধাই করিয়েছি।",
+    "emoji": "closed-book",
+    "forms": "bind – bound – bound"
+   },
+   {
+    "id": "2026-12-25-39",
+    "group": "verbs",
+    "en": "telecast",
+    "bn": "টিভিতে সম্প্রচার করা",
+    "example": "The final will be telecast live tonight, so let's watch it at Mamun's place.",
+    "exampleBn": "ফাইনাল আজ রাতে সরাসরি সম্প্রচার হবে, তাই চলো মামুনের বাসায় গিয়ে দেখি।",
+    "emoji": "satellite-antenna",
+    "forms": "telecast – telecast – telecast"
+   },
+   {
+    "id": "2026-12-25-40",
+    "group": "verbs",
+    "en": "spring",
+    "bn": "লাফিয়ে ওঠা; (spring up) হঠাৎ গজিয়ে ওঠা",
+    "example": "New cafés have sprung up all over Mirpur in the last two years.",
+    "exampleBn": "গত দুই বছরে মিরপুরের সব জায়গায় নতুন নতুন ক্যাফে গজিয়ে উঠেছে।",
+    "emoji": "seedling",
+    "forms": "spring – sprang – sprung"
+   },
+   {
+    "id": "2026-12-25-41",
+    "group": "verbs",
+    "en": "retell",
+    "bn": "আবার বলা, নতুন করে বলা",
+    "example": "Nanu has retold the story of her wedding so many times that we all know it by heart.",
+    "exampleBn": "নানু তাঁর বিয়ের গল্প এতবার বলেছেন যে আমাদের সবার মুখস্থ হয়ে গেছে।",
+    "emoji": "speaking-head",
+    "forms": "retell – retold – retold"
+   },
+   {
+    "id": "2026-12-25-42",
+    "group": "verbs",
+    "en": "handwrite",
+    "bn": "হাতে লেখা",
+    "example": "My niece handwrote a thank-you card for her class teacher on the last day of school.",
+    "exampleBn": "স্কুলের শেষ দিনে আমার ভাগ্নি তার ক্লাস টিচারের জন্য হাতে লিখে একটা ধন্যবাদ কার্ড বানিয়েছে।",
+    "emoji": "writing-hand",
+    "forms": "handwrite – handwrote – handwritten"
+   },
+   {
+    "id": "2026-12-25-43",
+    "group": "verbs",
+    "en": "overshoot",
+    "bn": "(বাজেট বা সীমা) ছাড়িয়ে যাওয়া",
+    "example": "We overshot our wedding shopping budget by almost twenty thousand taka.",
+    "exampleBn": "বিয়ের কেনাকাটায় আমরা বাজেটের চেয়ে প্রায় বিশ হাজার টাকা বেশি খরচ করে ফেলেছি।",
+    "emoji": "chart-increasing",
+    "forms": "overshoot – overshot – overshot"
+   },
+   {
+    "id": "2026-12-25-44",
+    "group": "verbs",
+    "en": "rerun",
+    "bn": "(অনুষ্ঠান) আবার প্রচার করা; আবার চালানো",
+    "example": "BTV is rerunning Humayun Ahmed's old dramas, and Ammu doesn't miss a single episode.",
+    "exampleBn": "বিটিভি হুমায়ূন আহমেদের পুরোনো নাটকগুলো আবার দেখাচ্ছে, আর আম্মু একটা পর্বও মিস করেন না।",
+    "emoji": "film-projector",
+    "forms": "rerun – reran – rerun"
+   },
+   {
+    "id": "2026-12-25-45",
+    "group": "verbs",
+    "en": "overwrite",
+    "bn": "(ফাইল বা ছবি) মুছে তার জায়গায় নতুনটা বসিয়ে দেওয়া",
+    "example": "Be careful, because restoring that old backup will overwrite all the photos from the wedding.",
+    "exampleBn": "সাবধান, পুরোনো ব্যাকআপটা ফিরিয়ে আনলে বিয়ের সব ছবি মুছে গিয়ে তার জায়গায় পুরোনোগুলো বসে যাবে।",
+    "emoji": "mobile-phone",
+    "forms": "overwrite – overwrote – overwritten"
+   },
+   {
+    "id": "2026-12-25-46",
+    "group": "work",
+    "en": "good catch",
+    "bn": "ভালো ধরেছ (কেউ ভুল বা সমস্যা খুঁজে পেলে বলা হয়)",
+    "example": "Good catch on the timezone bug; I'd never have noticed that.",
+    "exampleBn": "টাইমজোনের বাগটা ভালো ধরেছ; আমি কখনোই খেয়াল করতাম না।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-25-47",
+    "group": "work",
+    "en": "parking lot",
+    "bn": "(মিটিংয়ে) পরে আলোচনার জন্য তুলে রাখা বিষয়ের তালিকা",
+    "example": "Let's put the pricing question in the parking lot and come back to it at the end.",
+    "exampleBn": "দামের প্রশ্নটা আপাতত পরে আলোচনার তালিকায় রাখি, শেষে আবার এটায় ফিরব।",
+    "emoji": "pushpin"
+   },
+   {
+    "id": "2026-12-25-48",
+    "group": "work",
+    "en": "EOD",
+    "bn": "দিনের শেষে (end of day-এর সংক্ষেপ)",
+    "example": "I'll send you the updated build by EOD, before I log off.",
+    "exampleBn": "লগ অফ করার আগে, দিনের শেষেই তোমাকে আপডেট করা বিল্ডটা পাঠিয়ে দেব।",
+    "emoji": "hourglass-done"
+   },
+   {
+    "id": "2026-12-25-49",
+    "group": "work",
+    "en": "definition of done",
+    "bn": "একটা কাজ কখন 'শেষ' ধরা হবে, টিমের ঠিক করা সেই শর্তগুলো",
+    "example": "According to our definition of done, a ticket isn't finished until it has tests and has been reviewed.",
+    "exampleBn": "আমাদের ঠিক করা শর্ত অনুযায়ী, টেস্ট লেখা আর রিভিউ না হওয়া পর্যন্ত কোনো টিকিট শেষ ধরা হয় না।",
+    "emoji": "clipboard"
+   },
+   {
+    "id": "2026-12-25-50",
+    "group": "work",
+    "en": "known issue",
+    "bn": "জানা সমস্যা (টিম জানে, ঠিক করা এখনো বাকি)",
+    "example": "Slow loading on older Android phones is a known issue, and we're fixing it in the next release.",
+    "exampleBn": "পুরোনো অ্যান্ড্রয়েড ফোনে ধীরে লোড হওয়াটা আমাদের জানা সমস্যা, আর পরের রিলিজে আমরা এটা ঠিক করছি।",
+    "emoji": "warning"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-25-s01",
+    "en": "Who are all these gifts for? Are we going to someone's wedding this weekend?",
+    "bn": "এত উপহার কার জন্য? এই সপ্তাহে কারো বিয়েতে যাচ্ছি নাকি?",
+    "note": "Question ending with a preposition: Who … for? (who will get something)",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-25-s02",
+    "en": "The kids really enjoyed themselves at the fair, even though it was packed.",
+    "bn": "মেলায় অনেক ভিড় থাকলেও বাচ্চারা খুব মজা করেছে।",
+    "note": "Reflexive pronoun: enjoy + yourself or themselves (have a good time)",
+    "emoji": "balloon"
+   },
+   {
+    "id": "2026-12-25-s03",
+    "en": "Rina and I have known each other since primary school, and we still meet every winter.",
+    "bn": "রিনা আর আমি প্রাইমারি স্কুল থেকে একে অপরকে চিনি, আর এখনো প্রতি শীতে দেখা করি।",
+    "note": "each other (two people do the same thing to one another)",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-25-s04",
+    "en": "Keep some cash with you in case the card machine at the shop isn't working.",
+    "bn": "দোকানের কার্ড মেশিন কাজ না করলে লাগতে পারে, তাই সাথে কিছু নগদ টাকা রাখো।",
+    "note": "in case + present simple (do something now because something might happen)",
+    "emoji": "credit-card"
+   },
+   {
+    "id": "2026-12-25-s05",
+    "en": "I wish our neighbours would turn their music down after midnight.",
+    "bn": "ইশ, পাশের বাসার লোকেরা যদি মাঝরাতের পর গানটা একটু আস্তে করত!",
+    "note": "wish + would + verb (you want someone to change what they do)",
+    "emoji": "musical-note"
+   },
+   {
+    "id": "2026-12-25-s06",
+    "en": "My nephew isn't very interested in studying, but he's brilliant at fixing phones.",
+    "bn": "আমার ভাগ্নের পড়াশোনায় তেমন আগ্রহ নেই, কিন্তু ফোন সারাতে সে দারুণ।",
+    "note": "Adjective + preposition + verb-ing (interested in studying, good at fixing)",
+    "emoji": "mobile-phone"
+   },
+   {
+    "id": "2026-12-25-s07",
+    "en": "Despite studying all night, he still couldn't remember half the answers in the exam.",
+    "bn": "সারা রাত পড়েও পরীক্ষায় সে অর্ধেক উত্তরই মনে করতে পারেনি।",
+    "note": "Despite + verb-ing (a result you didn't expect)",
+    "emoji": "books"
+   },
+   {
+    "id": "2026-12-25-s08",
+    "en": "What a lovely surprise! I didn't expect you to come all the way from Chattogram.",
+    "bn": "কী সুন্দর একটা সারপ্রাইজ! আমি ভাবিনি তুমি এত দূর চট্টগ্রাম থেকে চলে আসবে।",
+    "note": "Exclamation: What a + adjective + noun! (a strong feeling)",
+    "emoji": "party-popper"
+   },
+   {
+    "id": "2026-12-25-s09",
+    "en": "Let's deploy after nine at night so as not to disturb users during peak hours.",
+    "bn": "পিক আওয়ারে ব্যবহারকারীদের যেন কোনো সমস্যা না হয়, সেজন্য চলো রাত নয়টার পরে ডিপ্লয় করি।",
+    "note": "so as not to + verb (the purpose is to avoid something)",
+    "emoji": "rocket"
+   },
+   {
+    "id": "2026-12-25-s10",
+    "en": "We can add the export feature this sprint, provided the client approves the design by Wednesday.",
+    "bn": "ক্লায়েন্ট যদি বুধবারের মধ্যে ডিজাইন অনুমোদন দেয়, শুধু তাহলেই আমরা এই স্প্রিন্টে এক্সপোর্ট ফিচারটা যোগ করতে পারব।",
+    "note": "provided (that) + present simple (only if this condition is met)",
+    "emoji": "calendar"
+   }
+  ]
  }
 ]
