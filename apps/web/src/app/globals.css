@@ -223,6 +223,9 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "kern";
+    /* Nothing may make the page wider than the screen: one long label made phones shrink the
+       whole app to fit it (Ripon, 24 Dec 2026). clip, unlike hidden, keeps sticky bars working. */
+    overflow-x: clip;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

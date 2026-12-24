@@ -44,7 +44,7 @@ export function SentenceCard({ sentence, showDay, status }: { sentence: Sentence
         <div className="min-w-0 flex-1">
           <p className="font-paper text-[17px] leading-snug font-medium">{sentence.en}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <Pill tone="lagoon" className="h-auto min-h-6 py-0.5 whitespace-normal">
+            <Pill tone="lagoon" className="h-auto min-h-6 max-w-full shrink rounded-xl py-0.5 text-left break-words whitespace-normal">
               {sentence.note}
             </Pill>
             {showDay && <span className="num text-[12px] text-muted-foreground">{fill(c.dayShort, { n: fmt.num(sentence.dayNo) })}</span>}
