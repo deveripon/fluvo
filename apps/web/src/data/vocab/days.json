@@ -10738,5 +10738,542 @@
     "emoji": "calendar"
    }
   ]
+ },
+ {
+  "id": "2026-12-26",
+  "words": [
+   {
+    "id": "2026-12-26-01",
+    "group": "everyday",
+    "en": "wipe down",
+    "bn": "(টেবিল, তাক ইত্যাদি) কাপড় দিয়ে ভালো করে মুছে ফেলা",
+    "example": "Can you wipe down the dining table? There's dal all over it.",
+    "exampleBn": "ডাইনিং টেবিলটা একটু মুছে দেবে? পুরো টেবিলে ডাল পড়ে আছে।",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2026-12-26-02",
+    "group": "everyday",
+    "en": "scrub",
+    "bn": "ঘষে ঘষে মাজা, জোরে ঘষে পরিষ্কার করা",
+    "example": "I had to scrub the bathroom floor for half an hour to get rid of the yellow stains.",
+    "exampleBn": "হলুদ দাগগুলো তুলতে আমাকে আধা ঘণ্টা ধরে বাথরুমের মেঝে ঘষে ঘষে মাজতে হয়েছে।",
+    "emoji": "flexed-biceps"
+   },
+   {
+    "id": "2026-12-26-03",
+    "group": "everyday",
+    "en": "spotless",
+    "bn": "একদম ঝকঝকে পরিষ্কার, কোথাও একটুও ময়লা নেই",
+    "example": "Ammu keeps the kitchen spotless, even when she's cooking for twenty guests.",
+    "exampleBn": "বিশজন মেহমানের জন্য রান্না করার সময়ও আম্মু রান্নাঘরটা একদম ঝকঝকে পরিষ্কার রাখেন।",
+    "emoji": "gem-stone"
+   },
+   {
+    "id": "2026-12-26-04",
+    "group": "everyday",
+    "en": "clothesline",
+    "bn": "কাপড় শুকানোর দড়ি",
+    "example": "In this foggy weather, the clothes on the clothesline take two whole days to dry.",
+    "exampleBn": "এই কুয়াশার আবহাওয়ায় দড়িতে মেলা কাপড় শুকাতে পুরো দুই দিন লেগে যায়।",
+    "emoji": "sun"
+   },
+   {
+    "id": "2026-12-26-05",
+    "group": "everyday",
+    "en": "house help",
+    "bn": "বাসার কাজের সহকারী, গৃহকর্মী",
+    "example": "Our house help is off for two days, so we're all sharing the cooking and cleaning.",
+    "exampleBn": "আমাদের বাসার কাজের সহকারী দুই দিনের ছুটিতে, তাই রান্না আর পরিষ্কারের কাজ আমরা সবাই ভাগ করে করছি।",
+    "emoji": "raising-hands"
+   },
+   {
+    "id": "2026-12-26-06",
+    "group": "everyday",
+    "en": "damp",
+    "bn": "স্যাঁতসেঁতে, হালকা ভেজা ভেজা",
+    "example": "The wall behind the wardrobe is always damp, so we can't keep any books there.",
+    "exampleBn": "আলমারির পেছনের দেয়ালটা সবসময় স্যাঁতসেঁতে থাকে, তাই ওখানে কোনো বই রাখা যায় না।",
+    "emoji": "cloud"
+   },
+   {
+    "id": "2026-12-26-07",
+    "group": "everyday",
+    "en": "cockroach",
+    "bn": "তেলাপোকা",
+    "example": "I saw a cockroach in the kitchen cupboard last night, so we're calling pest control on Saturday.",
+    "exampleBn": "কাল রাতে রান্নাঘরের তাকে একটা তেলাপোকা দেখেছি, তাই শনিবার পোকা মারার লোক ডাকছি।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-26-08",
+    "group": "everyday",
+    "en": "overflow",
+    "bn": "উপচে পড়া, ভরে গিয়ে বাইরে পড়ে যাওয়া",
+    "example": "Someone forgot to switch off the pump, and the water tank on the roof overflowed for an hour.",
+    "exampleBn": "কেউ পাম্প বন্ধ করতে ভুলে গিয়েছিল, তাই ছাদের পানির ট্যাংক এক ঘণ্টা ধরে উপচে পড়েছে।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-26-09",
+    "group": "everyday",
+    "en": "move out",
+    "bn": "বাসা ছেড়ে অন্য কোথাও চলে যাওয়া",
+    "example": "We're moving out at the end of January, so I have to tell the landlord this week.",
+    "exampleBn": "আমরা জানুয়ারির শেষে বাসা ছেড়ে দিচ্ছি, তাই এই সপ্তাহেই বাড়িওয়ালাকে জানাতে হবে।",
+    "emoji": "package"
+   },
+   {
+    "id": "2026-12-26-10",
+    "group": "everyday",
+    "en": "shop around",
+    "bn": "কেনার আগে কয়েকটা দোকান ঘুরে দাম যাচাই করা",
+    "example": "Shop around a bit before you buy a fridge; the price can differ by five thousand taka from one showroom to the next.",
+    "exampleBn": "ফ্রিজ কেনার আগে কয়েকটা দোকান ঘুরে দাম যাচাই করে নাও; এক শোরুম থেকে আরেক শোরুমে দামের পার্থক্য পাঁচ হাজার টাকাও হতে পারে।",
+    "emoji": "magnifying-glass-tilted-left"
+   },
+   {
+    "id": "2026-12-26-11",
+    "group": "everyday",
+    "en": "short-change",
+    "bn": "(দাম মেটানোর পর) ইচ্ছে করে বা ভুলে কম টাকা ফেরত দেওয়া",
+    "example": "Always count your change at the bazar; the fish seller short-changed me by fifty taka yesterday.",
+    "exampleBn": "বাজারে সবসময় ফেরত টাকা গুনে নিও; কাল মাছওয়ালা আমাকে পঞ্চাশ টাকা কম ফেরত দিয়েছে।",
+    "emoji": "coin"
+   },
+   {
+    "id": "2026-12-26-12",
+    "group": "everyday",
+    "en": "expiry date",
+    "bn": "মেয়াদ শেষ হওয়ার তারিখ",
+    "example": "Check the expiry date on the milk packet before you put it in the basket.",
+    "exampleBn": "ঝুড়িতে রাখার আগে দুধের প্যাকেটের মেয়াদ শেষের তারিখটা দেখে নাও।",
+    "emoji": "calendar"
+   },
+   {
+    "id": "2026-12-26-13",
+    "group": "everyday",
+    "en": "knock-off",
+    "bn": "নামী ব্র্যান্ডের নকল জিনিস",
+    "example": "The bag looked like the real brand, but it was a knock-off and the strap broke in a week.",
+    "exampleBn": "ব্যাগটা দেখতে আসল ব্র্যান্ডের মতো ছিল, কিন্তু ওটা নকল ছিল, এক সপ্তাহেই ফিতা ছিঁড়ে গেছে।",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2026-12-26-14",
+    "group": "everyday",
+    "en": "dirt cheap",
+    "bn": "একদম পানির দামে, খুবই সস্তা",
+    "example": "Cauliflower is dirt cheap this week; you can get a big one for twenty taka.",
+    "exampleBn": "এই সপ্তাহে ফুলকপি একদম পানির দামে; বিশ টাকাতেই একটা বড় ফুলকপি পাওয়া যাচ্ছে।",
+    "emoji": "label"
+   },
+   {
+    "id": "2026-12-26-15",
+    "group": "everyday",
+    "en": "cost a fortune",
+    "bn": "অনেক টাকা খরচ হওয়া, খুব বেশি দাম পড়া",
+    "example": "The new sofa set cost a fortune, so we're not eating out this month.",
+    "exampleBn": "নতুন সোফা সেটটা কিনতে অনেক টাকা খরচ হয়ে গেছে, তাই এই মাসে আমরা বাইরে খাচ্ছি না।",
+    "emoji": "money-bag"
+   },
+   {
+    "id": "2026-12-26-16",
+    "group": "everyday",
+    "en": "impulse buy",
+    "bn": "আগে থেকে ঠিক না করে হঠাৎ ঝোঁকের বশে কেনা জিনিস",
+    "example": "This smartwatch was an impulse buy; I saw it on sale and couldn't stop myself.",
+    "exampleBn": "এই স্মার্টওয়াচটা হঠাৎ ঝোঁকের বশে কেনা; ছাড়ে দেখে আর নিজেকে সামলাতে পারিনি।",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2026-12-26-17",
+    "group": "everyday",
+    "en": "fresh produce",
+    "bn": "তাজা শাকসবজি আর ফলমূল",
+    "example": "The fresh produce at the Friday market is far better than what the supermarket sells.",
+    "exampleBn": "শুক্রবারের হাটের তাজা শাকসবজি আর ফলমূল সুপারশপের চেয়ে অনেক ভালো।",
+    "emoji": "mango"
+   },
+   {
+    "id": "2026-12-26-18",
+    "group": "everyday",
+    "en": "jaywalk",
+    "bn": "নিয়ম না মেনে যেখানে-সেখানে রাস্তা পার হওয়া",
+    "example": "Please don't jaywalk on Airport Road; use the foot overbridge even if it takes longer.",
+    "exampleBn": "দয়া করে এয়ারপোর্ট রোডে যেখানে-সেখানে রাস্তা পার হয়ো না; সময় বেশি লাগলেও ফুট ওভারব্রিজ ব্যবহার করো।",
+    "emoji": "running-shoe"
+   },
+   {
+    "id": "2026-12-26-19",
+    "group": "everyday",
+    "en": "speed bump",
+    "bn": "স্পিড ব্রেকার; গাড়ির গতি কমাতে রাস্তার উঁচু করা অংশ",
+    "example": "Slow down, there's a speed bump right after the school gate.",
+    "exampleBn": "আস্তে চালাও, স্কুলের গেটের ঠিক পরেই একটা স্পিড ব্রেকার আছে।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2026-12-26-20",
+    "group": "everyday",
+    "en": "head home",
+    "bn": "বাসার দিকে রওনা দেওয়া",
+    "example": "It's getting dark, so I'm going to head home before the evening traffic starts.",
+    "exampleBn": "অন্ধকার হয়ে আসছে, তাই সন্ধ্যার যানজট শুরু হওয়ার আগেই আমি বাসার দিকে রওনা দেব।",
+    "emoji": "house"
+   },
+   {
+    "id": "2026-12-26-21",
+    "group": "everyday",
+    "en": "bumper-to-bumper",
+    "bn": "গাড়ির পেছনে গাড়ি গায়ে গায়ে লেগে আছে এমন (ভীষণ জ্যাম)",
+    "example": "The traffic was bumper-to-bumper from Mohakhali to Banani, so I got off and walked.",
+    "exampleBn": "মহাখালী থেকে বনানী পর্যন্ত গাড়ির পেছনে গাড়ি গায়ে গায়ে লেগে ছিল, তাই আমি নেমে হেঁটে চলে গেলাম।",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2026-12-26-22",
+    "group": "everyday",
+    "en": "shortcut",
+    "bn": "কম সময়ে পৌঁছানোর ছোট রাস্তা",
+    "example": "The rickshaw puller took a shortcut through the lanes behind the market, and we saved fifteen minutes.",
+    "exampleBn": "রিকশাওয়ালা বাজারের পেছনের গলি দিয়ে ছোট রাস্তায় গেল, আর আমাদের পনেরো মিনিট বেঁচে গেল।",
+    "emoji": "high-voltage"
+   },
+   {
+    "id": "2026-12-26-23",
+    "group": "everyday",
+    "en": "hail",
+    "bn": "(রিকশা বা ট্যাক্সি) হাত তুলে ডেকে থামানো",
+    "example": "It's almost impossible to hail an empty rickshaw near New Market after six.",
+    "exampleBn": "সন্ধ্যা ছয়টার পর নিউ মার্কেটের কাছে হাত তুলে একটা খালি রিকশা থামানো প্রায় অসম্ভব।",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2026-12-26-24",
+    "group": "everyday",
+    "en": "pedestrian",
+    "bn": "পথচারী, হেঁটে চলা মানুষ",
+    "example": "With hawkers all over the footpath, pedestrians have no choice but to walk on the road.",
+    "exampleBn": "ফুটপাত জুড়ে হকার থাকায় পথচারীদের রাস্তা দিয়ে হাঁটা ছাড়া আর উপায় থাকে না।",
+    "emoji": "footprints"
+   },
+   {
+    "id": "2026-12-26-25",
+    "group": "everyday",
+    "en": "reckless",
+    "bn": "বেপরোয়া, বিপদের তোয়াক্কা না করা",
+    "example": "The bus driver was so reckless that my mother kept reciting prayers the whole way.",
+    "exampleBn": "বাসের ড্রাইভার এতটাই বেপরোয়াভাবে চালাচ্ছিল যে আম্মু সারা পথ দোয়া পড়ছিলেন।",
+    "emoji": "collision"
+   },
+   {
+    "id": "2026-12-26-26",
+    "group": "speaking",
+    "en": "spot on",
+    "bn": "একদম ঠিক, পুরোপুরি সঠিক",
+    "example": "You were spot on about the weather; it got really cold after sunset.",
+    "exampleBn": "আবহাওয়া নিয়ে তুমি একদম ঠিক বলেছিলে; সূর্য ডোবার পর সত্যিই খুব ঠান্ডা পড়েছে।",
+    "emoji": "bullseye"
+   },
+   {
+    "id": "2026-12-26-27",
+    "group": "speaking",
+    "en": "I beg to differ",
+    "bn": "আমি একমত হতে পারছি না (ভদ্রভাবে দ্বিমত করা)",
+    "example": "You think Old Dhaka biryani is overrated? I beg to differ.",
+    "exampleBn": "তোমার মনে হয় পুরান ঢাকার বিরিয়ানি নিয়ে বাড়াবাড়ি করা হয়? আমি একমত হতে পারছি না।",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2026-12-26-28",
+    "group": "speaking",
+    "en": "Do you reckon…?",
+    "bn": "তোমার কী মনে হয়…? (সহজভাবে কারো ধারণা জানতে চাওয়া)",
+    "example": "Do you reckon the pharmacy downstairs is still open at this hour?",
+    "exampleBn": "তোমার কী মনে হয়, নিচের ফার্মেসিটা এত রাতে এখনো খোলা আছে?",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-26-29",
+    "group": "speaking",
+    "en": "I take it",
+    "bn": "ধরে নিচ্ছি যে… (যা মনে হচ্ছে সেটা মিলিয়ে নেওয়া)",
+    "example": "I take it you've already had dinner? I can see the plates in the sink.",
+    "exampleBn": "ধরে নিচ্ছি তুমি রাতের খাবার খেয়ে ফেলেছ? সিংকে প্লেটগুলো দেখতে পাচ্ছি।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-26-30",
+    "group": "speaking",
+    "en": "That's news to me",
+    "bn": "এটা তো আমি জানতামই না (এইমাত্র প্রথম শুনলাম)",
+    "example": "The gas will be off all day tomorrow? That's news to me.",
+    "exampleBn": "কাল সারা দিন গ্যাস থাকবে না? এটা তো আমি জানতামই না।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-26-31",
+    "group": "speaking",
+    "en": "For what it's worth",
+    "bn": "আমার মতামত যদি কোনো কাজে লাগে (নরম করে নিজের মত দেওয়া)",
+    "example": "For what it's worth, I think the blue shirt looks better on you than the white one.",
+    "exampleBn": "আমার মতামত যদি কোনো কাজে লাগে, আমার মনে হয় সাদাটার চেয়ে নীল শার্টটাতেই তোমাকে বেশি ভালো লাগছে।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-26-32",
+    "group": "speaking",
+    "en": "Admittedly",
+    "bn": "স্বীকার করছি যে, মানতেই হবে যে",
+    "example": "Admittedly, the flat is small, but it's only five minutes from the metro station.",
+    "exampleBn": "মানতেই হবে ফ্ল্যাটটা ছোট, কিন্তু মেট্রো স্টেশন থেকে মাত্র পাঁচ মিনিটের পথ।",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-26-33",
+    "group": "speaking",
+    "en": "in the long run",
+    "bn": "দীর্ঘ মেয়াদে, শেষ পর্যন্ত",
+    "example": "A good pair of shoes costs more, but in the long run it saves you money.",
+    "exampleBn": "ভালো এক জোড়া জুতার দাম বেশি, কিন্তু দীর্ঘ মেয়াদে এতে টাকা বাঁচে।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2026-12-26-34",
+    "group": "speaking",
+    "en": "all of a sudden",
+    "bn": "হঠাৎ করে, কোনো আভাস ছাড়াই",
+    "example": "We were watching TV when, all of a sudden, the whole building went dark.",
+    "exampleBn": "আমরা টিভি দেখছিলাম, তখন হঠাৎ করে পুরো বিল্ডিং অন্ধকার হয়ে গেল।",
+    "emoji": "shooting-star"
+   },
+   {
+    "id": "2026-12-26-35",
+    "group": "speaking",
+    "en": "Out of the question",
+    "bn": "একেবারেই সম্ভব নয়, প্রশ্নই ওঠে না",
+    "example": "Driving to Sylhet in this fog tonight is out of the question; let's leave in the morning.",
+    "exampleBn": "এই কুয়াশায় আজ রাতে গাড়ি চালিয়ে সিলেট যাওয়ার প্রশ্নই ওঠে না; চলো সকালে রওনা দিই।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2026-12-26-36",
+    "group": "verbs",
+    "en": "awake",
+    "bn": "ঘুম থেকে জেগে ওঠা",
+    "example": "I awoke at four in the morning to the sound of the neighbour's generator.",
+    "exampleBn": "ভোর চারটায় পাশের বাসার জেনারেটরের শব্দে আমার ঘুম ভেঙে গেল।",
+    "emoji": "alarm-clock",
+    "forms": "awake – awoke – awoken"
+   },
+   {
+    "id": "2026-12-26-37",
+    "group": "verbs",
+    "en": "wet",
+    "bn": "ভেজানো, ভিজিয়ে দেওয়া",
+    "example": "Her fever was very high, so I wet a towel and kept it on her forehead all night.",
+    "exampleBn": "ওর জ্বর খুব বেশি ছিল, তাই আমি একটা তোয়ালে ভিজিয়ে সারা রাত ওর কপালে রেখেছিলাম।",
+    "emoji": "sleeping-face",
+    "forms": "wet – wet – wet"
+   },
+   {
+    "id": "2026-12-26-38",
+    "group": "verbs",
+    "en": "dwell",
+    "bn": "(dwell on) কোনো খারাপ ঘটনা নিয়ে বারবার ভাবতে থাকা",
+    "example": "You failed one exam; don't dwell on it, just prepare better for the next one.",
+    "exampleBn": "একটা পরীক্ষায় ফেল করেছ; এটা নিয়ে বারবার ভেবো না, পরেরটার জন্য আরও ভালো করে প্রস্তুতি নাও।",
+    "emoji": "thought-balloon",
+    "forms": "dwell – dwelt – dwelt"
+   },
+   {
+    "id": "2026-12-26-39",
+    "group": "verbs",
+    "en": "relight",
+    "bn": "(নিভে যাওয়া আগুন বা চুলা) আবার জ্বালানো",
+    "example": "The gas pressure dropped and the stove went out, so I relit it with a match.",
+    "exampleBn": "গ্যাসের চাপ কমে চুলাটা নিভে গিয়েছিল, তাই দেশলাই দিয়ে আবার জ্বালালাম।",
+    "emoji": "fire",
+    "forms": "relight – relit – relit"
+   },
+   {
+    "id": "2026-12-26-40",
+    "group": "verbs",
+    "en": "refreeze",
+    "bn": "(বরফ গলে যাওয়া খাবার) আবার ফ্রিজে জমানো",
+    "example": "Once the fish has defrosted, don't refreeze it; cook it the same day.",
+    "exampleBn": "মাছের বরফ একবার গলে গেলে আর ফ্রিজে জমিয়ো না; সেদিনই রান্না করে ফেলো।",
+    "emoji": "ice",
+    "forms": "refreeze – refroze – refrozen"
+   },
+   {
+    "id": "2026-12-26-41",
+    "group": "verbs",
+    "en": "remake",
+    "bn": "আবার নতুন করে বানানো",
+    "example": "The tailor remade my panjabi for free because the first one was far too tight.",
+    "exampleBn": "প্রথমটা খুব বেশি টাইট হয়েছিল বলে দর্জি বিনা পয়সায় আমার পাঞ্জাবিটা আবার নতুন করে বানিয়ে দিয়েছে।",
+    "emoji": "straight-ruler",
+    "forms": "remake – remade – remade"
+   },
+   {
+    "id": "2026-12-26-42",
+    "group": "verbs",
+    "en": "oversell",
+    "bn": "যতগুলো আছে তার চেয়ে বেশি (টিকিট বা জিনিস) বিক্রি করে ফেলা",
+    "example": "The bus company had oversold the tickets, so three of us had to sit on stools in the aisle.",
+    "exampleBn": "বাস কোম্পানি সিটের চেয়ে বেশি টিকিট বিক্রি করে ফেলেছিল, তাই আমাদের তিনজনকে মাঝের পথে টুলে বসতে হয়েছে।",
+    "emoji": "admission-tickets",
+    "forms": "oversell – oversold – oversold"
+   },
+   {
+    "id": "2026-12-26-43",
+    "group": "verbs",
+    "en": "undercut",
+    "bn": "অন্যদের চেয়ে কম দামে বিক্রি করা",
+    "example": "The new grocery app is undercutting the corner shops, so half our neighbourhood orders from it now.",
+    "exampleBn": "নতুন গ্রোসারি অ্যাপটা মোড়ের দোকানগুলোর চেয়ে কম দামে বিক্রি করছে, তাই এখন আমাদের এলাকার অর্ধেক মানুষ ওখান থেকেই অর্ডার করে।",
+    "emoji": "chart-decreasing",
+    "forms": "undercut – undercut – undercut"
+   },
+   {
+    "id": "2026-12-26-44",
+    "group": "verbs",
+    "en": "test-drive",
+    "bn": "কেনার আগে (গাড়ি বা বাইক) চালিয়ে দেখা",
+    "example": "My brother test-drove three motorbikes before he finally bought one.",
+    "exampleBn": "শেষ পর্যন্ত একটা কেনার আগে আমার ভাই তিনটা মোটরসাইকেল চালিয়ে দেখেছে।",
+    "emoji": "key",
+    "forms": "test-drive – test-drove – test-driven"
+   },
+   {
+    "id": "2026-12-26-45",
+    "group": "verbs",
+    "en": "regrow",
+    "bn": "আবার গজানো, আবার বেড়ে ওঠা",
+    "example": "We cut the mint plant right down, but it regrew on the balcony in just two weeks.",
+    "exampleBn": "পুদিনা গাছটা আমরা একদম গোড়া থেকে কেটে ফেলেছিলাম, কিন্তু বারান্দায় মাত্র দুই সপ্তাহেই সেটা আবার গজিয়েছে।",
+    "emoji": "seedling",
+    "forms": "regrow – regrew – regrown"
+   },
+   {
+    "id": "2026-12-26-46",
+    "group": "work",
+    "en": "touch on",
+    "bn": "(কোনো বিষয়) অল্প করে উল্লেখ করা, ছুঁয়ে যাওয়া",
+    "example": "In today's client call, I'll just touch on the timeline and leave the budget for Thursday.",
+    "exampleBn": "আজকের ক্লায়েন্ট কলে আমি শুধু টাইমলাইনটা অল্প করে বলব, বাজেটের আলোচনা বৃহস্পতিবারের জন্য রাখব।",
+    "emoji": "pushpin"
+   },
+   {
+    "id": "2026-12-26-47",
+    "group": "work",
+    "en": "huddle",
+    "bn": "অল্প কয়েকজন মিলে ছোট আর তাড়াতাড়ি সেরে ফেলা আলোচনা",
+    "example": "The payment bug is back, so let's have a quick huddle right after standup.",
+    "exampleBn": "পেমেন্টের বাগটা আবার ফিরে এসেছে, তাই স্ট্যান্ডআপের ঠিক পরেই চলো অল্প সময়ের জন্য একসাথে বসে কথা বলি।",
+    "emoji": "busts-in-silhouette"
+   },
+   {
+    "id": "2026-12-26-48",
+    "group": "work",
+    "en": "second pair of eyes",
+    "bn": "কাজটা আরেকজনকে দিয়ে একবার দেখিয়ে নেওয়া, অন্য কারো যাচাই",
+    "example": "This migration touches the orders table, so I'd like a second pair of eyes on it before we merge.",
+    "exampleBn": "এই মাইগ্রেশনটা অর্ডার টেবিলে হাত দেয়, তাই মার্জ করার আগে আমি চাই আরেকজন এটা একবার দেখে দিক।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2026-12-26-49",
+    "group": "work",
+    "en": "overcommit",
+    "bn": "সামর্থ্যের চেয়ে বেশি কাজ করে দেওয়ার কথা দিয়ে ফেলা",
+    "example": "We overcommitted last sprint, so this time let's only take what we can really finish.",
+    "exampleBn": "গত স্প্রিন্টে আমরা সামর্থ্যের চেয়ে বেশি কাজ হাতে নিয়েছিলাম, তাই এবার শুধু ততটুকুই নিই যতটা সত্যিই শেষ করতে পারব।",
+    "emoji": "hourglass-done"
+   },
+   {
+    "id": "2026-12-26-50",
+    "group": "work",
+    "en": "high-level",
+    "bn": "খুঁটিনাটি বাদ দিয়ে মোটা দাগে, সার্বিক",
+    "example": "The client isn't technical, so just give them a high-level overview of how the sync works.",
+    "exampleBn": "ক্লায়েন্ট টেকনিক্যাল নন, তাই সিঙ্ক কীভাবে কাজ করে সেটা খুঁটিনাটি বাদ দিয়ে মোটা দাগে বুঝিয়ে দাও।",
+    "emoji": "world-map"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-26-s01",
+    "en": "Our lane is being dug up again for the new gas line, so rickshaws can't get in this week.",
+    "bn": "নতুন গ্যাস লাইনের জন্য আমাদের গলিটা আবার খোঁড়া হচ্ছে, তাই এই সপ্তাহে রিকশা ঢুকতে পারছে না।",
+    "note": "Present continuous passive: is being + past participle (work that is happening now)",
+    "emoji": "hammer-and-wrench"
+   },
+   {
+    "id": "2026-12-26-s02",
+    "en": "We've only got a little oil and a few onions left, so put them on the bazar list.",
+    "bn": "আমাদের অল্প একটু তেল আর কয়েকটা পেঁয়াজ বাকি আছে, তাই এগুলো বাজারের লিস্টে লিখে রাখো।",
+    "note": "a little + uncountable noun, a few + countable noun (a small amount)",
+    "emoji": "spiral-notepad"
+   },
+   {
+    "id": "2026-12-26-s03",
+    "en": "On the way home, we stopped to buy some guavas from a man selling them by the road.",
+    "bn": "বাসায় ফেরার পথে রাস্তার পাশে এক বিক্রেতার কাছ থেকে কিছু পেয়ারা কিনতে আমরা থামলাম।",
+    "note": "stop + to + verb (stop in order to do something else)",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2026-12-26-s04",
+    "en": "There's hardly any traffic on Friday mornings, so we reached Uttara in twenty minutes.",
+    "bn": "শুক্রবার সকালে রাস্তায় প্রায় কোনো জ্যামই থাকে না, তাই আমরা বিশ মিনিটে উত্তরা পৌঁছে গেলাম।",
+    "note": "hardly any + noun (almost none)",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2026-12-26-s05",
+    "en": "These tomatoes look really fresh. I'll take a kilo, then.",
+    "bn": "টমেটোগুলো দেখতে একদম তাজা। তাহলে এক কেজি দিন।",
+    "note": "will for a decision you make while you're speaking",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-26-s06",
+    "en": "If the AC is too cold, just turn it down a little; there's no need to switch it off.",
+    "bn": "এসি বেশি ঠান্ডা লাগলে একটু কমিয়ে দাও; বন্ধ করার দরকার নেই।",
+    "note": "Phrasal verb with it: turn it down (not turn down it)",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2026-12-26-s07",
+    "en": "Go straight past the mosque, take the second left, and our building is the one with the blue gate.",
+    "bn": "মসজিদ পেরিয়ে সোজা চলে যাও, তারপর বাঁ দিকের দ্বিতীয় রাস্তায় ঢোকো; নীল গেটওয়ালা বিল্ডিংটাই আমাদের।",
+    "note": "Giving directions: imperative + verb (go straight, take the second left)",
+    "emoji": "compass"
+   },
+   {
+    "id": "2026-12-26-s08",
+    "en": "The bus was packed, but I managed to get a window seat after Farmgate.",
+    "bn": "বাসে খুব ভিড় ছিল, কিন্তু ফার্মগেটের পর কোনোরকমে জানালার পাশের একটা সিট পেয়ে গেলাম।",
+    "note": "managed to + verb (you did it even though it was hard)",
+    "emoji": "victory-hand"
+   },
+   {
+    "id": "2026-12-26-s09",
+    "en": "Is there any way we could move the demo to Thursday? Two of our testers are on leave on Wednesday.",
+    "bn": "ডেমোটা কি কোনোভাবে বৃহস্পতিবারে সরানো যায়? বুধবার আমাদের দুজন টেস্টার ছুটিতে থাকবে।",
+    "note": "Is there any way + subject + could + verb? (a polite request when you're not sure it's possible)",
+    "emoji": "calendar"
+   },
+   {
+    "id": "2026-12-26-s10",
+    "en": "Tanvir is in charge of setting up the new server, so check with him before you change anything.",
+    "bn": "নতুন সার্ভার সেটআপের দায়িত্ব তানভীরের, তাই কিছু বদলানোর আগে ওর সাথে কথা বলে নিও।",
+    "note": "be in charge of + verb-ing (who is responsible for a task)",
+    "emoji": "gear"
+   }
+  ]
  }
 ]
