@@ -12886,5 +12886,542 @@
     "emoji": "magnifying-glass-tilted-left"
    }
   ]
+ },
+ {
+  "id": "2026-12-30",
+  "words": [
+   {
+    "id": "2026-12-30-01",
+    "group": "everyday",
+    "en": "countdown",
+    "bn": "কাউন্টডাউন (শূন্যের দিকে উল্টো করে সময় গোনা)",
+    "example": "We'll go up to the rooftop for the countdown just before midnight.",
+    "exampleBn": "মাঝরাতের ঠিক আগে কাউন্টডাউনের জন্য আমরা ছাদে উঠব।",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2026-12-30-02",
+    "group": "everyday",
+    "en": "New Year's resolution",
+    "bn": "নতুন বছরের সংকল্প (নতুন বছরে নিজেকে বদলানোর প্রতিজ্ঞা)",
+    "example": "My New Year's resolution is to read at least one book every month.",
+    "exampleBn": "আমার নতুন বছরের সংকল্প হলো প্রতি মাসে অন্তত একটা বই পড়া।",
+    "emoji": "bullseye"
+   },
+   {
+    "id": "2026-12-30-03",
+    "group": "everyday",
+    "en": "stay up late",
+    "bn": "অনেক রাত পর্যন্ত জেগে থাকা",
+    "example": "The kids can stay up late tomorrow because it's New Year's Eve.",
+    "exampleBn": "কাল থার্টি ফার্স্ট নাইট, তাই বাচ্চারা অনেক রাত পর্যন্ত জেগে থাকতে পারবে।",
+    "emoji": "crescent-moon"
+   },
+   {
+    "id": "2026-12-30-04",
+    "group": "everyday",
+    "en": "throw a party",
+    "bn": "পার্টি দেওয়া / আয়োজন করা",
+    "example": "Our neighbours are throwing a party on the rooftop, and they've invited the whole building.",
+    "exampleBn": "আমাদের প্রতিবেশীরা ছাদে একটা পার্টি দিচ্ছেন, আর পুরো বিল্ডিংয়ের সবাইকে দাওয়াত দিয়েছেন।",
+    "emoji": "party-popper"
+   },
+   {
+    "id": "2026-12-30-05",
+    "group": "everyday",
+    "en": "look back on",
+    "bn": "পেছনে ফিরে তাকানো; অতীতের কথা ভেবে দেখা",
+    "example": "When I look back on this year, I feel proud of how much my English has improved.",
+    "exampleBn": "এই বছরটার দিকে ফিরে তাকালে ইংরেজিতে কতটা উন্নতি করেছি ভেবে গর্ব হয়।",
+    "emoji": "spiral-calendar"
+   },
+   {
+    "id": "2026-12-30-06",
+    "group": "everyday",
+    "en": "highlight",
+    "bn": "সবচেয়ে ভালো বা স্মরণীয় অংশ",
+    "example": "The highlight of my year was taking my parents to Cox's Bazar for the first time.",
+    "exampleBn": "এ বছরের সবচেয়ে স্মরণীয় মুহূর্ত ছিল প্রথমবার আব্বু-আম্মুকে কক্সবাজারে নিয়ে যাওয়া।",
+    "emoji": "glowing-star"
+   },
+   {
+    "id": "2026-12-30-07",
+    "group": "everyday",
+    "en": "make the most of",
+    "bn": "কোনো সুযোগ বা সময়ের পুরোপুরি সদ্ব্যবহার করা",
+    "example": "The weather is lovely today, so let's make the most of it and go for a walk by the lake.",
+    "exampleBn": "আজ আবহাওয়াটা দারুণ, তাই সুযোগটা কাজে লাগিয়ে চলো লেকের পাড়ে একটু হেঁটে আসি।",
+    "emoji": "sun"
+   },
+   {
+    "id": "2026-12-30-08",
+    "group": "everyday",
+    "en": "be into",
+    "bn": "কোনো কিছুর প্রতি খুব আগ্রহ থাকা / খুব পছন্দ করা",
+    "example": "My younger brother is really into music these days; he practises the guitar every evening.",
+    "exampleBn": "আমার ছোট ভাই আজকাল গানবাজনায় খুব মজে আছে; প্রতিদিন সন্ধ্যায় গিটার প্র্যাকটিস করে।",
+    "emoji": "guitar"
+   },
+   {
+    "id": "2026-12-30-09",
+    "group": "everyday",
+    "en": "getaway",
+    "bn": "অল্প কয়েক দিনের জন্য কোথাও বেড়াতে যাওয়া (রুটিন থেকে একটু ছুটি)",
+    "example": "A few of us are planning a weekend getaway to Sreemangal in January.",
+    "exampleBn": "আমরা কয়েকজন বন্ধু মিলে জানুয়ারিতে এক উইকেন্ডে শ্রীমঙ্গল ঘুরে আসার প্ল্যান করছি।",
+    "emoji": "mountain"
+   },
+   {
+    "id": "2026-12-30-10",
+    "group": "everyday",
+    "en": "extended family",
+    "bn": "বড় পরিবার (চাচা, মামা, খালা, কাজিনসহ সব আত্মীয়)",
+    "example": "There are so many cousins in our extended family that I can't remember all their names.",
+    "exampleBn": "আমাদের বড় পরিবারে এত কাজিন যে সবার নাম মনেই রাখতে পারি না।",
+    "emoji": "house"
+   },
+   {
+    "id": "2026-12-30-11",
+    "group": "everyday",
+    "en": "get to know",
+    "bn": "(কাউকে) ভালোভাবে চেনা-জানা",
+    "example": "Come to the wedding with us; it's a great chance to get to know my cousins.",
+    "exampleBn": "আমাদের সাথে বিয়েতে চলো; আমার কাজিনদের ভালোভাবে চেনার এটা দারুণ সুযোগ।",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2026-12-30-12",
+    "group": "everyday",
+    "en": "mutual friend",
+    "bn": "দুজনেরই পরিচিত বন্ধু (কমন ফ্রেন্ড)",
+    "example": "We met through a mutual friend at a birthday party in Mirpur.",
+    "exampleBn": "মিরপুরে এক জন্মদিনের পার্টিতে আমাদের দুজনেরই চেনা এক বন্ধুর মাধ্যমে পরিচয় হয়েছিল।",
+    "emoji": "link"
+   },
+   {
+    "id": "2026-12-30-13",
+    "group": "everyday",
+    "en": "childhood friend",
+    "bn": "ছোটবেলার বন্ধু",
+    "example": "I bumped into a childhood friend at the bazar, and we chatted for almost an hour.",
+    "exampleBn": "বাজারে হঠাৎ ছোটবেলার এক বন্ধুর সাথে দেখা, প্রায় এক ঘণ্টা গল্প করলাম।",
+    "emoji": "kite"
+   },
+   {
+    "id": "2026-12-30-14",
+    "group": "everyday",
+    "en": "lose touch",
+    "bn": "(কারও সাথে) যোগাযোগ হারিয়ে ফেলা",
+    "example": "We lost touch after school, but last month he found me on Facebook.",
+    "exampleBn": "স্কুলের পর আমাদের আর যোগাযোগ ছিল না, কিন্তু গত মাসে ও আমাকে ফেসবুকে খুঁজে পেয়েছে।",
+    "emoji": "envelope"
+   },
+   {
+    "id": "2026-12-30-15",
+    "group": "everyday",
+    "en": "take sides",
+    "bn": "(ঝগড়ায়) কারও পক্ষ নেওয়া",
+    "example": "When my two cousins argue, I try not to take sides.",
+    "exampleBn": "আমার দুই কাজিন যখন ঝগড়া করে, আমি কারও পক্ষ না নেওয়ার চেষ্টা করি।",
+    "emoji": "crossed-swords"
+   },
+   {
+    "id": "2026-12-30-16",
+    "group": "everyday",
+    "en": "open up",
+    "bn": "মন খুলে কথা বলা (নিজের অনুভূতি বা সমস্যা খুলে বলা)",
+    "example": "My little brother doesn't open up easily, so I just sit with him and listen.",
+    "exampleBn": "আমার ছোট ভাই সহজে মন খুলে কথা বলে না, তাই আমি শুধু ওর পাশে বসে শুনি।",
+    "emoji": "speech-balloon"
+   },
+   {
+    "id": "2026-12-30-17",
+    "group": "everyday",
+    "en": "acquaintance",
+    "bn": "পরিচিত মানুষ (ঘনিষ্ঠ বন্ধু নয়)",
+    "example": "He's not really a close friend, just an acquaintance from the tea stall in our area.",
+    "exampleBn": "ও ঠিক কাছের বন্ধু না, আমাদের এলাকার চায়ের দোকানে পরিচয় হওয়া একজন চেনা মানুষ।",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2026-12-30-18",
+    "group": "everyday",
+    "en": "anxious",
+    "bn": "উদ্বিগ্ন; দুশ্চিন্তায় অস্থির",
+    "example": "My mother gets anxious if I don't call her when I reach home late at night.",
+    "exampleBn": "রাতে দেরি করে বাসায় পৌঁছে ফোন না দিলে আম্মু খুব দুশ্চিন্তায় পড়ে যান।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2026-12-30-19",
+    "group": "everyday",
+    "en": "mixed feelings",
+    "bn": "মিশ্র অনুভূতি (একসাথে ভালো আর খারাপ লাগা)",
+    "example": "I have mixed feelings about moving to a new flat; it's bigger, but I'll miss our neighbours.",
+    "exampleBn": "নতুন ফ্ল্যাটে ওঠা নিয়ে আমার মিশ্র অনুভূতি; ফ্ল্যাটটা বড়, কিন্তু প্রতিবেশীদের খুব মিস করব।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-30-20",
+    "group": "everyday",
+    "en": "thrilled",
+    "bn": "দারুণ খুশি; আনন্দে আত্মহারা",
+    "example": "My sister was thrilled when she got a place at Dhaka University.",
+    "exampleBn": "ঢাকা বিশ্ববিদ্যালয়ে ভর্তির সুযোগ পেয়ে আমার বোন আনন্দে আত্মহারা হয়ে গিয়েছিল।",
+    "emoji": "partying-face"
+   },
+   {
+    "id": "2026-12-30-21",
+    "group": "everyday",
+    "en": "touched",
+    "bn": "(কারও আচরণে) মন ছুঁয়ে যাওয়া; আবেগে আপ্লুত",
+    "example": "I was really touched that my old neighbours still remembered my birthday.",
+    "exampleBn": "পুরোনো প্রতিবেশীরা এখনো আমার জন্মদিন মনে রেখেছেন দেখে মনটা সত্যিই ছুঁয়ে গেল।",
+    "emoji": "red-heart"
+   },
+   {
+    "id": "2026-12-30-22",
+    "group": "everyday",
+    "en": "in a bad mood",
+    "bn": "মেজাজ খারাপ থাকা",
+    "example": "Don't ask Abbu for anything right now; he's in a bad mood after sitting in traffic.",
+    "exampleBn": "এখন আব্বুর কাছে কিছু চেয়ো না; জ্যামে বসে থেকে ওনার মেজাজ খারাপ।",
+    "emoji": "cloud-with-lightning"
+   },
+   {
+    "id": "2026-12-30-23",
+    "group": "everyday",
+    "en": "humble",
+    "bn": "বিনয়ী; অহংকারহীন",
+    "example": "Even after becoming a well-known doctor, my uncle is still very humble and kind to everyone.",
+    "exampleBn": "নামকরা ডাক্তার হওয়ার পরও আমার মামা এখনো খুব বিনয়ী, সবার সাথে ভালো ব্যবহার করেন।",
+    "emoji": "lotus"
+   },
+   {
+    "id": "2026-12-30-24",
+    "group": "everyday",
+    "en": "introvert",
+    "bn": "অন্তর্মুখী মানুষ (যে একা বা অল্প মানুষের মাঝে বেশি স্বস্তি পায়)",
+    "example": "I'm a bit of an introvert, so after a big family party I need some quiet time.",
+    "exampleBn": "আমি একটু অন্তর্মুখী, তাই বড় কোনো পারিবারিক অনুষ্ঠানের পর আমার কিছুক্ষণ নিরিবিলি সময় লাগে।",
+    "emoji": "headphone"
+   },
+   {
+    "id": "2026-12-30-25",
+    "group": "everyday",
+    "en": "punctual",
+    "bn": "সময়নিষ্ঠ; ঠিক সময়ে আসে এমন",
+    "example": "My father is so punctual that he gets to every wedding before the hosts are ready.",
+    "exampleBn": "আমার আব্বু এতটাই সময়নিষ্ঠ যে প্রতিটা বিয়েতে আয়োজকরা তৈরি হওয়ার আগেই পৌঁছে যান।",
+    "emoji": "watch"
+   },
+   {
+    "id": "2026-12-30-26",
+    "group": "speaking",
+    "en": "Feel free to…",
+    "bn": "নির্দ্বিধায় …করো (কাউকে স্বাচ্ছন্দ্য দিয়ে বলা)",
+    "example": "Feel free to call me any time if you need help moving house.",
+    "exampleBn": "বাসা বদলাতে কোনো সাহায্য লাগলে যেকোনো সময় নির্দ্বিধায় আমাকে ফোন দিও।",
+    "emoji": "raising-hands"
+   },
+   {
+    "id": "2026-12-30-27",
+    "group": "speaking",
+    "en": "I could do with…",
+    "bn": "…হলে খুব ভালো হতো / এখন …টা খুব দরকার",
+    "example": "It's freezing outside; I could do with a hot cup of tea.",
+    "exampleBn": "বাইরে প্রচণ্ড ঠান্ডা; এক কাপ গরম চা হলে খুব ভালো হতো।",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2026-12-30-28",
+    "group": "speaking",
+    "en": "No pressure",
+    "bn": "কোনো চাপ নেই (চাইলে করো, না চাইলে না)",
+    "example": "Come to the party if you're free, but no pressure.",
+    "exampleBn": "ফ্রি থাকলে পার্টিতে এসো, তবে কোনো চাপ নেই।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2026-12-30-29",
+    "group": "speaking",
+    "en": "Just a thought",
+    "bn": "এমনি একটা ভাবনা বললাম (জোর করছি না)",
+    "example": "We could ask Nanu to stay with us for the winter; just a thought.",
+    "exampleBn": "শীতের কয়েকটা মাস নানুকে আমাদের কাছে এনে রাখতে পারি; এমনি একটা ভাবনা মাথায় এলো।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2026-12-30-30",
+    "group": "speaking",
+    "en": "You shouldn't have!",
+    "bn": "এত কিছু করার কী দরকার ছিল! (উপহার পেয়ে খুশি হয়ে বলা)",
+    "example": "A whole box of sweets? Oh, you shouldn't have!",
+    "exampleBn": "পুরো এক বাক্স মিষ্টি? আহা, এত কিছু আনার কী দরকার ছিল!",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2026-12-30-31",
+    "group": "speaking",
+    "en": "Wish me luck",
+    "bn": "আমার জন্য দোয়া কোরো / শুভকামনা জানাও",
+    "example": "My driving test is tomorrow morning; wish me luck!",
+    "exampleBn": "কাল সকালে আমার ড্রাইভিং টেস্ট; আমার জন্য দোয়া কোরো!",
+    "emoji": "four-leaf-clover"
+   },
+   {
+    "id": "2026-12-30-32",
+    "group": "speaking",
+    "en": "Here's to…!",
+    "bn": "…-এর শুভকামনায়! (টোস্ট বা উল্লাস করে বলা)",
+    "example": "Here's to good health and more time together in the new year!",
+    "exampleBn": "নতুন বছরে সুস্বাস্থ্য আর একসাথে আরও বেশি সময় কাটানোর শুভকামনায়!",
+    "emoji": "fireworks"
+   },
+   {
+    "id": "2026-12-30-33",
+    "group": "speaking",
+    "en": "Can't complain",
+    "bn": "ভালোই আছি, অভিযোগ করার কিছু নেই (কেমন আছ'র উত্তরে)",
+    "example": "I asked Mamun how life was treating him, and he just smiled and said, 'Can't complain.'",
+    "exampleBn": "মামুনকে জিজ্ঞেস করলাম দিনকাল কেমন যাচ্ছে, ও শুধু হেসে বলল, 'ভালোই, অভিযোগ নেই।'",
+    "emoji": "smiling-face-with-sunglasses"
+   },
+   {
+    "id": "2026-12-30-34",
+    "group": "speaking",
+    "en": "As it happens",
+    "bn": "ঘটনাচক্রে (অপ্রত্যাশিত কোনো তথ্য জানাতে)",
+    "example": "As it happens, I'm going to Chattogram on Friday too, so we can travel together.",
+    "exampleBn": "ঘটনাচক্রে আমিও শুক্রবার চট্টগ্রাম যাচ্ছি, তাই আমরা একসাথে যেতে পারি।",
+    "emoji": "game-die"
+   },
+   {
+    "id": "2026-12-30-35",
+    "group": "speaking",
+    "en": "It's not like…",
+    "bn": "এমন তো না যে… (ভুল ধারণা নাকচ করতে)",
+    "example": "It's not like I forgot your birthday; I just couldn't call because my phone was dead.",
+    "exampleBn": "এমন তো না যে তোমার জন্মদিন ভুলে গেছি; ফোনে চার্জ ছিল না বলে কল দিতে পারিনি।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2026-12-30-36",
+    "group": "verbs",
+    "en": "unsay",
+    "bn": "বলা কথা ফিরিয়ে নেওয়া",
+    "example": "I wish I could unsay what I told my brother in anger last night.",
+    "exampleBn": "কাল রাতে রাগের মাথায় ভাইকে যা বলেছি, ইশ, সেটা যদি ফিরিয়ে নিতে পারতাম।",
+    "emoji": "broken-heart",
+    "forms": "unsay – unsaid – unsaid"
+   },
+   {
+    "id": "2026-12-30-37",
+    "group": "verbs",
+    "en": "misspeak",
+    "bn": "মুখ ফসকে ভুল কথা বলে ফেলা",
+    "example": "Sorry, I misspoke; the wedding is on the fifth, not the fourth.",
+    "exampleBn": "দুঃখিত, ভুল বলেছিলাম; বিয়েটা পাঁচ তারিখে, চার তারিখে না।",
+    "emoji": "speaking-head",
+    "forms": "misspeak – misspoke – misspoken"
+   },
+   {
+    "id": "2026-12-30-38",
+    "group": "verbs",
+    "en": "rewear",
+    "bn": "(একই পোশাক) আবার পরা",
+    "example": "I rewore my Eid panjabi to my cousin's wedding, and nobody noticed.",
+    "exampleBn": "ঈদের পাঞ্জাবিটাই কাজিনের বিয়েতে আবার পরে গিয়েছিলাম, কেউ খেয়ালই করেনি।",
+    "emoji": "shopping-bags",
+    "forms": "rewear – rewore – reworn"
+   },
+   {
+    "id": "2026-12-30-39",
+    "group": "verbs",
+    "en": "reshoot",
+    "bn": "(ছবি বা ভিডিও) আবার তোলা",
+    "example": "Half of us had our eyes closed, so we reshot the family photo three times.",
+    "exampleBn": "অর্ধেকের চোখ বন্ধ ছিল, তাই পরিবারের ছবিটা আমরা তিনবার আবার তুলেছিলাম।",
+    "emoji": "camera-with-flash",
+    "forms": "reshoot – reshot – reshot"
+   },
+   {
+    "id": "2026-12-30-40",
+    "group": "verbs",
+    "en": "overdraw",
+    "bn": "অ্যাকাউন্টে যত টাকা আছে তার চেয়ে বেশি তোলা",
+    "example": "I overdrew my account by mistake, and the bank charged me a fee.",
+    "exampleBn": "ভুল করে অ্যাকাউন্টে যা ছিল তার চেয়ে বেশি টাকা তুলে ফেলেছিলাম, আর ব্যাংক আমার কাছ থেকে চার্জ কেটে নিল।",
+    "emoji": "bank",
+    "forms": "overdraw – overdrew – overdrawn"
+   },
+   {
+    "id": "2026-12-30-41",
+    "group": "verbs",
+    "en": "breastfeed",
+    "bn": "(শিশুকে) বুকের দুধ খাওয়ানো",
+    "example": "My bhabi is still breastfeeding, so she checks with the doctor before taking any medicine.",
+    "exampleBn": "ভাবি এখনো বাচ্চাকে বুকের দুধ খাওয়ান, তাই যেকোনো ওষুধ খাওয়ার আগে ডাক্তারকে জিজ্ঞেস করে নেন।",
+    "emoji": "seedling",
+    "forms": "breastfeed – breastfed – breastfed"
+   },
+   {
+    "id": "2026-12-30-42",
+    "group": "verbs",
+    "en": "unlearn",
+    "bn": "পুরোনো অভ্যাস বা ভুল শেখা জিনিস ঝেড়ে ফেলা",
+    "example": "I'm trying to unlearn the habit of checking my phone first thing in the morning.",
+    "exampleBn": "সকালে উঠেই ফোন চেক করার অভ্যাসটা আমি ছাড়ার চেষ্টা করছি।",
+    "emoji": "mobile-phone",
+    "forms": "unlearn – unlearnt – unlearnt"
+   },
+   {
+    "id": "2026-12-30-43",
+    "group": "verbs",
+    "en": "uphold",
+    "bn": "(ঐতিহ্য, নিয়ম বা মূল্যবোধ) ধরে রাখা",
+    "example": "My grandmother has upheld the family tradition of making winter pitha for over forty years.",
+    "exampleBn": "আমার দাদি চল্লিশ বছরেরও বেশি সময় ধরে শীতের পিঠা বানানোর পারিবারিক ঐতিহ্যটা ধরে রেখেছেন।",
+    "emoji": "scroll",
+    "forms": "uphold – upheld – upheld"
+   },
+   {
+    "id": "2026-12-30-44",
+    "group": "verbs",
+    "en": "forgo",
+    "bn": "(কোনো কিছু) নিজের ইচ্ছায় বাদ দেওয়া বা ছেড়ে দেওয়া",
+    "example": "We decided to forgo the big party this year and just have dinner at home.",
+    "exampleBn": "এ বছর আমরা বড় পার্টিটা বাদ দিয়ে বাসায় শুধু রাতের খাবার খাওয়ার সিদ্ধান্ত নিয়েছি।",
+    "emoji": "curry-rice",
+    "forms": "forgo – forwent – forgone"
+   },
+   {
+    "id": "2026-12-30-45",
+    "group": "verbs",
+    "en": "lip-read",
+    "bn": "ঠোঁটের নড়াচড়া দেখে কথা বোঝা",
+    "example": "My grandfather can't hear well these days, so he lip-reads when we talk to him.",
+    "exampleBn": "আমার দাদা আজকাল ভালো শুনতে পান না, তাই আমরা কথা বললে উনি ঠোঁট দেখে বুঝে নেন।",
+    "emoji": "eyes",
+    "forms": "lip-read – lip-read – lip-read"
+   },
+   {
+    "id": "2026-12-30-46",
+    "group": "work",
+    "en": "tie up loose ends",
+    "bn": "বাকি থাকা ছোটখাটো কাজগুলো গুছিয়ে শেষ করা",
+    "example": "Let's tie up the loose ends on the payment module before the new year starts.",
+    "exampleBn": "নতুন বছর শুরুর আগে পেমেন্ট মডিউলের বাকি ছোটখাটো কাজগুলো শেষ করে ফেলি।",
+    "emoji": "ribbon"
+   },
+   {
+    "id": "2026-12-30-47",
+    "group": "work",
+    "en": "lessons learned",
+    "bn": "অভিজ্ঞতা থেকে পাওয়া শিক্ষা",
+    "example": "Let's write down the lessons learned from this project before we start the next one.",
+    "exampleBn": "পরের প্রজেক্ট শুরুর আগে এই প্রজেক্ট থেকে কী কী শিখলাম সেগুলো লিখে রাখি।",
+    "emoji": "notebook"
+   },
+   {
+    "id": "2026-12-30-48",
+    "group": "work",
+    "en": "pick up where we left off",
+    "bn": "যেখানে থেমেছিলাম, সেখান থেকে আবার শুরু করা",
+    "example": "We're out of time, so let's pick up where we left off in tomorrow's call.",
+    "exampleBn": "সময় শেষ, তাই কালকের কলে যেখানে থেমেছিলাম সেখান থেকে আবার শুরু করব।",
+    "emoji": "bookmark"
+   },
+   {
+    "id": "2026-12-30-49",
+    "group": "work",
+    "en": "debrief",
+    "bn": "(কোনো মিটিং বা কাজ শেষে) কী হলো তা নিয়ে আলোচনা",
+    "example": "Can we have a quick debrief after the client demo to see what went well?",
+    "exampleBn": "ক্লায়েন্ট ডেমোর পর কী ভালো হলো দেখতে আমরা কি ছোট করে একটু আলোচনা করতে পারি?",
+    "emoji": "clipboard"
+   },
+   {
+    "id": "2026-12-30-50",
+    "group": "work",
+    "en": "game plan",
+    "bn": "কাজের পরিকল্পনা বা কৌশল",
+    "example": "Before the holidays, let's agree on a game plan for the first sprint of January.",
+    "exampleBn": "ছুটির আগে জানুয়ারির প্রথম স্প্রিন্টের পরিকল্পনাটা ঠিক করে ফেলি।",
+    "emoji": "chess-pawn"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2026-12-30-s01",
+    "en": "Can you help me put up the fairy lights on the balcony before the guests arrive?",
+    "bn": "অতিথিরা আসার আগে বারান্দায় মরিচবাতিগুলো লাগাতে আমাকে একটু সাহায্য করবে?",
+    "note": "help + person + verb (to is optional)",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2026-12-30-s02",
+    "en": "Nanu can't watch a sad drama without crying, even if she's seen it before.",
+    "bn": "নানু কোনো দুঃখের নাটক কান্না ছাড়া দেখতেই পারেন না, আগে দেখা থাকলেও।",
+    "note": "can't + verb + without + verb-ing (one thing always happens with the other)",
+    "emoji": "television"
+   },
+   {
+    "id": "2026-12-30-s03",
+    "en": "My friends talked me into going to the New Year's Eve concert, even though I'd planned to stay in.",
+    "bn": "আমি বাসায় থাকার প্ল্যান করেছিলাম, তবুও বন্ধুরা বুঝিয়ে-সুঝিয়ে আমাকে থার্টি ফার্স্ট নাইটের কনসার্টে যেতে রাজি করাল।",
+    "note": "talk + person + into + verb-ing (persuade someone to do something)",
+    "emoji": "musical-note"
+   },
+   {
+    "id": "2026-12-30-s04",
+    "en": "I find it hard to say no when my relatives ask me for a favour.",
+    "bn": "আত্মীয়রা কোনো উপকার চাইলে না বলাটা আমার কাছে কঠিন লাগে।",
+    "note": "find it + adjective + to + verb (how something feels for you)",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2026-12-30-s05",
+    "en": "I want to apologise for snapping at you yesterday; I'd had a really long day.",
+    "bn": "কাল তোমার সাথে রেগে কথা বলার জন্য আমি দুঃখিত; সারাটা দিন খুব ধকল গিয়েছিল।",
+    "note": "apologise for + verb-ing (saying sorry for something you did)",
+    "emoji": "dove"
+   },
+   {
+    "id": "2026-12-30-s06",
+    "en": "Ever since my sister got married, the house has felt so quiet.",
+    "bn": "আপুর বিয়ে হয়ে যাওয়ার পর থেকে বাসাটা কেমন যেন একদম চুপচাপ লাগে।",
+    "note": "Ever since + past simple, present perfect (from that moment until now)",
+    "emoji": "house"
+   },
+   {
+    "id": "2026-12-30-s07",
+    "en": "I hope the new year brings you good health and lots of happy moments.",
+    "bn": "আশা করি নতুন বছর তোমার জন্য সুস্বাস্থ্য আর অনেক আনন্দের মুহূর্ত নিয়ে আসবে।",
+    "note": "hope + present simple (wishing someone well for the future)",
+    "emoji": "fireworks"
+   },
+   {
+    "id": "2026-12-30-s08",
+    "en": "This time I'm determined to keep my New Year's resolution for more than two weeks!",
+    "bn": "এবার আমি নতুন বছরের সংকল্পটা দুই সপ্তাহের বেশি ধরে রাখবই!",
+    "note": "be determined to + verb (you've firmly decided to do something)",
+    "emoji": "flexed-biceps"
+   },
+   {
+    "id": "2026-12-30-s09",
+    "en": "Having tied up most of the loose ends, we can finally relax a little this weekend.",
+    "bn": "বেশিরভাগ বাকি কাজ গুছিয়ে ফেলেছি, তাই এই উইকেন্ডে অবশেষে একটু বিশ্রাম নিতে পারব।",
+    "note": "Having + past participle, … (one action is finished before the next)",
+    "emoji": "check-mark-button"
+   },
+   {
+    "id": "2026-12-30-s10",
+    "en": "We'll go ahead with the release on Sunday whether or not the client has replied by then.",
+    "bn": "ক্লায়েন্ট ততক্ষণে উত্তর দিক বা না দিক, আমরা রোববারেই রিলিজটা করে ফেলব।",
+    "note": "whether or not + clause (it will happen in either case)",
+    "emoji": "rocket"
+   }
+  ]
  }
 ]
