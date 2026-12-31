@@ -13960,5 +13960,542 @@
     "emoji": "flag-in-hole"
    }
   ]
+ },
+ {
+  "id": "2027-01-01",
+  "words": [
+   {
+    "id": "2027-01-01-01",
+    "group": "everyday",
+    "en": "enrol",
+    "bn": "ভর্তি করা বা হওয়া; নাম লেখানো",
+    "example": "My sister enrolled her son in a school near our house so he can walk there every morning.",
+    "exampleBn": "আমার বোন তার ছেলেকে বাসার কাছের একটা স্কুলে ভর্তি করিয়েছে, যাতে সে প্রতিদিন সকালে হেঁটে যেতে পারে।",
+    "emoji": "school"
+   },
+   {
+    "id": "2027-01-01-02",
+    "group": "everyday",
+    "en": "stationery",
+    "bn": "লেখার সরঞ্জাম (খাতা, কলম, পেনসিল, রাবার ইত্যাদি)",
+    "example": "The stationery shop next to the school is always packed in the first week of January.",
+    "exampleBn": "জানুয়ারির প্রথম সপ্তাহে স্কুলের পাশের স্টেশনারি দোকানটায় সবসময় উপচে পড়া ভিড় থাকে।",
+    "emoji": "pencil"
+   },
+   {
+    "id": "2027-01-01-03",
+    "group": "everyday",
+    "en": "report card",
+    "bn": "রিপোর্ট কার্ড; পরীক্ষার ফলাফলের কার্ড",
+    "example": "My nephew didn't want to show anyone his report card because he'd done badly in maths.",
+    "exampleBn": "আমার ভাগ্নে কাউকে তার রিপোর্ট কার্ড দেখাতে চায়নি, কারণ গণিতে সে খারাপ করেছিল।",
+    "emoji": "clipboard"
+   },
+   {
+    "id": "2027-01-01-04",
+    "group": "everyday",
+    "en": "parent-teacher meeting",
+    "bn": "অভিভাবক-শিক্ষক সভা",
+    "example": "Ammu can't go to the parent-teacher meeting on Saturday, so I'm going instead.",
+    "exampleBn": "আম্মু শনিবারের অভিভাবক-শিক্ষক সভায় যেতে পারবেন না, তাই তাঁর বদলে আমি যাচ্ছি।",
+    "emoji": "woman-teacher"
+   },
+   {
+    "id": "2027-01-01-05",
+    "group": "everyday",
+    "en": "invigilator",
+    "bn": "পরীক্ষার হলের পরিদর্শক (গার্ড)",
+    "example": "The invigilator made everyone leave their phones at the front of the exam hall.",
+    "exampleBn": "পরীক্ষার হলের গার্ড সবাইকে মোবাইল ফোনগুলো হলের সামনে রেখে আসতে বললেন।",
+    "emoji": "eyes"
+   },
+   {
+    "id": "2027-01-01-06",
+    "group": "everyday",
+    "en": "skip class",
+    "bn": "ক্লাস ফাঁকি দেওয়া",
+    "example": "If you keep skipping classes, they won't let you sit for the final exam.",
+    "exampleBn": "এভাবে ক্লাস ফাঁকি দিতে থাকলে তোমাকে ফাইনাল পরীক্ষায় বসতে দেবে না।",
+    "emoji": "running-shoe"
+   },
+   {
+    "id": "2027-01-01-07",
+    "group": "everyday",
+    "en": "extracurricular",
+    "bn": "পড়াশোনার বাইরের (খেলাধুলা, বিতর্ক, গান ইত্যাদি)",
+    "example": "Our school didn't have many extracurricular activities apart from the annual sports day.",
+    "exampleBn": "বার্ষিক ক্রীড়া প্রতিযোগিতা ছাড়া আমাদের স্কুলে পড়াশোনার বাইরের তেমন কোনো আয়োজন ছিল না।",
+    "emoji": "sports-medal"
+   },
+   {
+    "id": "2027-01-01-08",
+    "group": "everyday",
+    "en": "academic year",
+    "bn": "শিক্ষাবর্ষ",
+    "example": "The new academic year starts today, and the kids can't wait to get their new textbooks.",
+    "exampleBn": "আজ থেকে নতুন শিক্ষাবর্ষ শুরু, আর বাচ্চারা নতুন বই হাতে পাওয়ার জন্য অধীর হয়ে আছে।",
+    "emoji": "books"
+   },
+   {
+    "id": "2027-01-01-09",
+    "group": "everyday",
+    "en": "pass mark",
+    "bn": "পাস নম্বর; উত্তীর্ণ হওয়ার ন্যূনতম নম্বর",
+    "example": "The pass mark is 33, and he got 35 in English, so he only just made it.",
+    "exampleBn": "পাস নম্বর ৩৩, আর ইংরেজিতে সে পেয়েছে ৩৫, তাই কোনোমতে পাস করেছে।",
+    "emoji": "check-mark-button"
+   },
+   {
+    "id": "2027-01-01-10",
+    "group": "everyday",
+    "en": "from now on",
+    "bn": "এখন থেকে (সামনে সবসময়)",
+    "example": "From now on, I'm not going to use my phone after eleven at night.",
+    "exampleBn": "এখন থেকে রাত এগারোটার পর আমি আর ফোন ব্যবহার করব না।",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2027-01-01-11",
+    "group": "everyday",
+    "en": "first thing in the morning",
+    "bn": "সকালে উঠেই, দিনের সবার আগে",
+    "example": "I'll call the landlord first thing in the morning about the broken gate.",
+    "exampleBn": "ভাঙা গেটটার ব্যাপারে কাল সকালে উঠেই আমি বাড়িওয়ালাকে ফোন করব।",
+    "emoji": "alarm-clock"
+   },
+   {
+    "id": "2027-01-01-12",
+    "group": "everyday",
+    "en": "put off",
+    "bn": "(কাজ) পিছিয়ে দেওয়া, ফেলে রাখা",
+    "example": "Stop putting off your dental check-up; that tooth will only get worse.",
+    "exampleBn": "দাঁতের চেকআপটা আর ফেলে রেখো না; ওই দাঁতটা দিন দিন আরও খারাপ হবে।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2027-01-01-13",
+    "group": "everyday",
+    "en": "make time for",
+    "bn": "(কারো বা কিছুর) জন্য সময় বের করা",
+    "example": "However busy I get, I always make time for a long phone call with my parents on Fridays.",
+    "exampleBn": "যত ব্যস্তই থাকি না কেন, শুক্রবারে বাবা-মায়ের সাথে লম্বা সময় ফোনে কথা বলার জন্য আমি সবসময় সময় বের করি।",
+    "emoji": "watch"
+   },
+   {
+    "id": "2027-01-01-14",
+    "group": "everyday",
+    "en": "stick to",
+    "bn": "(পরিকল্পনা, রুটিন বা নিয়ম) মেনে চলা, ধরে রাখা",
+    "example": "Making a study routine is easy; the hard part is sticking to it.",
+    "exampleBn": "পড়ার রুটিন বানানো সহজ; কঠিন হলো সেটা মেনে চলা।",
+    "emoji": "pushpin"
+   },
+   {
+    "id": "2027-01-01-15",
+    "group": "everyday",
+    "en": "to-do list",
+    "bn": "করণীয় কাজের তালিকা",
+    "example": "My to-do list for the weekend is so long that I don't know where to start.",
+    "exampleBn": "এই সপ্তাহান্তের জন্য আমার করণীয় কাজের তালিকাটা এত লম্বা যে কোথা থেকে শুরু করব বুঝতে পারছি না।",
+    "emoji": "spiral-notepad"
+   },
+   {
+    "id": "2027-01-01-16",
+    "group": "everyday",
+    "en": "night owl",
+    "bn": "রাতজাগা মানুষ",
+    "example": "My brother is a real night owl; he's always watching football at two in the morning.",
+    "exampleBn": "আমার ভাই সত্যিকারের রাতজাগা মানুষ; রাত দুইটায়ও সে ফুটবল খেলা দেখতে থাকে।",
+    "emoji": "owl"
+   },
+   {
+    "id": "2027-01-01-17",
+    "group": "everyday",
+    "en": "behind schedule",
+    "bn": "নির্ধারিত সময়ের চেয়ে পিছিয়ে",
+    "example": "The work on our new building is months behind schedule, so we won't be able to move in before summer.",
+    "exampleBn": "আমাদের নতুন ভবনের কাজ নির্ধারিত সময়ের চেয়ে কয়েক মাস পিছিয়ে আছে, তাই গরমের আগে আমরা উঠতে পারব না।",
+    "emoji": "tear-off-calendar"
+   },
+   {
+    "id": "2027-01-01-18",
+    "group": "everyday",
+    "en": "add to cart",
+    "bn": "(অনলাইন কেনাকাটায়) কার্টে যোগ করা",
+    "example": "I add things to my cart late at night and then change my mind in the morning.",
+    "exampleBn": "আমি গভীর রাতে জিনিসপত্র কার্টে যোগ করি, তারপর সকালে মত বদলে ফেলি।",
+    "emoji": "mobile-phone"
+   },
+   {
+    "id": "2027-01-01-19",
+    "group": "everyday",
+    "en": "sold out",
+    "bn": "সব বিক্রি হয়ে গেছে",
+    "example": "By the time I got to the shop, the jackets in my size were all sold out.",
+    "exampleBn": "আমি দোকানে পৌঁছাতে পৌঁছাতে আমার মাপের জ্যাকেটগুলো সব বিক্রি হয়ে গিয়েছিল।",
+    "emoji": "cross-mark"
+   },
+   {
+    "id": "2027-01-01-20",
+    "group": "everyday",
+    "en": "pricey",
+    "bn": "বেশ দামি, একটু বেশি দাম",
+    "example": "The café in Gulshan is nice, but it's a bit pricey for a regular hangout.",
+    "exampleBn": "গুলশানের ক্যাফেটা সুন্দর, তবে নিয়মিত আড্ডার জায়গা হিসেবে একটু বেশিই দামি।",
+    "emoji": "money-bag"
+   },
+   {
+    "id": "2027-01-01-21",
+    "group": "everyday",
+    "en": "a steal",
+    "bn": "দামের তুলনায় দারুণ জিনিস; খুব লাভের কেনা",
+    "example": "I got this woollen blanket for only six hundred taka at the winter fair; it was a steal!",
+    "exampleBn": "শীতের মেলা থেকে এই উলের কম্বলটা মাত্র ছয়শো টাকায় পেয়েছি; দারুণ লাভের কেনা!",
+    "emoji": "gem-stone"
+   },
+   {
+    "id": "2027-01-01-22",
+    "group": "everyday",
+    "en": "home delivery",
+    "bn": "বাসায় পৌঁছে দেওয়া (হোম ডেলিভারি)",
+    "example": "Does the pharmacy near you do home delivery, or do I have to pick the medicine up myself?",
+    "exampleBn": "তোমার কাছের ফার্মেসিটা কি হোম ডেলিভারি দেয়, নাকি ওষুধটা আমাকেই গিয়ে আনতে হবে?",
+    "emoji": "package"
+   },
+   {
+    "id": "2027-01-01-23",
+    "group": "everyday",
+    "en": "keep the change",
+    "bn": "বাকি (ভাংতি) টাকাটা রেখে দিন",
+    "example": "The fare was eighty taka, so I gave the rickshaw-puller a hundred and told him to keep the change.",
+    "exampleBn": "ভাড়া ছিল আশি টাকা, তাই রিকশাওয়ালাকে একশো টাকা দিয়ে বললাম বাকিটা রেখে দিতে।",
+    "emoji": "coin"
+   },
+   {
+    "id": "2027-01-01-24",
+    "group": "everyday",
+    "en": "return policy",
+    "bn": "কেনা জিনিস ফেরত দেওয়ার নিয়ম",
+    "example": "Before you order shoes online, check the return policy in case they don't fit.",
+    "exampleBn": "অনলাইনে জুতা অর্ডার করার আগে ফেরত দেওয়ার নিয়মটা দেখে নিও, মাপে না হলে যেন ফেরত দিতে পারো।",
+    "emoji": "receipt"
+   },
+   {
+    "id": "2027-01-01-25",
+    "group": "everyday",
+    "en": "reasonable",
+    "bn": "(দাম) ন্যায্য, সাধ্যের মধ্যে; যুক্তিসঙ্গত",
+    "example": "The rent here is quite reasonable for such a big flat with a lift.",
+    "exampleBn": "লিফটসহ এত বড় একটা ফ্ল্যাটের জন্য এখানকার ভাড়াটা বেশ ন্যায্যই।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2027-01-01-26",
+    "group": "speaking",
+    "en": "To be honest",
+    "bn": "সত্যি বলতে",
+    "example": "To be honest, I didn't enjoy the film as much as everyone said I would.",
+    "exampleBn": "সত্যি বলতে, সবাই যতটা বলেছিল, সিনেমাটা আমার ততটা ভালো লাগেনি।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2027-01-01-27",
+    "group": "speaking",
+    "en": "What's new?",
+    "bn": "নতুন কী খবর? (কুশল জিজ্ঞেস করা)",
+    "example": "Hi Sumi! What's new? I heard you've moved to Bashundhara.",
+    "exampleBn": "হাই সুমি! নতুন কী খবর? শুনলাম তুমি নাকি বসুন্ধরায় চলে গেছ?",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2027-01-01-28",
+    "group": "speaking",
+    "en": "Same old, same old",
+    "bn": "সেই আগের মতোই, নতুন কিছু নেই",
+    "example": "Nothing much, same old, same old: work, home and the traffic in between.",
+    "exampleBn": "তেমন কিছু না, সেই আগের মতোই: কাজ, বাসা আর মাঝখানে জ্যাম।",
+    "emoji": "sleeping-face"
+   },
+   {
+    "id": "2027-01-01-29",
+    "group": "speaking",
+    "en": "Here we go again",
+    "bn": "আবার শুরু হলো (একই বিরক্তিকর ঘটনা)",
+    "example": "Here we go again; the lift is out of order for the third time this week.",
+    "exampleBn": "আবার শুরু হলো; এই সপ্তাহে তৃতীয়বারের মতো লিফটটা নষ্ট।",
+    "emoji": "exploding-head"
+   },
+   {
+    "id": "2027-01-01-30",
+    "group": "speaking",
+    "en": "Let's see",
+    "bn": "দেখি তো (ভাবার জন্য একটু সময় নেওয়া)",
+    "example": "Let's see, we need rice, oil and onions, and I think Ammu also asked for eggs.",
+    "exampleBn": "দেখি তো, চাল, তেল আর পেঁয়াজ লাগবে, আর মনে হয় আম্মু ডিমও আনতে বলেছিলেন।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2027-01-01-31",
+    "group": "speaking",
+    "en": "Just kidding",
+    "bn": "মজা করছিলাম",
+    "example": "I ate the whole cake myself. Just kidding, there's a big piece for you in the fridge!",
+    "exampleBn": "পুরো কেকটা আমি একাই খেয়ে ফেলেছি। মজা করছিলাম, তোমার জন্য ফ্রিজে বড় একটা টুকরো রাখা আছে!",
+    "emoji": "smiling-face-with-sunglasses"
+   },
+   {
+    "id": "2027-01-01-32",
+    "group": "speaking",
+    "en": "On the contrary",
+    "bn": "বরং উল্টোটা (আগের কথার বিপরীত বলতে)",
+    "example": "I'm not tired of village life at all; on the contrary, I'd happily stay another week.",
+    "exampleBn": "গ্রামের জীবনে আমি একটুও ক্লান্ত নই; বরং আরেক সপ্তাহ থাকতে পারলে খুশিই হতাম।",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2027-01-01-33",
+    "group": "speaking",
+    "en": "I'd go with…",
+    "bn": "আমি হলে …টাই নিতাম (পরামর্শ দেওয়া)",
+    "example": "Between the two phones, I'd go with the cheaper one; the camera is almost the same.",
+    "exampleBn": "দুটো ফোনের মধ্যে আমি হলে কম দামেরটাই নিতাম; ক্যামেরা প্রায় একই রকম।",
+    "emoji": "light-bulb"
+   },
+   {
+    "id": "2027-01-01-34",
+    "group": "speaking",
+    "en": "I'll keep that in mind",
+    "bn": "কথাটা মনে রাখব",
+    "example": "Thanks for the tip about the night bus; I'll keep that in mind next time I go to Sylhet.",
+    "exampleBn": "রাতের বাসের ব্যাপারে পরামর্শটার জন্য ধন্যবাদ; পরের বার সিলেট গেলে কথাটা মনে রাখব।",
+    "emoji": "brain"
+   },
+   {
+    "id": "2027-01-01-35",
+    "group": "speaking",
+    "en": "rather",
+    "bn": "বেশ, খানিকটা (কথা নরম করে বলতে)",
+    "example": "The flat is rather small for a family of five, but the location is perfect.",
+    "exampleBn": "পাঁচজনের পরিবারের জন্য ফ্ল্যাটটা খানিকটা ছোট, তবে জায়গাটা একদম ঠিকঠাক।",
+    "emoji": "house"
+   },
+   {
+    "id": "2027-01-01-36",
+    "group": "verbs",
+    "en": "bottle-feed",
+    "bn": "বোতলে করে (দুধ) খাওয়ানো",
+    "example": "We bottle-fed the stray kitten for two weeks until it could eat on its own.",
+    "exampleBn": "রাস্তার বিড়ালছানাটা নিজে নিজে খেতে পারার আগ পর্যন্ত আমরা দুই সপ্তাহ ওকে বোতলে করে দুধ খাইয়েছি।",
+    "emoji": "red-heart",
+    "forms": "bottle-feed – bottle-fed – bottle-fed"
+   },
+   {
+    "id": "2027-01-01-37",
+    "group": "verbs",
+    "en": "restring",
+    "bn": "(র‍্যাকেট বা গিটারে) নতুন করে তার বা সুতা লাগানো",
+    "example": "I got my badminton racket restrung before the tournament in our lane.",
+    "exampleBn": "আমাদের গলির টুর্নামেন্টের আগে আমি ব্যাডমিন্টন র‍্যাকেটে নতুন করে সুতা লাগিয়ে নিয়েছি।",
+    "emoji": "badminton",
+    "forms": "restring – restrung – restrung"
+   },
+   {
+    "id": "2027-01-01-38",
+    "group": "verbs",
+    "en": "rebroadcast",
+    "bn": "আবার সম্প্রচার করা",
+    "example": "I missed the final last night, but luckily they rebroadcast the whole match this morning.",
+    "exampleBn": "গত রাতের ফাইনালটা মিস করেছিলাম, তবে ভাগ্য ভালো, আজ সকালে পুরো খেলাটা আবার দেখিয়েছে।",
+    "emoji": "television",
+    "forms": "rebroadcast – rebroadcast – rebroadcast"
+   },
+   {
+    "id": "2027-01-01-39",
+    "group": "verbs",
+    "en": "pre-cut",
+    "bn": "আগে থেকে কেটে রাখা",
+    "example": "I pre-cut all the vegetables on Friday so that cooking is quicker during the week.",
+    "exampleBn": "শুক্রবারেই আমি সব সবজি কেটে রাখি, যাতে সপ্তাহের মাঝে রান্না তাড়াতাড়ি হয়।",
+    "emoji": "curry-rice",
+    "forms": "pre-cut – pre-cut – pre-cut"
+   },
+   {
+    "id": "2027-01-01-40",
+    "group": "verbs",
+    "en": "hand-sew",
+    "bn": "হাতে সেলাই করা",
+    "example": "My grandmother hand-sewed this nakshi kantha over three winters.",
+    "exampleBn": "আমার নানু তিন শীত ধরে হাতে সেলাই করে এই নকশিকাঁথাটা বানিয়েছেন।",
+    "emoji": "ribbon",
+    "forms": "hand-sew – hand-sewed – hand-sewn"
+   },
+   {
+    "id": "2027-01-01-41",
+    "group": "verbs",
+    "en": "underfeed",
+    "bn": "প্রয়োজনের চেয়ে কম খেতে দেওয়া",
+    "example": "The vet said our cat had been underfed by its last owner, so we should feed it more often.",
+    "exampleBn": "পশু-ডাক্তার বললেন, আগের মালিক আমাদের বিড়ালটাকে ঠিকমতো খেতে দিত না, তাই ওকে আরও ঘনঘন খাওয়ানো উচিত।",
+    "emoji": "tiger-face",
+    "forms": "underfeed – underfed – underfed"
+   },
+   {
+    "id": "2027-01-01-42",
+    "group": "verbs",
+    "en": "saw",
+    "bn": "করাত দিয়ে কাটা",
+    "example": "The carpenter sawed the old door in half and made two shelves out of it.",
+    "exampleBn": "কাঠমিস্ত্রি পুরোনো দরজাটা করাত দিয়ে দুই টুকরো করে তা দিয়ে দুটো তাক বানিয়েছেন।",
+    "emoji": "hammer-and-wrench",
+    "forms": "saw – sawed – sawn"
+   },
+   {
+    "id": "2027-01-01-43",
+    "group": "verbs",
+    "en": "mow",
+    "bn": "(ঘাস) ছাঁটা, কাটা",
+    "example": "The school field looked so neat after the gardener mowed the grass for prize-giving day.",
+    "exampleBn": "পুরস্কার বিতরণী দিনের জন্য মালি ঘাস ছাঁটার পর স্কুলমাঠটা কী সুন্দর পরিপাটি লাগছিল!",
+    "emoji": "seedling",
+    "forms": "mow – mowed – mown"
+   },
+   {
+    "id": "2027-01-01-44",
+    "group": "verbs",
+    "en": "speed-read",
+    "bn": "খুব দ্রুত চোখ বুলিয়ে পড়া",
+    "example": "I speed-read the whole chapter on the bus, but I don't remember much of it.",
+    "exampleBn": "বাসে বসে পুরো অধ্যায়টা খুব দ্রুত পড়ে ফেলেছি, কিন্তু তেমন কিছুই মনে নেই।",
+    "emoji": "open-book",
+    "forms": "speed-read – speed-read – speed-read"
+   },
+   {
+    "id": "2027-01-01-45",
+    "group": "verbs",
+    "en": "foretell",
+    "bn": "ভবিষ্যৎ বলে দেওয়া, আগে থেকে বলা",
+    "example": "The parrot fortune-teller at the fair foretold that I'd get married this year; we'll see!",
+    "exampleBn": "মেলায় টিয়াপাখি দিয়ে ভাগ্য গণনাকারী বলে দিয়েছেন, এই বছরই নাকি আমার বিয়ে হবে; দেখা যাক!",
+    "emoji": "crystal-ball",
+    "forms": "foretell – foretold – foretold"
+   },
+   {
+    "id": "2027-01-01-46",
+    "group": "work",
+    "en": "hit the ground running",
+    "bn": "শুরু থেকেই পুরো উদ্যমে কাজে নেমে পড়া",
+    "example": "We planned the whole sprint last week, so we can hit the ground running on Sunday.",
+    "exampleBn": "আমরা গত সপ্তাহেই পুরো স্প্রিন্টের পরিকল্পনা করে রেখেছি, তাই রোববার থেকেই পুরো উদ্যমে কাজ শুরু করতে পারব।",
+    "emoji": "rocket"
+   },
+   {
+    "id": "2027-01-01-47",
+    "group": "work",
+    "en": "move the goalposts",
+    "bn": "মাঝপথে শর্ত বা চাহিদা বদলে ফেলা",
+    "example": "The client keeps moving the goalposts, so we've had to redo the checkout page three times.",
+    "exampleBn": "ক্লায়েন্ট বারবার মাঝপথে চাহিদা বদলাচ্ছে, তাই চেকআউট পেজটা আমাদের তিনবার নতুন করে বানাতে হয়েছে।",
+    "emoji": "soccer-ball"
+   },
+   {
+    "id": "2027-01-01-48",
+    "group": "work",
+    "en": "learning curve",
+    "bn": "নতুন কিছু শিখে আয়ত্ত করতে যে সময় ও কষ্ট লাগে",
+    "example": "There's a steep learning curve with this new framework, so give yourself a couple of weeks.",
+    "exampleBn": "এই নতুন ফ্রেমওয়ার্কটা আয়ত্ত করতে শুরুতে বেশ কষ্ট হয়, তাই নিজেকে দু-এক সপ্তাহ সময় দাও।",
+    "emoji": "chart-increasing"
+   },
+   {
+    "id": "2027-01-01-49",
+    "group": "work",
+    "en": "velocity",
+    "bn": "(স্প্রিন্টে) দলের কাজ শেষ করার গতি",
+    "example": "Our velocity dropped last sprint because half the team was on leave.",
+    "exampleBn": "গত স্প্রিন্টে আমাদের দলের কাজের গতি কমে গিয়েছিল, কারণ অর্ধেক সদস্য ছুটিতে ছিল।",
+    "emoji": "stopwatch"
+   },
+   {
+    "id": "2027-01-01-50",
+    "group": "work",
+    "en": "client-facing",
+    "bn": "ক্লায়েন্ট সরাসরি দেখবে বা ব্যবহার করবে এমন",
+    "example": "Any client-facing change needs a quick look from the designer before we ship it.",
+    "exampleBn": "ক্লায়েন্ট সরাসরি দেখবে এমন যেকোনো পরিবর্তন শিপ করার আগে ডিজাইনারকে একবার দেখিয়ে নিতে হবে।",
+    "emoji": "handshake"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2027-01-01-s01",
+    "en": "When I was in class five, I could say the whole multiplication table without stopping once.",
+    "bn": "আমি যখন ক্লাস ফাইভে পড়তাম, তখন একবারও না থেমে পুরো নামতা বলতে পারতাম।",
+    "note": "could + verb (an ability you had in the past)",
+    "emoji": "abacus"
+   },
+   {
+    "id": "2027-01-01-s02",
+    "en": "How fast last year went! It feels like I made my resolutions only a few weeks ago.",
+    "bn": "গত বছরটা কত তাড়াতাড়ি চলে গেল! মনে হচ্ছে মাত্র কয়েক সপ্তাহ আগেই সংকল্পগুলো নিয়েছিলাম।",
+    "note": "Exclamation: How + adverb or adjective + subject + verb! (a strong feeling)",
+    "emoji": "hourglass-done"
+   },
+   {
+    "id": "2027-01-01-s03",
+    "en": "There's going to be a power cut from nine to three tomorrow, so charge everything tonight.",
+    "bn": "কাল সকাল নয়টা থেকে বিকেল তিনটা পর্যন্ত বিদ্যুৎ থাকবে না, তাই আজ রাতেই সবকিছু চার্জ দিয়ে রাখো।",
+    "note": "There's going to be + noun (something planned or expected)",
+    "emoji": "battery"
+   },
+   {
+    "id": "2027-01-01-s04",
+    "en": "None of the shops in our lane had any eggs left, so I had to walk to the supermarket on the main road.",
+    "bn": "আমাদের গলির কোনো দোকানেই আর ডিম ছিল না, তাই মেইন রোডের সুপারশপ পর্যন্ত হেঁটে যেতে হলো।",
+    "note": "None of + the + plural noun (not even one of them)",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2027-01-01-s05",
+    "en": "While you're at the bazar, could you pick up a dozen bananas and some green chillies?",
+    "bn": "বাজারে যখন আছই, এক ডজন কলা আর কিছু কাঁচা মরিচ নিয়ে আসতে পারবে?",
+    "note": "While + present continuous, could you + verb? (asking a favour during something)",
+    "emoji": "banana"
+   },
+   {
+    "id": "2027-01-01-s06",
+    "en": "That new café in Dhanmondi is said to make the best hot chocolate in town.",
+    "bn": "শোনা যায়, ধানমন্ডির ওই নতুন ক্যাফেটা শহরের সবচেয়ে ভালো হট চকলেট বানায়।",
+    "note": "be said to + verb (what people generally say)",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2027-01-01-s07",
+    "en": "Would you rather stay in tonight or go out for dinner with the cousins?",
+    "bn": "আজ রাতে বাসায় থাকবে, নাকি কাজিনদের সাথে বাইরে ডিনারে যাবে, কোনটা চাও?",
+    "note": "Would you rather + verb … or + verb? (asking which someone prefers)",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2027-01-01-s08",
+    "en": "Let's take a shawl for Nanu; it might get cold on the way back.",
+    "bn": "নানুর জন্য একটা শাল নিয়ে নিই; ফেরার পথে ঠান্ডা পড়তে পারে।",
+    "note": "might + verb (something is possible)",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2027-01-01-s09",
+    "en": "The plan is to finish the new dashboard by the end of January and start on the mobile app in February.",
+    "bn": "পরিকল্পনা হলো জানুয়ারির মধ্যে নতুন ড্যাশবোর্ডটা শেষ করা আর ফেব্রুয়ারিতে মোবাইল অ্যাপের কাজ শুরু করা।",
+    "note": "The plan is to + verb (explaining what you intend to do)",
+    "emoji": "bar-chart"
+   },
+   {
+    "id": "2027-01-01-s10",
+    "en": "If the build fails again, roll back the last commit and let me know.",
+    "bn": "বিল্ড যদি আবার ফেল করে, শেষ কমিটটা রোলব্যাক করে আমাকে জানিও।",
+    "note": "If + present simple, imperative (an instruction for something that may happen)",
+    "emoji": "warning"
+   }
+  ]
  }
 ]
