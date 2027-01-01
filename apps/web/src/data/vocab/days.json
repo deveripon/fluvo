@@ -14497,5 +14497,542 @@
     "emoji": "warning"
    }
   ]
+ },
+ {
+  "id": "2027-01-02",
+  "words": [
+   {
+    "id": "2027-01-02-01",
+    "group": "everyday",
+    "en": "freezing",
+    "bn": "হাড়কাঁপানো ঠান্ডা, প্রচণ্ড শীত",
+    "example": "It's freezing this morning; even the tap water feels like ice.",
+    "exampleBn": "আজ সকালে হাড়কাঁপানো ঠান্ডা; কলের পানিও বরফের মতো লাগছে।",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2027-01-02-02",
+    "group": "everyday",
+    "en": "dew",
+    "bn": "শিশির",
+    "example": "The grass in the park was still wet with dew when I went for my morning walk.",
+    "exampleBn": "সকালে হাঁটতে বের হয়ে দেখি পার্কের ঘাস তখনো শিশিরে ভেজা।",
+    "emoji": "seedling"
+   },
+   {
+    "id": "2027-01-02-03",
+    "group": "everyday",
+    "en": "room heater",
+    "bn": "রুম হিটার (ঘর গরম রাখার যন্ত্র)",
+    "example": "We bought a small room heater for Nanu because her room gets really cold at night.",
+    "exampleBn": "রাতে নানুর ঘরটা খুব ঠান্ডা হয়ে যায়, তাই তাঁর জন্য একটা ছোট রুম হিটার কিনেছি।",
+    "emoji": "electric-plug"
+   },
+   {
+    "id": "2027-01-02-04",
+    "group": "everyday",
+    "en": "hazy",
+    "bn": "ধোঁয়াশাচ্ছন্ন, ঝাপসা (আকাশ বা বাতাস)",
+    "example": "The sky has been so hazy all week that I can barely see the buildings across the lake.",
+    "exampleBn": "সারা সপ্তাহ আকাশটা এত ঝাপসা যে লেকের ওপারের ভবনগুলোও ঠিকমতো দেখা যায় না।",
+    "emoji": "cloud"
+   },
+   {
+    "id": "2027-01-02-05",
+    "group": "everyday",
+    "en": "heatwave",
+    "bn": "তাপপ্রবাহ",
+    "example": "During last April's heatwave, we had to keep the curtains closed all afternoon.",
+    "exampleBn": "গত এপ্রিলের তাপপ্রবাহের সময় সারা দুপুর আমাদের পর্দা টেনে রাখতে হতো।",
+    "emoji": "sun"
+   },
+   {
+    "id": "2027-01-02-06",
+    "group": "everyday",
+    "en": "cyclone",
+    "bn": "ঘূর্ণিঝড়",
+    "example": "Every time there's a cyclone warning, Ammu calls our relatives in Bhola to check they're safe.",
+    "exampleBn": "যখনই ঘূর্ণিঝড়ের সতর্কসংকেত আসে, আম্মু ভোলায় আমাদের আত্মীয়দের ফোন করে খোঁজ নেন তাঁরা নিরাপদে আছেন কি না।",
+    "emoji": "cloud-with-lightning"
+   },
+   {
+    "id": "2027-01-02-07",
+    "group": "everyday",
+    "en": "take shelter",
+    "bn": "আশ্রয় নেওয়া (ঝড়-বৃষ্টি বা বিপদ থেকে বাঁচতে)",
+    "example": "When the storm started, we took shelter under the roof of a tea stall.",
+    "exampleBn": "ঝড় শুরু হতেই আমরা একটা চায়ের দোকানের চালার নিচে আশ্রয় নিলাম।",
+    "emoji": "house"
+   },
+   {
+    "id": "2027-01-02-08",
+    "group": "everyday",
+    "en": "wear layers",
+    "bn": "একটার ওপর আরেকটা (কয়েক স্তরে) জামা পরা",
+    "example": "I wear layers on winter mornings so I can take my sweater off when the afternoon gets warm.",
+    "exampleBn": "শীতের সকালে আমি একটার ওপর আরেকটা জামা পরি, যাতে দুপুরে গরম লাগলে সোয়েটারটা খুলে ফেলতে পারি।",
+    "emoji": "snowman"
+   },
+   {
+    "id": "2027-01-02-09",
+    "group": "everyday",
+    "en": "piping hot",
+    "bn": "ধোঁয়া-ওঠা গরম, একদম গরম গরম",
+    "example": "Nothing beats a plate of piping hot bhapa pitha on a foggy morning.",
+    "exampleBn": "কুয়াশা-ঢাকা সকালে এক প্লেট ধোঁয়া-ওঠা গরম ভাপা পিঠার কোনো তুলনা হয় না।",
+    "emoji": "fire"
+   },
+   {
+    "id": "2027-01-02-10",
+    "group": "everyday",
+    "en": "boil over",
+    "bn": "(দুধ ইত্যাদি) উথলে পড়া",
+    "example": "Keep an eye on the milk, or it'll boil over and make a mess of the stove.",
+    "exampleBn": "দুধটার দিকে খেয়াল রেখো, নইলে উথলে পড়ে চুলাটা নোংরা হয়ে যাবে।",
+    "emoji": "warning"
+   },
+   {
+    "id": "2027-01-02-11",
+    "group": "everyday",
+    "en": "mash",
+    "bn": "চটকানো, ভর্তা করা",
+    "example": "Mash the boiled potatoes with mustard oil, onion and green chilli, and you've got aloo bhorta.",
+    "exampleBn": "সেদ্ধ আলু সরিষার তেল, পেঁয়াজ আর কাঁচা মরিচ দিয়ে চটকে নাও, ব্যস, আলু ভর্তা তৈরি।",
+    "emoji": "curry-rice"
+   },
+   {
+    "id": "2027-01-02-12",
+    "group": "everyday",
+    "en": "knead",
+    "bn": "(আটা-ময়দা) মাখা, ছানা",
+    "example": "Could you knead the dough for the rutis while I chop the vegetables?",
+    "exampleBn": "আমি সবজি কাটতে কাটতে তুমি কি রুটির জন্য আটাটা মেখে দিতে পারবে?",
+    "emoji": "flexed-biceps"
+   },
+   {
+    "id": "2027-01-02-13",
+    "group": "everyday",
+    "en": "steamed",
+    "bn": "ভাপে সেদ্ধ করা",
+    "example": "The doctor told Abbu to eat steamed fish and vegetables instead of fried food for a while.",
+    "exampleBn": "ডাক্তার আব্বুকে কিছুদিন ভাজাপোড়ার বদলে ভাপে সেদ্ধ মাছ আর সবজি খেতে বলেছেন।",
+    "emoji": "cooked-rice"
+   },
+   {
+    "id": "2027-01-02-14",
+    "group": "everyday",
+    "en": "overcooked",
+    "bn": "বেশি সেদ্ধ হয়ে যাওয়া, অতিরিক্ত রান্না হওয়া",
+    "example": "I was on the phone for too long, and the rice got overcooked and mushy.",
+    "exampleBn": "ফোনে অনেকক্ষণ কথা বলছিলাম, তাই ভাতটা বেশি সেদ্ধ হয়ে গলে গেছে।",
+    "emoji": "timer-clock"
+   },
+   {
+    "id": "2027-01-02-15",
+    "group": "everyday",
+    "en": "second helping",
+    "bn": "দ্বিতীয়বার (আবার) খাবার নেওয়া",
+    "example": "The khichuri was so good that everyone went back for a second helping.",
+    "exampleBn": "খিচুড়িটা এত মজা হয়েছিল যে সবাই আবার নিতে গেল।",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2027-01-02-16",
+    "group": "everyday",
+    "en": "dine in",
+    "bn": "রেস্টুরেন্টে বসে খাওয়া",
+    "example": "The restaurant gives a twenty percent discount if you dine in instead of ordering online.",
+    "exampleBn": "অনলাইনে অর্ডার না করে রেস্টুরেন্টে বসে খেলে ওরা বিশ শতাংশ ছাড় দেয়।",
+    "emoji": "bubble-tea"
+   },
+   {
+    "id": "2027-01-02-17",
+    "group": "everyday",
+    "en": "tender",
+    "bn": "(মাংস) নরম, সহজে চিবানো যায় এমন",
+    "example": "Cook the beef on low heat for a couple of hours until it's really tender.",
+    "exampleBn": "গরুর মাংসটা একদম নরম না হওয়া পর্যন্ত কম আঁচে ঘণ্টা দুয়েক রান্না করো।",
+    "emoji": "hourglass-not-done"
+   },
+   {
+    "id": "2027-01-02-18",
+    "group": "everyday",
+    "en": "zip up",
+    "bn": "চেইন (জিপার) লাগানো",
+    "example": "Zip up your jacket; the wind on the bike is really cold at this time of night.",
+    "exampleBn": "জ্যাকেটের চেইনটা লাগিয়ে নাও; এত রাতে বাইকে বাতাসটা খুব ঠান্ডা লাগে।",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2027-01-02-19",
+    "group": "everyday",
+    "en": "wardrobe",
+    "bn": "আলমারি; (কারো) সব জামাকাপড়",
+    "example": "My wardrobe is full of clothes, but somehow I still have nothing to wear to the wedding.",
+    "exampleBn": "আমার আলমারি ভর্তি জামাকাপড়, তবু কেন জানি বিয়েতে পরার মতো কিছুই নেই।",
+    "emoji": "card-file-box"
+   },
+   {
+    "id": "2027-01-02-20",
+    "group": "everyday",
+    "en": "take someone's measurements",
+    "bn": "(দর্জির) কারো শরীরের মাপ নেওয়া",
+    "example": "The tailor took my measurements and said the panjabi would be ready in ten days.",
+    "exampleBn": "দর্জি আমার মাপ নিয়ে বললেন, পাঞ্জাবিটা দশ দিনের মধ্যে তৈরি হয়ে যাবে।",
+    "emoji": "straight-ruler"
+   },
+   {
+    "id": "2027-01-02-21",
+    "group": "everyday",
+    "en": "get changed",
+    "bn": "জামাকাপড় বদলানো",
+    "example": "Give me five minutes to get changed out of my office clothes, and then we can go out.",
+    "exampleBn": "অফিসের জামাকাপড় বদলাতে আমাকে পাঁচ মিনিট সময় দাও, তারপর বের হচ্ছি।",
+    "emoji": "stopwatch"
+   },
+   {
+    "id": "2027-01-02-22",
+    "group": "everyday",
+    "en": "trendy",
+    "bn": "হালফ্যাশনের, ট্রেন্ডি",
+    "example": "My niece only wants trendy sneakers, not the simple ones her mother picked.",
+    "exampleBn": "আমার ভাগ্নি শুধু হালফ্যাশনের কেডস চায়, ওর মা যে সাধারণগুলো পছন্দ করেছে সেগুলো না।",
+    "emoji": "smiling-face-with-sunglasses"
+   },
+   {
+    "id": "2027-01-02-23",
+    "group": "everyday",
+    "en": "old-fashioned",
+    "bn": "সেকেলে, পুরোনো ধাঁচের",
+    "example": "Abbu's glasses look a bit old-fashioned, but he refuses to buy a new pair.",
+    "exampleBn": "আব্বুর চশমাটা একটু সেকেলে দেখায়, কিন্তু তিনি কিছুতেই নতুন চশমা কিনবেন না।",
+    "emoji": "mantelpiece-clock"
+   },
+   {
+    "id": "2027-01-02-24",
+    "group": "everyday",
+    "en": "scruffy",
+    "bn": "অগোছালো, উশকোখুশকো (চেহারা বা পোশাক)",
+    "example": "You can't go to your cousin's engagement looking so scruffy; at least shave and iron your shirt.",
+    "exampleBn": "এমন উশকোখুশকো চেহারায় কাজিনের এনগেজমেন্টে যেতে পারবে না; অন্তত শেভ করো আর শার্টটা ইস্ত্রি করে নাও।",
+    "emoji": "face-with-monocle"
+   },
+   {
+    "id": "2027-01-02-25",
+    "group": "everyday",
+    "en": "matching",
+    "bn": "মিলিয়ে, মানানসই (রঙ বা নকশায়)",
+    "example": "She found a matching bag for her new saree at New Market.",
+    "exampleBn": "নিউমার্কেটে সে তার নতুন শাড়ির সাথে মিলিয়ে একটা ব্যাগ পেয়েছে।",
+    "emoji": "shopping-bags"
+   },
+   {
+    "id": "2027-01-02-26",
+    "group": "speaking",
+    "en": "How's it going?",
+    "bn": "কেমন চলছে? (কুশল জিজ্ঞেস করা)",
+    "example": "Hey Rafi, how's it going? I haven't seen you at the tea stall for ages.",
+    "exampleBn": "আরে রাফি, কেমন চলছে? অনেক দিন তোমাকে চায়ের দোকানে দেখি না।",
+    "emoji": "waving-hand"
+   },
+   {
+    "id": "2027-01-02-27",
+    "group": "speaking",
+    "en": "My pleasure",
+    "bn": "আমার ভালোই লেগেছে, কোনো ব্যাপার না (ধন্যবাদের জবাবে)",
+    "example": "'Thanks for dropping me home.' 'My pleasure; it's on my way anyway.'",
+    "exampleBn": "'বাসায় পৌঁছে দেওয়ার জন্য ধন্যবাদ।' 'কোনো ব্যাপার না, আমার ভালোই লেগেছে; এটা তো আমার পথেই পড়ে।'",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2027-01-02-28",
+    "group": "speaking",
+    "en": "With all due respect",
+    "bn": "যথাযথ সম্মান রেখেই বলছি (ভদ্রভাবে দ্বিমত করতে)",
+    "example": "With all due respect, Chacha, I think I should choose my own subject at university.",
+    "exampleBn": "যথাযথ সম্মান রেখেই বলছি চাচা, আমার মনে হয় বিশ্ববিদ্যালয়ে কোন বিষয় পড়ব সেটা আমারই বেছে নেওয়া উচিত।",
+    "emoji": "speaking-head"
+   },
+   {
+    "id": "2027-01-02-29",
+    "group": "speaking",
+    "en": "Fine by me",
+    "bn": "আমার কোনো আপত্তি নেই",
+    "example": "'Shall we eat at home tonight and save some money?' 'Fine by me.'",
+    "exampleBn": "'আজ রাতে বাসায় খেয়ে কিছু টাকা বাঁচাই?' 'আমার কোনো আপত্তি নেই।'",
+    "emoji": "thumbs-up"
+   },
+   {
+    "id": "2027-01-02-30",
+    "group": "speaking",
+    "en": "What's the word for…?",
+    "bn": "…কে (ইংরেজিতে) কী বলে? (শব্দ মনে না পড়লে)",
+    "example": "What's the word for the thing you use to scrape coconut? I can't remember it in English.",
+    "exampleBn": "নারকেল কোরানোর জিনিসটাকে ইংরেজিতে কী বলে? কিছুতেই মনে পড়ছে না।",
+    "emoji": "thinking-face"
+   },
+   {
+    "id": "2027-01-02-31",
+    "group": "speaking",
+    "en": "It's on the tip of my tongue",
+    "bn": "মুখে এসে গেছে, কিন্তু মনে পড়ছে না",
+    "example": "What's the name of the actor from that Eid drama? It's on the tip of my tongue!",
+    "exampleBn": "ঈদের ওই নাটকের অভিনেতার নাম কী যেন? মুখে এসে গেছে, কিন্তু মনে পড়ছে না!",
+    "emoji": "brain"
+   },
+   {
+    "id": "2027-01-02-32",
+    "group": "speaking",
+    "en": "I can imagine",
+    "bn": "বুঝতেই পারছি (কেমন লেগেছে)",
+    "example": "'I was stuck in traffic for three hours with a crying baby.' 'Oh, I can imagine!'",
+    "exampleBn": "'কাঁদতে থাকা বাচ্চা নিয়ে তিন ঘণ্টা জ্যামে আটকে ছিলাম।' 'ওহ, বুঝতেই পারছি কেমন লেগেছে!'",
+    "emoji": "thought-balloon"
+   },
+   {
+    "id": "2027-01-02-33",
+    "group": "speaking",
+    "en": "Oh well",
+    "bn": "যাক গে, কী আর করা",
+    "example": "The pitha stall had already closed. Oh well, we'll come back tomorrow morning.",
+    "exampleBn": "পিঠার দোকানটা এর মধ্যেই বন্ধ হয়ে গিয়েছিল। যাক গে, কাল সকালে আবার আসব।",
+    "emoji": "leaf-fluttering-in-wind"
+   },
+   {
+    "id": "2027-01-02-34",
+    "group": "speaking",
+    "en": "I was hoping…",
+    "bn": "ভাবছিলাম… (নরমভাবে কিছু চাওয়া)",
+    "example": "I was hoping you could help me move some furniture on Saturday, if you're free.",
+    "exampleBn": "ভাবছিলাম, শনিবার ফ্রি থাকলে তুমি হয়তো আমাকে কিছু আসবাবপত্র সরাতে সাহায্য করতে পারবে।",
+    "emoji": "four-leaf-clover"
+   },
+   {
+    "id": "2027-01-02-35",
+    "group": "speaking",
+    "en": "Thanks to",
+    "bn": "…এর কল্যাণে, …এর কারণে (ভালো ফলের কারণ বলতে)",
+    "example": "Thanks to the warm quilt Nanu gave me, I didn't feel the cold at all last night.",
+    "exampleBn": "নানুর দেওয়া গরম লেপটার কল্যাণে কাল রাতে একটুও ঠান্ডা লাগেনি।",
+    "emoji": "sparkles"
+   },
+   {
+    "id": "2027-01-02-36",
+    "group": "verbs",
+    "en": "hand-feed",
+    "bn": "হাতে তুলে খাওয়ানো",
+    "example": "Nanu still hand-feeds my little nephew rice and fish because he won't eat on his own.",
+    "exampleBn": "আমার ছোট ভাগ্নে নিজে খেতে চায় না, তাই নানু এখনো ওকে হাতে তুলে ভাত-মাছ খাইয়ে দেন।",
+    "emoji": "red-heart",
+    "forms": "hand-feed – hand-fed – hand-fed"
+   },
+   {
+    "id": "2027-01-02-37",
+    "group": "verbs",
+    "en": "sunburn",
+    "bn": "রোদে (চামড়া) পুড়ে যাওয়া",
+    "example": "I got badly sunburnt on the beach at Kuakata, even though it was winter.",
+    "exampleBn": "শীতকাল হলেও কুয়াকাটার সৈকতে রোদে আমার চামড়া বেশ পুড়ে গিয়েছিল।",
+    "emoji": "sun",
+    "forms": "sunburn – sunburned/sunburnt – sunburned/sunburnt"
+   },
+   {
+    "id": "2027-01-02-38",
+    "group": "verbs",
+    "en": "wed",
+    "bn": "বিয়ে করা (সংবাদে বা আনুষ্ঠানিক ভাষায়)",
+    "example": "My cousin and her fiancé will wed in February, right in the middle of the wedding season.",
+    "exampleBn": "আমার কাজিন আর তার বাগদত্তা ফেব্রুয়ারিতে, বিয়ের মৌসুমের ঠিক মাঝামাঝি বিয়ে করবে।",
+    "emoji": "confetti-ball",
+    "forms": "wed – wed/wedded – wed/wedded"
+   },
+   {
+    "id": "2027-01-02-39",
+    "group": "verbs",
+    "en": "abide",
+    "bn": "(abide by) নিয়ম বা সিদ্ধান্ত মেনে চলা",
+    "example": "Everyone in our building has to abide by the rule of no parking in front of the gate.",
+    "exampleBn": "আমাদের বিল্ডিংয়ের সবাইকে গেটের সামনে গাড়ি না রাখার নিয়মটা মেনে চলতে হয়।",
+    "emoji": "clipboard",
+    "forms": "abide – abided/abode – abided"
+   },
+   {
+    "id": "2027-01-02-40",
+    "group": "verbs",
+    "en": "waylay",
+    "bn": "পথে আটকে (কথা বলে) দেরি করিয়ে দেওয়া",
+    "example": "Sorry I'm late; I got waylaid by our neighbour, who wanted to talk about the water bill.",
+    "exampleBn": "দেরির জন্য দুঃখিত; পথে প্রতিবেশী পানির বিল নিয়ে কথা বলতে আমাকে আটকে ফেলেছিলেন।",
+    "emoji": "speech-balloon",
+    "forms": "waylay – waylaid – waylaid"
+   },
+   {
+    "id": "2027-01-02-41",
+    "group": "verbs",
+    "en": "clothe",
+    "bn": "পোশাক জোগানো; (feed and clothe) খাওয়া-পরার ব্যবস্থা করা",
+    "example": "My uncle drives a CNG all day to feed and clothe his family of six.",
+    "exampleBn": "ছয়জনের পরিবারের খাওয়া-পরার ব্যবস্থা করতে আমার চাচা সারাদিন সিএনজি চালান।",
+    "emoji": "house",
+    "forms": "clothe – clothed/clad – clothed/clad"
+   },
+   {
+    "id": "2027-01-02-42",
+    "group": "verbs",
+    "en": "slink",
+    "bn": "চুপিচুপি চোরের মতো চলে যাওয়া",
+    "example": "The neighbour's cat slunk into the kitchen and ran off with a piece of fried fish.",
+    "exampleBn": "প্রতিবেশীর বিড়ালটা চুপিচুপি রান্নাঘরে ঢুকে এক টুকরো মাছভাজা নিয়ে পালিয়ে গেল।",
+    "emoji": "footprints",
+    "forms": "slink – slunk – slunk"
+   },
+   {
+    "id": "2027-01-02-43",
+    "group": "verbs",
+    "en": "bust",
+    "bn": "(কথ্য) ভেঙে ফেলা; (get busted) হাতেনাতে ধরা পড়া",
+    "example": "My little brother got busted eating the pitha Ammu had saved for the guests.",
+    "exampleBn": "আম্মু মেহমানদের জন্য যে পিঠা রেখেছিলেন, সেটা খেতে গিয়ে আমার ছোট ভাই হাতেনাতে ধরা পড়ে গেছে।",
+    "emoji": "eyes",
+    "forms": "bust – busted/bust – busted/bust"
+   },
+   {
+    "id": "2027-01-02-44",
+    "group": "verbs",
+    "en": "pet-sit",
+    "bn": "কেউ না থাকলে তার পোষা প্রাণীর দেখাশোনা করা",
+    "example": "Could you pet-sit our cat this weekend while we're at Nanu's house in Cumilla?",
+    "exampleBn": "এই সপ্তাহান্তে আমরা কুমিল্লায় নানুর বাসায় থাকব, তখন কি তুমি আমাদের বিড়ালটার দেখাশোনা করতে পারবে?",
+    "emoji": "tiger-face",
+    "forms": "pet-sit – pet-sat – pet-sat"
+   },
+   {
+    "id": "2027-01-02-45",
+    "group": "verbs",
+    "en": "slay",
+    "bn": "(কথ্য) দারুণ দেখানো বা দারুণ কিছু করা; (মূল অর্থে) হত্যা করা",
+    "example": "Everyone said my sister totally slayed in her red jamdani at the wedding.",
+    "exampleBn": "সবাই বলল, বিয়েতে লাল জামদানিতে আমার বোনকে একদম দারুণ লাগছিল।",
+    "emoji": "crown",
+    "forms": "slay – slayed/slew – slayed/slain"
+   },
+   {
+    "id": "2027-01-02-46",
+    "group": "work",
+    "en": "going forward",
+    "bn": "এখন থেকে সামনে (ভবিষ্যতের কাজে)",
+    "example": "Going forward, let's add a short test plan to every pull request.",
+    "exampleBn": "এখন থেকে প্রতিটা পুল রিকোয়েস্টে একটা ছোট টেস্ট প্ল্যান যোগ করা যাক।",
+    "emoji": "compass"
+   },
+   {
+    "id": "2027-01-02-47",
+    "group": "work",
+    "en": "run into",
+    "bn": "(সমস্যায়) পড়া, হঠাৎ সমস্যার মুখোমুখি হওয়া",
+    "example": "Yesterday I ran into a CORS issue on staging, so I'm still working on the login flow.",
+    "exampleBn": "কাল স্টেজিংয়ে একটা CORS সমস্যায় পড়েছিলাম, তাই এখনো লগইন ফ্লোটার কাজ করছি।",
+    "emoji": "collision"
+   },
+   {
+    "id": "2027-01-02-48",
+    "group": "work",
+    "en": "happy path",
+    "bn": "সবকিছু ঠিকঠাক চললে ব্যবহারকারী যে স্বাভাবিক পথে যায়",
+    "example": "The happy path works fine, but we haven't tested what happens when the payment fails.",
+    "exampleBn": "সবকিছু ঠিকঠাক চললে ফ্লোটা ভালোই কাজ করে, কিন্তু পেমেন্ট ফেল করলে কী হয় সেটা আমরা এখনো টেস্ট করিনি।",
+    "emoji": "check-mark-button"
+   },
+   {
+    "id": "2027-01-02-49",
+    "group": "work",
+    "en": "fallback",
+    "bn": "বিকল্প ব্যবস্থা (মূল পরিকল্পনা কাজ না করলে)",
+    "example": "What's our fallback if the SMS provider goes down during the launch?",
+    "exampleBn": "লঞ্চের সময় এসএমএস প্রোভাইডার বন্ধ হয়ে গেলে আমাদের বিকল্প ব্যবস্থা কী?",
+    "emoji": "shield"
+   },
+   {
+    "id": "2027-01-02-50",
+    "group": "work",
+    "en": "for context",
+    "bn": "প্রেক্ষাপট বোঝানোর জন্য বলছি",
+    "example": "For context, the client asked for this change last week, after their sales team tried the demo.",
+    "exampleBn": "প্রেক্ষাপট হিসেবে বলি, ক্লায়েন্টের সেলস টিম ডেমোটা ব্যবহার করে দেখার পর তারা গত সপ্তাহে এই পরিবর্তনটা চেয়েছিল।",
+    "emoji": "memo"
+   }
+  ],
+  "sentences": [
+   {
+    "id": "2027-01-02-s01",
+    "en": "How come you're not wearing a jacket? It's freezing outside.",
+    "bn": "তুমি জ্যাকেট পরোনি কেন? বাইরে তো হাড়কাঁপানো ঠান্ডা।",
+    "note": "How come + subject + verb? (asking why, without question word order)",
+    "emoji": "snowflake"
+   },
+   {
+    "id": "2027-01-02-s02",
+    "en": "All I want on a cold night like this is a cup of hot tea and a good film.",
+    "bn": "এমন ঠান্ডা রাতে আমার শুধু চাই এক কাপ গরম চা আর একটা ভালো সিনেমা।",
+    "note": "All + subject + want or need + is … (the only thing you want)",
+    "emoji": "hot-beverage"
+   },
+   {
+    "id": "2027-01-02-s03",
+    "en": "You can borrow my leather jacket as long as you give it back by Friday.",
+    "bn": "শুক্রবারের মধ্যে ফেরত দিলে তুমি আমার চামড়ার জ্যাকেটটা ধার নিতে পারো।",
+    "note": "as long as + present simple (only on this condition)",
+    "emoji": "handshake"
+   },
+   {
+    "id": "2027-01-02-s04",
+    "en": "Wherever you go in Dhaka in January, you'll find someone selling hot pitha by the road.",
+    "bn": "জানুয়ারিতে ঢাকার যেখানেই যাও, রাস্তার ধারে কাউকে না কাউকে গরম পিঠা বিক্রি করতে দেখবে।",
+    "note": "Wherever + clause (in any place at all)",
+    "emoji": "cityscape"
+   },
+   {
+    "id": "2027-01-02-s05",
+    "en": "I had never tasted real date molasses until I visited my friend's village in Jashore last winter.",
+    "bn": "গত শীতে যশোরে বন্ধুর গ্রামে যাওয়ার আগে আমি কখনো আসল খেজুরের গুড় খাইনি।",
+    "note": "Past perfect with never … until (no experience of something before a past time)",
+    "emoji": "leaf-fluttering-in-wind"
+   },
+   {
+    "id": "2027-01-02-s06",
+    "en": "What does your new neighbour look like? I think I met her at the bazar this morning.",
+    "bn": "তোমার নতুন প্রতিবেশী দেখতে কেমন? মনে হয় আজ সকালে বাজারে তাঁর সাথে দেখা হয়েছে।",
+    "note": "What does + person + look like? (asking about someone's appearance)",
+    "emoji": "bust-in-silhouette"
+   },
+   {
+    "id": "2027-01-02-s07",
+    "en": "If you happen to pass the sweet shop, could you pick up a box of roshogolla for tonight?",
+    "bn": "মিষ্টির দোকানের পাশ দিয়ে যদি যাও, আজ রাতের জন্য এক বাক্স রসগোল্লা নিয়ে আসতে পারবে?",
+    "note": "happen to + verb (something you may do by chance)",
+    "emoji": "wrapped-gift"
+   },
+   {
+    "id": "2027-01-02-s08",
+    "en": "I'll have the tailor take in these trousers; they've got too loose around the waist.",
+    "bn": "প্যান্টগুলো কোমরের কাছে বেশি ঢিলা হয়ে গেছে, দর্জিকে দিয়ে একটু চাপিয়ে নেব।",
+    "note": "Causative have: have + person + verb (asking someone to do a job for you)",
+    "emoji": "triangular-ruler"
+   },
+   {
+    "id": "2027-01-02-s09",
+    "en": "We still haven't decided whether to build the login ourselves or use a third-party service.",
+    "bn": "লগইনটা আমরা নিজেরাই বানাব, নাকি কোনো থার্ড-পার্টি সার্ভিস ব্যবহার করব, সেটা এখনো ঠিক করিনি।",
+    "note": "decide whether to + verb … or … (choosing between two options)",
+    "emoji": "puzzle-piece"
+   },
+   {
+    "id": "2027-01-02-s10",
+    "en": "We're looking forward to hearing your feedback on the first version.",
+    "bn": "প্রথম ভার্সনটা নিয়ে আপনাদের মতামত জানার অপেক্ষায় রইলাম।",
+    "note": "look forward to + verb-ing (waiting happily or politely for something)",
+    "emoji": "envelope"
+   }
+  ]
  }
 ]
